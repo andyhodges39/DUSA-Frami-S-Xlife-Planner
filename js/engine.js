@@ -55,14 +55,15 @@
     var out = [], i = 0;
     while (i < baseItems.length) {
       var it = baseItems[i];
-      if (it.type === 'filler') { out.push({ type: 'filler', w: it.w, cont: true }); i++; continue; }
+      if (it.type === 'filler') { out.push({ type: 'filler', w: it.w, cont: true, x: it.x }); i++; continue; }
+      if (it.type !== 'panel') { out.push(it); i++; continue; } // corners, stems, bulkheads
       var placed = false;
       for (var li = 0; li < 4 && !placed; li++) {
         var L = [108, 72, 48, 36][li], sum = 0, j = i;
         while (j < baseItems.length && baseItems[j].type === 'panel' && sum < L - 1e-6) { sum += baseItems[j].w; j++; }
-        if (Math.abs(sum - L) < 1e-6) { out.push({ type: 'hpanel', w: L, b: b }); i = j; placed = true; }
+        if (Math.abs(sum - L) < 1e-6) { out.push({ type: 'hpanel', w: L, b: b, x: it.x }); i = j; placed = true; }
       }
-      if (!placed) { out.push({ type: 'panel', w: it.w, up: true }); i++; }
+      if (!placed) { out.push({ type: 'panel', w: it.w, up: true, x: it.x }); i++; }
     }
     return out;
   }
@@ -89,16 +90,26 @@
     return res;
   }
 
+  // intersection of p + d*u with q + e*v: returns u (or null when parallel)
+  function lineParam(p, d, q, e) {
+    var den = cross(d, e);
+    if (Math.abs(den) < 1e-9) return null;
+    return cross(sub(q, p), e) / den;
+  }
+  function sgn(v) { return v >= 0 ? 1 : -1; }
+
   function compute(walls, settings) {
     settings = settings || {};
     var pressure = settings.pressure || 1000;
     var wind = settings.wind || 10;
     var pc = C.PRESSURE_CLASSES.filter(function (p) { return p.psf === pressure; })[0] || C.PRESSURE_CLASSES[0];
     var maxW = pc.maxWidth;
-    var out = { walls: [], corners: [], warnings: [], bom: {}, stats: {} };
+    var out = { walls: [], corners: [], tees: [], warnings: [], bom: {}, stats: {} };
     var bom = out.bom;
     function addB(key, n) { if (!n) return; bom[key] = (bom[key] || 0) + n; }
     function warn(msg, wallId) { out.warnings.push({ msg: msg, wall: wallId || null }); }
+    var widths = C.PANEL_WIDTHS.filter(function (w) { return w <= maxW; });
+    function largestPanel(limit) { return widths.filter(function (w) { return w <= limit + 1e-6; })[0] || 0; }
 
     // --- geometry prep ---
     var W = walls.filter(function (w) { return Math.hypot(w.x2 - w.x1, w.y2 - w.y1) > 1; }).map(function (w) {
@@ -106,10 +117,11 @@
       var L = len(sub(p2, p1));
       var d = mul(sub(p2, p1), 1 / L);
       return { src: w, id: w.id, p1: p1, p2: p2, L: L, d: d, n: { x: -d.y, y: d.x }, t: w.t, h: w.h,
-        ends: [{ type: 'free' }, { type: 'free' }] };
+        ends: [{ type: 'free' }, { type: 'free' }], junctions: [] };
     });
+    function byId(id) { return W.filter(function (x) { return x.id === id; })[0]; }
 
-    // --- connections at endpoints ---
+    // --- corners and straight joints at shared endpoints ---
     var nodes = [];
     W.forEach(function (w) {
       [0, 1].forEach(function (k) {
@@ -120,54 +132,92 @@
       });
     });
     nodes.forEach(function (nd) {
-      if (nd.refs.length === 2) {
-        var a = nd.refs[0], b = nd.refs[1];
-        // outward directions from the node
-        var da = a.k === 0 ? a.w.d : mul(a.w.d, -1);
-        var db = b.k === 0 ? b.w.d : mul(b.w.d, -1);
-        var c = Math.abs(cross(da, db)), dt = dot(da, db);
-        if (c > 0.999) {
-          var corner = { p: nd.p, walls: [a.w.id, b.w.id], t: Math.max(a.w.t, b.w.t), h: Math.max(a.w.h, b.w.h) };
-          if (Math.abs(a.w.h - b.w.h) > 0.1) warn('Walls meeting at a corner have different heights: the corner uses the taller one.', a.w.id);
-          if (Math.abs(a.w.t - b.w.t) > 0.1) warn('Walls meeting at a corner have different thicknesses: check the corner detail.', a.w.id);
-          out.corners.push(corner);
-          [[a, db, b.w.t], [b, da, a.w.t]].forEach(function (arr) {
-            var r = arr[0], other = arr[1];
-            // inside face is the one on the side the other wall leaves towards
-            var leftInside = dot(other, r.w.n) > 0;
-            r.w.ends[r.k] = { type: 'corner', leftInside: leftInside, tOther: arr[2], corner: corner };
-          });
-        } else if (dt < -0.999) {
-          a.w.ends[a.k] = { type: 'joint' };
-          b.w.ends[b.k] = { type: 'joint' };
-        } else {
-          warn('Corner at ' + Math.round(Math.acos(-dt) * 180 / Math.PI) + '° is not supported yet (only 90° corners). Treated as open ends.', a.w.id);
-        }
-      } else if (nd.refs.length > 2) {
-        warn('More than two walls meet at one point: junctions are not supported yet.', nd.refs[0].w.id);
-      }
+      if (nd.refs.length > 2) { warn('More than two walls meet at one point: not supported, treated as open ends.', nd.refs[0].w.id); return; }
+      if (nd.refs.length !== 2) return;
+      var a = nd.refs[0], b = nd.refs[1];
+      var da = a.k === 0 ? a.w.d : mul(a.w.d, -1), db = b.k === 0 ? b.w.d : mul(b.w.d, -1);
+      var ang = Math.acos(Math.max(-1, Math.min(1, dot(da, db)))) * 180 / Math.PI;
+      if (ang > 179) { a.w.ends[a.k] = { type: 'joint' }; b.w.ends[b.k] = { type: 'joint' }; return; }
+      if (ang < 59.5) { warn('Corner of ' + Math.round(ang) + '° is sharper than 60°: hinged corners go down to 60° only. Treated as open ends.', a.w.id); return; }
+      var kind = Math.abs(ang - 90) < 1 ? '90' : ang < 135 ? 'hinged' : 'hinged2';
+      var corner = { p: nd.p, walls: [a.w.id, b.w.id], t: Math.max(a.w.t, b.w.t), h: Math.max(a.w.h, b.w.h), kind: kind, angle: ang };
+      if (Math.abs(a.w.h - b.w.h) > 0.1) warn('Walls meeting at a corner have different heights: the corner uses the taller one.', a.w.id);
+      if (Math.abs(a.w.t - b.w.t) > 0.1) warn('Walls meeting at a corner have different thicknesses: check the corner detail.', a.w.id);
+      if (kind === '90' && corner.t > 30) warn('90° corner on a wall over 30" thick: not covered by the System Standards (A011).', a.w.id);
+      out.corners.push(corner);
+      [[a, da, b, db], [b, db, a, da]].forEach(function (q) {
+        var r = q[0], rOut = q[1], o = q[2], oOut = q[3];
+        var insideSide = sgn(dot(oOut, r.w.n));
+        var nIn = mul(r.w.n, insideSide), mIn = mul(o.w.n, sgn(dot(rOut, o.w.n)));
+        var P = nd.p;
+        var uIn = lineParam(addv(P, mul(nIn, r.w.t / 2)), rOut, addv(P, mul(mIn, o.w.t / 2)), oOut);
+        var uOut = lineParam(addv(P, mul(nIn, -r.w.t / 2)), rOut, addv(P, mul(mIn, -o.w.t / 2)), oOut);
+        r.w.ends[r.k] = { type: 'corner', kind: kind, insideSide: insideSide, extIn: -uIn, extOut: -uOut, corner: corner };
+      });
     });
-    // T-junction detection: endpoint on the interior of another wall
+
+    // --- T-walls: a free wall end on the face of another wall (System Standards A014) ---
     W.forEach(function (w) {
-      [w.p1, w.p2].forEach(function (p, k) {
+      [0, 1].forEach(function (k) {
         if (w.ends[k].type !== 'free') return;
+        var P = k === 0 ? w.p1 : w.p2, rOut = k === 0 ? w.d : mul(w.d, -1);
         W.forEach(function (o) {
-          if (o === w) return;
-          var v = sub(p, o.p1), s = dot(v, o.d), dist = Math.abs(cross(o.d, v));
-          if (s > EPS && s < o.L - EPS && dist <= o.t / 2 + EPS) {
-            w.ends[k] = { type: 'tee', other: o.id };
-            warn('T-junction found: wall junctions are not supported yet, the layout stops at the face of the other wall.', w.id);
-          }
+          if (o === w || w.ends[k].type !== 'free') return;
+          var v = sub(P, o.p1), s = dot(v, o.d), dd = Math.abs(cross(o.d, v));
+          if (!(s > EPS && s < o.L - EPS && dd <= o.t / 2 + EPS)) return;
+          var side = sgn(dot(rOut, o.n));
+          var q = addv(o.p1, mul(o.n, side * o.t / 2));
+          var ext = {};
+          [1, -1].forEach(function (fs) {
+            var u = lineParam(addv(P, mul(w.n, fs * w.t / 2)), rOut, q, o.d);
+            ext[fs] = u == null ? -o.t / 2 : -u;
+          });
+          if (Math.abs(dot(rOut, o.d)) > 0.02) warn('T-wall meets at an angle: the System Standards T-wall details (A014) are for 90° junctions.', w.id);
+          if (w.t > 30) warn('T-wall stem over 30" thick: not covered by A014.', w.id);
+          var tee = { stem: w.id, through: o.id, s: s, t: w.t, h: w.h, side: side, p: P };
+          w.ends[k] = { type: 'tee', other: o.id, ext: ext, tee: tee };
+          o.junctions.push(tee);
+          out.tees.push(tee);
         });
       });
     });
+
+    // Fill a free stretch [x0, x1] of a face. Returns items with x.
+    function fillInterval(x0, x1, leftKind, rightKind) {
+      var items = [];
+      var L = x1 - x0;
+      if (L <= 0.01) return items;
+      var fr = fillRun(L, maxW);
+      fr.warnings.forEach(function (m) { items.warn = m; });
+      var seq = fr.items;
+      // panels next to a bulkhead must be 1'-0" min. (A016 detail 25C): keep fillers and 6" panels away from it
+      if (rightKind === 'bulk' && seq.length > 1) {
+        var big = seq.filter(function (i) { return i.type === 'panel' && i.w >= 12; });
+        if (big.length) {
+          var last = big[big.length - 1];
+          seq = seq.filter(function (i) { return i !== last; }).concat([last]);
+        }
+      }
+      if (leftKind === 'bulk' && seq.length > 1 && !(seq[0].type === 'panel' && seq[0].w >= 12)) {
+        var b1 = seq.filter(function (i) { return i.type === 'panel' && i.w >= 12; })[0];
+        if (b1) seq = [b1].concat(seq.filter(function (i) { return i !== b1; }));
+      }
+      // next to a 90° outside-corner closure, put the remainder filler mid-run instead of beside it
+      if ((leftKind === 'oc90' || rightKind === 'oc90') && seq.length > 2 && seq[seq.length - 1].type === 'filler') {
+        var fl = seq.pop(), mid = Math.floor(seq.length / 2);
+        seq.splice(mid, 0, fl);
+      }
+      var x = x0;
+      seq.forEach(function (it) { it.x = x; x += it.w; items.push(it); });
+      return items;
+    }
 
     var totalArea = 0, panelCount = 0, totalLen = 0;
 
     // --- per wall layout ---
     W.forEach(function (w) {
       var stack = chooseStack(w.h, settings.stacking, maxW);
-      var res = { id: w.id, L: w.L, t: w.t, h: w.h, stack: stack, orient: stack ? stack.orient : null, faces: [], warnings: [] };
+      var res = { id: w.id, L: w.L, t: w.t, h: w.h, stack: stack, orient: stack ? stack.orient : null, faces: [], warnings: [], bulkheads: [] };
       out.walls.push(res);
       totalLen += w.L;
       if (!stack) { warn('Wall height ' + C.fmtFI(w.h) + ' is above 27\'-0": not covered by the planner.', w.id); return; }
@@ -175,104 +225,171 @@
       if (w.t < 6) warn('Wall thickness ' + C.fmtFI(w.t) + ' is below 6": taper ties only cover 6" to 30".', w.id);
       var stackH = stack.reduce(function (a, b) { return a + b; }, 0);
 
-      // faces: side +1 = left of direction, -1 = right
       [1, -1].forEach(function (side) {
-        var ext = [0, 0], icAt = [false, false], ocAt = [false, false];
+        var ext = [0, 0], piece = [null, null], kinds = ['none', 'none'];
         [0, 1].forEach(function (k) {
           var e = w.ends[k];
           if (e.type === 'corner') {
-            var inside = (side === 1) === e.leftInside;
-            ext[k] = inside ? -e.tOther / 2 : e.tOther / 2;
-            if (inside) icAt[k] = true; else ocAt[k] = true;
+            var inside = side === e.insideSide;
+            ext[k] = inside ? e.extIn : e.extOut;
+            if (e.kind === '90') piece[k] = inside ? { type: 'ic', w: 12, kind: 'ic' } : { type: 'oc', w: 0, kind: 'oc' };
+            else if (e.kind === 'hinged') piece[k] = inside ? { type: 'ic', w: 9.625, kind: 'hi' } : { type: 'oc', w: 0, kind: 'ha' };
+            else piece[k] = { type: 'ic', w: 9.625, kind: 'hi' };
+            kinds[k] = piece[k].type === 'oc' ? (e.kind === '90' ? 'oc90' : 'oc') : 'corner';
           } else if (e.type === 'tee') {
-            var o = W.filter(function (x) { return x.id === e.other; })[0];
-            ext[k] = -(o ? o.t / 2 : 0);
+            ext[k] = e.ext[side];
+            piece[k] = { type: 'ic', w: 12, kind: 'ic', tee: true };
+            kinds[k] = 'corner';
+          } else if (e.type === 'free') {
+            piece[k] = { type: 'bulk', w: 0 };
+            kinds[k] = 'bulk';
           }
         });
         var off = mul(w.n, side * w.t / 2);
         var a = addv(addv(w.p1, off), mul(w.d, -ext[0]));
         var b = addv(addv(w.p2, off), mul(w.d, ext[1]));
         var faceLen = w.L + ext[0] + ext[1];
-        var runStart = icAt[0] ? 12 : 0;
-        var runLen = faceLen - runStart - (icAt[1] ? 12 : 0);
-        var fr = fillRun(runLen, maxW);
-        fr.warnings.forEach(function (m) { warn(m, w.id); });
-        if (fr.gap > 0.01) warn('Face ' + (side === 1 ? 'A' : 'B') + ': ' + C.fmtFI(fr.gap) + ' left open after panels and fillers.', w.id);
-        if (runLen < -0.01) warn('Wall is too short for its corners.', w.id);
-        var items = [];
-        var x = 0;
-        if (icAt[0]) { items.push({ type: 'ic', w: 12, x: 0 }); x = 12; }
-        fr.items.forEach(function (it) { it.x = x; x += it.w; items.push(it); });
-        if (icAt[1]) { items.push({ type: 'ic', w: 12, x: faceLen - 12 }); }
+        if (faceLen < 1) { warn('Wall is too short for its corners.', w.id); }
+
+        // fixed pieces along the face
+        var fixed = [];
+        if (piece[0]) { piece[0].x = 0; fixed.push(piece[0]); }
+        if (piece[1]) { piece[1].x = faceLen - piece[1].w; fixed.push(piece[1]); }
+        w.junctions.forEach(function (j) {
+          var pos = j.s + ext[0];
+          if (j.side === side) {
+            // stem side: inside corner, stem, inside corner (A014)
+            fixed.push({ type: 'ic', w: 12, kind: 'ic', tee: true, x: pos - j.t / 2 - 12 });
+            fixed.push({ type: 'gap', w: j.t, x: pos - j.t / 2 });
+            fixed.push({ type: 'ic', w: 12, kind: 'ic', tee: true, x: pos + j.t / 2 });
+          } else {
+            // back face: panels spanning the stem + both inside corner legs, form ties at the corner locations (A014 22/22A)
+            var B = j.t + 24, ps = [];
+            var p1 = largestPanel(Math.min(36, B));
+            ps.push(p1);
+            if (j.t > 20) { var p2 = largestPanel(Math.min(18, B - p1)); if (p2) ps.push(p2); }
+            var used = ps.reduce(function (s1, v) { return s1 + v; }, 0), f = (B - used) / 2;
+            var x = pos - B / 2;
+            if (f > 0.01) { fixed.push({ type: 'filler', w: f, x: x, back: true }); x += f; }
+            ps.forEach(function (pw, i) { fixed.push({ type: 'panel', w: pw, x: x, back: true, teeHw: i === 0 ? j : null }); x += pw; });
+            if (f > 0.01) fixed.push({ type: 'filler', w: f, x: x, back: true });
+            if (f > 4.01 && j.t <= 20) warn('T-wall back face needs fillers over 4": check detail 22 on A014.', w.id);
+          }
+        });
+        fixed.sort(function (p, q) { return p.x - q.x; });
+
+        // free stretches between fixed pieces
+        var items = [], cur = 0, leftKind = kinds[0] === 'none' ? 'none' : kinds[0];
+        var all = fixed.slice();
+        all.forEach(function (fp, i) {
+          if (fp.x > cur + 0.01) {
+            var rk = fp === piece[1] ? kinds[1] : 'corner';
+            var x0 = cur, x1 = fp.x;
+            // 90° outside corner: panel next to the corner sized so the first joint lines up with the inside corner (A011)
+            if (leftKind === 'oc90' && x0 < 0.01) {
+              var e0 = w.ends[0], T = 12 + e0.extOut - e0.extIn, P = largestPanel(Math.min(C.outsideCornerPanelMax(e0.corner.t), T));
+              if (P && T <= x1 - x0 + 0.01) {
+                items.push({ type: 'panel', w: P, x: x0 }); x0 += P;
+                if (T - P > 0.01) { items.push({ type: 'filler', w: T - P, x: x0, corner: true }); x0 = T; }
+              }
+            }
+            var tail = [];
+            if (rk === 'oc90' && fp === piece[1]) {
+              var e1 = w.ends[1], T1 = 12 + e1.extOut - e1.extIn, P1 = largestPanel(Math.min(C.outsideCornerPanelMax(e1.corner.t), T1));
+              if (P1 && T1 <= x1 - x0 + 0.01) {
+                if (T1 - P1 > 0.01) tail.push({ type: 'filler', w: T1 - P1, x: x1 - T1, corner: true });
+                tail.push({ type: 'panel', w: P1, x: x1 - P1 });
+                x1 -= T1;
+              }
+            }
+            var fi = fillInterval(x0, x1, leftKind, tail.length ? 'oc90' : rk);
+            if (fi.warn) warn(fi.warn, w.id);
+            items = items.concat(fi, tail);
+          } else if (fp.x < cur - 0.5) {
+            warn('Wall is too short for its corners or T-walls: pieces overlap.', w.id);
+          }
+          items.push(fp);
+          cur = Math.max(cur, fp.x + fp.w);
+          leftKind = fp.type === 'oc' ? (fp.kind === 'oc' ? 'oc90' : 'oc') : fp.type === 'bulk' ? 'bulk' : 'corner';
+        });
+        if (cur < faceLen - 0.01) items = items.concat(fillInterval(cur, faceLen, leftKind, 'none'));
+
         // rows: upright rows reuse the base layout; horizontal bands get their own
         var rows = stack.map(function (hh, row) {
           if (stack.orient[row] !== 'h') return items;
-          var bi = [], bx = 0;
-          if (icAt[0]) { bi.push({ type: 'ic', w: 12, x: 0 }); bx = 12; }
-          bandRun(items.filter(function (it) { return it.type !== 'ic'; }), hh).forEach(function (it) { it.x = bx; bx += it.w; bi.push(it); });
-          if (icAt[1]) bi.push({ type: 'ic', w: 12, x: faceLen - 12 });
-          return bi;
+          return bandRun(items, hh);
         });
-        res.faces.push({ side: side, name: side === 1 ? 'A' : 'B', a: a, b: b, len: faceLen, items: items, rows: rows, oc: ocAt, ic: icAt, n: mul(w.n, side) });
+        var ocFlags = [!!(piece[0] && piece[0].type === 'oc'), !!(piece[1] && piece[1].type === 'oc')];
+        res.faces.push({ side: side, name: side === 1 ? 'A' : 'B', a: a, b: b, len: faceLen, items: items, rows: rows, oc: ocFlags, n: mul(w.n, side) });
         totalArea += faceLen * w.h;
 
-        var special = [0, 1].map(function (k) { return w.ends[k].type === 'corner' || w.ends[k].type === 'free'; });
+        var special = [0, 1].map(function (k) { return w.ends[k].type !== 'joint'; });
         // --- BOM for this face ---
         stack.forEach(function (hh, row) {
-          var seq = rows[row]; // left to right
+          var seq = rows[row];
           var band = stack.orient[row] === 'h';
-          var ph = band ? 36 : hh; // upright pieces in a band are 3' panels
+          var ph = band ? 36 : hh;
           seq.forEach(function (it, i) {
             if (it.type === 'hpanel') {
-              // panel laid on its side: catalog size is b (width) x length
               addB('panel_' + it.b + 'x' + it.w, 1); panelCount++;
-              addB('wedge', C.clampsPerVerticalJoint(it.w)); // long edge onto the row below
+              addB('wedge', C.clampsPerVerticalJoint(it.w));
             } else if (it.type === 'panel') {
               addB('panel_' + it.w + 'x' + ph, 1); panelCount++;
               if (row > 0) addB('wedge', C.clampsPerHorizontalJoint(it.w));
-            } else if (band && it.type === 'filler') {
-              // filler column continues up from the row below: walings only
-              addB('waling125', 1); addB('wedge', 2);
+              if (it.teeHw) {
+                // back-face waling across the T-wall (A014): 0.70m waling up to 20", WS10 6'-0" up to 30"
+                var nl = C.tieLevels(ph);
+                if (it.teeHw.t <= 20) { addB('waling070', nl); addB('wedge', 2 * nl); }
+                else { addB('ws10', nl); addB('fixbolt', 2 * nl); addB('superplate', 2 * nl); }
+              }
             } else if (it.type === 'filler') {
-              // job-built filler block, bridged by Frami universal walings fixed with wedge clamps.
-              // One block per column: it runs up through any horizontal bands above.
-              var colH = hh;
-              for (var rr = row + 1; rr < stack.length && stack.orient[rr] === 'h'; rr++) colH += stack[rr];
-              addB(C.fillerBlockKey(it.w, colH), 1);
-              var nWal = C.clampsPerVerticalJoint(hh);
-              addB('waling125', nWal);
-              addB('wedge', nWal * 2);
+              if (band && it.cont) { addB('waling070', 1); addB('wedge', 2); }
+              else {
+                // job-built filler block, one per column through any bands above;
+                // hardware per A008 detail 14R: Frami adjustable clamps + universal walings 0.70m + wedge clamps
+                var colH = hh;
+                for (var rr = row + 1; rr < stack.length && stack.orient[rr] === 'h'; rr++) colH += stack[rr];
+                addB(C.fillerBlockKey(it.w, colH), 1);
+                addB('adjclamp', C.clampsPerVerticalJoint(hh));
+                addB('waling070', C.tieLevels(hh));
+                addB('wedge', 2 * C.tieLevels(hh));
+              }
             }
             var nx = seq[i + 1];
-            if (nx && it.type !== 'filler' && nx.type !== 'filler') {
+            var conn = function (q) { return q && (q.type === 'panel' || q.type === 'hpanel' || q.type === 'ic'); };
+            if (conn(it) && conn(nx)) {
               var xj = it.x + it.w;
-              // Standards sheet A010: vertical joints within 6'-0" of a corner or bulkhead get one extra clamp on 6' and 9' panels
-              var near = (special[0] && xj <= 72 + 0.01) || (special[1] && faceLen - xj <= 72 + 0.01);
-              addB('wedge', band ? C.clampsPerHorizontalJoint(hh) : C.clampsPerVerticalJoint(hh) + (near && hh >= 72 ? 1 : 0));
+              // A010: vertical joints within 6'-0" of a corner or bulkhead get one extra clamp on 6' and 9' panels
+              var near6 = (special[0] && xj <= 72 + 0.01) || (special[1] && faceLen - xj <= 72 + 0.01);
+              addB('wedge', band ? C.clampsPerHorizontalJoint(hh) : C.clampsPerVerticalJoint(hh) + (near6 && hh >= 72 ? 1 : 0));
             }
           });
         });
       });
 
-      // --- bulkheads (stop ends) at open wall ends: panel across the end + stop-end waler ties (p. 48) ---
-      res.bulkheads = [];
+      // --- bulkheads at open wall ends (A016/A017) ---
       [0, 1].forEach(function (k) {
         if (w.ends[k].type !== 'free') return;
-        var wb = C.PANEL_WIDTHS.slice().reverse().filter(function (pw) { return pw >= w.t - 0.01 && pw <= maxW; })[0];
-        if (!wb) { warn('Open end: wall is too thick for a bulkhead panel; form the bulkhead by other means.', w.id); return; }
-        var tieOk = w.t >= 6 - 0.01 && w.t <= 18 + 0.01;
-        if (!tieOk) warn('Open end: stop-end waler ties 15-45cm cover walls 6" to 18" thick. Use universal walings or an outside-corner bulkhead here (not yet in the planner).', w.id);
+        var method = w.t <= 18 ? 'stopend' : w.t <= 30 ? 'walings' : null;
+        if (!method) { warn('Open end on a wall over 30" thick: bulkhead not covered by the System Standards (A016).', w.id); return; }
         var bRows = [];
         stack.forEach(function (hh, row) {
           var ph = stack.orient[row] === 'h' ? 36 : hh;
-          if (stack.orient[row] === 'h' && row > 0 && stack.orient[row - 1] === 'h') return; // one 3' panel covers stacked bands
-          addB('panel_' + wb + 'x' + ph, 1); panelCount++;
-          if (row > 0) addB('wedge', C.clampsPerHorizontalJoint(wb));
-          var nt = tieOk ? (stack.length === 1 && ph === 36 ? 2 : C.stopEndTies(ph)) : 0;
-          addB('stopend', nt);
-          bRows.push({ h: ph, ties: nt });
+          if (stack.orient[row] === 'h' && row > 0 && stack.orient[row - 1] === 'h') return;
+          addB(C.lumberKey(w.t, ph), 1);
+          var r = { h: ph, ties: 0, walings: 0 };
+          if (method === 'stopend') {
+            r.ties = stack.length === 1 && ph === 36 ? 2 : C.stopEndTies(ph);
+            addB('stopend', r.ties);
+          } else {
+            var bw = C.bulkheadWalings(w.t);
+            r.walings = Math.max(2, Math.ceil(bw.n * ph / 108));
+            r.walingKey = bw.key;
+            addB(bw.key, r.walings); addB('fixbolt', 2 * r.walings); addB('superplate', 2 * r.walings);
+          }
+          bRows.push(r);
         });
-        res.bulkheads.push({ end: k, w: wb, p: k === 0 ? w.p1 : w.p2, d: k === 0 ? mul(w.d, -1) : w.d, n: w.n, t: w.t, rows: bRows });
+        res.bulkheads.push({ end: k, method: method, w: w.t, p: k === 0 ? w.p1 : w.p2, d: k === 0 ? mul(w.d, -1) : w.d, n: w.n, t: w.t, rows: bRows });
       });
 
       // --- ties (through both faces: count once per wall) ---
@@ -281,8 +398,7 @@
       stack.forEach(function (hh, row) {
         ties += Math.max.apply(null, res.faces.map(function (f) {
           var seq = f.rows[row];
-          if (stack.orient[row] !== 'h') return (seq.filter(function (i) { return i.type !== 'filler'; }).length + 1) * C.tieLevels(hh);
-          // horizontal panels: 9'/6' long = 2 ties, 4'/3' long = 1 (2 in the first and last panel), p. 91
+          if (stack.orient[row] !== 'h') return (seq.filter(function (i) { return i.type === 'panel' || i.type === 'ic'; }).length + 1) * C.tieLevels(hh);
           var n = 0, hp = seq.filter(function (i) { return i.type === 'hpanel'; });
           hp.forEach(function (i, k) { n += i.w >= 72 ? 2 : (k === 0 || k === hp.length - 1) ? 2 : 1; });
           return n + seq.filter(function (i) { return i.type === 'panel' || i.type === 'filler'; }).length;
@@ -307,25 +423,47 @@
       var stack = chooseStack(c.h, settings.stacking, maxW);
       if (!stack) return;
       stack.forEach(function (hh, row) {
-        if (stack.orient[row] === 'h') hh = 36; // 3' corners in horizontal bands
-        addB('ic_' + hh, 1);
-        addB('oc_' + hh, 1);
-        var oc = C.outsideCornerClamps(hh, c.t);
-        addB('clamp', oc.clamps);
-        addB('clip', oc.clips);
+        if (stack.orient[row] === 'h') { if (row > 0 && stack.orient[row - 1] === 'h') return; hh = 36; }
+        if (c.kind === '90') {
+          addB('ic_' + hh, 1); addB('oc_' + hh, 1);
+          var oc = C.outsideCornerClamps(hh, c.t);
+          addB('clamp', oc.clamps); addB('clip', oc.clips);
+          // A011 item E: universal waling 0.70m + wedge clamp over the outside corner closure
+          addB('waling070', C.tieLevels(hh)); addB('wedge', 2 * C.tieLevels(hh));
+        } else {
+          var sides = c.kind === 'hinged2' ? 2 : 1;
+          addB('hi_' + hh, sides);
+          if (c.kind === 'hinged') addB('ha_' + hh, 1);
+          addB('clamp', C.hingedClamps(hh, 36) * (c.kind === 'hinged2' ? 2 : 1));
+          // A015 23C: universal walings at each hinged corner side (none on the inside below 120°)
+          var nWal = C.hingedWalings(hh) * (c.kind === 'hinged' && c.angle < 120 ? 1 : 2);
+          addB('waling125', nWal); addB('wedge', 2 * nWal);
+        }
         if (row > 0) addB('wedge', 2);
+      });
+    });
+
+    // --- T-walls: two inside corners per junction (A014) ---
+    out.tees.forEach(function (j) {
+      var o = byId(j.through);
+      var stack = chooseStack(Math.max(j.h, o ? o.h : 0), settings.stacking, maxW);
+      if (!stack) return;
+      stack.forEach(function (hh, row) {
+        if (stack.orient[row] === 'h') { if (row > 0 && stack.orient[row - 1] === 'h') return; hh = 36; }
+        addB('ic_' + hh, 2);
+        if (row > 0) addB('wedge', 4);
       });
     });
 
     // --- stats ---
     var weight = 0;
     Object.keys(bom).forEach(function (k) { weight += bom[k] * C.ARTICLES[k].lbs; });
-    out.stats = { walls: W.length, wallLength: totalLen, formArea: totalArea / 144, panels: panelCount, corners: out.corners.length, weight: weight, maxPanelWidth: maxW };
+    out.stats = { walls: W.length, wallLength: totalLen, formArea: totalArea / 144, panels: panelCount, corners: out.corners.length, tees: out.tees.length, weight: weight, maxPanelWidth: maxW };
     return out;
   }
 
   function bomRows(bom) {
-    var order = ['panel_', 'ic_', 'oc_', 'fb_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'stopend', 'tt', 'superplate', 'strut', 'propshoe', 'pipe', 'speed', 'bracinghead', 'anchor', 'coil'];
+    var order = ['panel_', 'ic_', 'oc_', 'hi_', 'ha_', 'fb_', 'lb_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'fxwaling', 'ws10', 'fixbolt', 'stopend', 'tt', 'superplate', 'strut', 'propshoe', 'pipe', 'speed', 'bracinghead', 'anchor', 'coil'];
     function rank(k) { for (var i = 0; i < order.length; i++) if (k.indexOf(order[i]) === 0) return i; return 99; }
     return Object.keys(bom).sort(function (a, b) {
       var r = rank(a) - rank(b);

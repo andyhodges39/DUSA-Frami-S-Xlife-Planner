@@ -296,13 +296,14 @@
     (rw.bulkheads || []).forEach(function (bk) {
       // bulkhead panel across the open end, just outside it
       var c0 = { x: bk.p.x - bk.n.x * bk.w / 2, y: bk.p.y - bk.n.y * bk.w / 2 }, c1 = { x: bk.p.x + bk.n.x * bk.w / 2, y: bk.p.y + bk.n.y * bk.w / 2 };
-      poly(gWalls, [c0, c1, { x: c1.x + bk.d.x * D, y: c1.y + bk.d.y * D }, { x: c0.x + bk.d.x * D, y: c0.y + bk.d.y * D }], { fill: WIDTH_COLORS[bk.w], stroke: '#e3e8f2', 'stroke-width': 1.2 });
+      poly(gWalls, [c0, c1, { x: c1.x + bk.d.x * D, y: c1.y + bk.d.y * D }, { x: c0.x + bk.d.x * D, y: c0.y + bk.d.y * D }], { fill: FILLER_COLOR, stroke: '#e3e8f2', 'stroke-width': 1.2 });
       var q = W2S({ x: bk.p.x + bk.d.x * (D + 8 / U.view.s * 1.5), y: bk.p.y + bk.d.y * (D + 8 / U.view.s * 1.5) });
       if (U.labels) txt(gWalls, q.x, q.y, 'Bulkhead', { fill: '#ccd', 'font-size': 9, 'pointer-events': 'none' });
     });
     rw.faces.forEach(function (f) {
       var dd = { x: (f.b.x - f.a.x) / f.len, y: (f.b.y - f.a.y) / f.len };
       f.items.forEach(function (it) {
+        if (it.type === 'gap' || it.type === 'oc' || it.type === 'bulk' || !(it.w > 0)) return;
         var p0 = { x: f.a.x + dd.x * it.x, y: f.a.y + dd.y * it.x };
         var p1 = { x: p0.x + dd.x * it.w, y: p0.y + dd.y * it.w };
         var pts = [p0, p1, { x: p1.x + f.n.x * D, y: p1.y + f.n.y * D }, { x: p0.x + f.n.x * D, y: p0.y + f.n.y * D }];
@@ -372,7 +373,7 @@
     var r = U.result, st = r.stats;
     $('st-walls').textContent = st.walls;
     $('st-len').textContent = fmt(st.wallLength);
-    $('st-corners').textContent = st.corners;
+    $('st-corners').textContent = st.corners + (st.tees ? ' + ' + st.tees + ' T' : '');
     $('st-area').textContent = Math.round(st.formArea).toLocaleString('en-US') + ' sq ft';
     $('st-panels').textContent = st.panels;
     $('st-weight').textContent = Math.round(st.weight).toLocaleString('en-US') + ' lbs';
@@ -405,7 +406,7 @@
       if (ae !== $('sel-t')) $('sel-t').value = fmt(w.t).replace('"', '');
       if (ae !== $('sel-h')) $('sel-h').value = fmt(w.h);
       $('card-sel').querySelector('.card-hdr').textContent = 'SELECTED WALL · ' + w.id;
-      $('sel-info').innerHTML = rw.stack ? ('Panel stack: ' + stackLabel(rw) + '<br>Bracing: ' + rw.bracing.count + ' × ' + rw.bracing.label + '<br>Ties: ' + rw.ties + (rw.bulkheads && rw.bulkheads.length ? '<br>Bulkheads: ' + rw.bulkheads.length + ' × ' + fmt(rw.bulkheads[0].w) + ' panel + stop-end waler ties' : '')) : '';
+      $('sel-info').innerHTML = rw.stack ? ('Panel stack: ' + stackLabel(rw) + '<br>Bracing: ' + rw.bracing.count + ' × ' + rw.bracing.label + '<br>Ties: ' + rw.ties + (rw.bulkheads && rw.bulkheads.length ? '<br>Bulkheads: ' + rw.bulkheads.length + ' × lumber + ' + (rw.bulkheads[0].method === 'walings' ? 'universal walings' : 'stop-end waler ties') : '')) : '';
     }
   }
 
@@ -440,6 +441,7 @@
         var y0 = y - hh * sc, band = rw.orient[row] === 'h';
         txt(es, left - 10, (y + y0) / 2, fmt(hh) + (band ? ' ↔' : ''), { 'text-anchor': 'end', fill: band ? '#4fc3f7' : '#9aa6bf', 'font-size': 10 });
         f.rows[row].forEach(function (it) {
+          if (it.type === 'gap' || it.type === 'oc' || it.type === 'bulk' || !(it.w > 0)) return;
           var x0 = left + it.x * sc, wpx = it.w * sc;
           var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'hpanel' ? WIDTH_COLORS[it.b] : it.type === 'filler' ? FILLER_COLOR : IC_COLOR;
           // upright pieces inside a band are 3' panels; corners in a band are 3' corners
@@ -448,7 +450,7 @@
           el('rect', { x: x0, y: y - ph * sc, width: Math.max(wpx, 1), height: ph * sc, fill: col, stroke: '#0a1020', 'stroke-width': 1 }, es);
           if (it.type === 'hpanel') el('line', { x1: x0 + 4, y1: (y + y0) / 2 + 7, x2: x0 + wpx - 4, y2: (y + y0) / 2 + 7, stroke: 'rgba(10,16,32,.45)', 'stroke-width': 1 }, es);
           if (wpx > 22 && hh * sc > 9) {
-            var lab = it.type === 'panel' ? fmt(it.w) : it.type === 'hpanel' ? fmt(it.b) + ' x ' + fmt(it.w) + ' ↔' : it.type === 'ic' ? 'IC' : fmt(it.w);
+            var lab = it.type === 'panel' ? fmt(it.w) : it.type === 'hpanel' ? fmt(it.b) + ' x ' + fmt(it.w) + ' ↔' : it.type === 'ic' ? (it.kind === 'hi' ? 'HI' : 'IC') : fmt(it.w);
             if (it.type === 'hpanel' && wpx < 70) lab = fmt(it.w) + ' ↔';
             txt(es, x0 + wpx / 2, (y + y0) / 2, lab, { fill: '#0a1020', 'font-size': hh * sc < 14 ? 8 : 10, 'font-weight': 700 });
           }
@@ -467,23 +469,27 @@
         txt(es, bx + BW / 2, top - 12, 'Bulkhead · ' + (bk.end === 0 ? 'start' : 'end'), { fill: '#F5C000', 'font-size': 11, 'font-weight': 700 });
         bk.rows.forEach(function (r) {
           var y0 = by - r.h * sc;
-          el('rect', { x: bx, y: y0, width: BW, height: r.h * sc, fill: WIDTH_COLORS[bk.w], stroke: '#0a1020', 'stroke-width': 1 }, es);
-          if (r.h * sc > 20) txt(es, bx + BW / 2, y0 + 10, fmt(bk.w), { fill: '#0a1020', 'font-size': 9, 'font-weight': 700 });
+          el('rect', { x: bx, y: y0, width: BW, height: r.h * sc, fill: FILLER_COLOR, stroke: '#0a1020', 'stroke-width': 1 }, es);
+          if (r.h * sc > 20) txt(es, bx + BW / 2, y0 + 10, 'Lumber', { fill: '#0a1020', 'font-size': 9, 'font-weight': 700 });
+          for (var wi = 0; wi < (r.walings || 0); wi++) {
+            var wy = y0 + r.h * sc * (wi + 1) / (r.walings + 1);
+            el('rect', { x: bx - 10, y: wy - 3, width: BW + 20, height: 6, fill: '#42a5f5', stroke: '#0a1020', 'stroke-width': 0.6 }, es);
+          }
           for (var i = 0; i < r.ties; i++) {
             var ty = y0 + r.h * sc * (i + 1) / (r.ties + 1);
             el('rect', { x: bx - 7, y: ty - 2, width: BW + 14, height: 4, fill: '#e3e8f2', stroke: '#0a1020', 'stroke-width': 0.6 }, es);
           }
           by = y0;
         });
-        var nt = bk.rows.reduce(function (a, r) { return a + r.ties; }, 0);
-        txt(es, bx + BW / 2, base + 12, nt ? nt + ' stop-end ties' : 'no stop-end ties', { fill: '#9aa6bf', 'font-size': 9 });
+        var nt = bk.rows.reduce(function (a, r) { return a + r.ties; }, 0), nw = bk.rows.reduce(function (a, r) { return a + (r.walings || 0); }, 0);
+        txt(es, bx + BW / 2, base + 12, bk.method === 'walings' ? nw + ' walings (A016)' : nt + ' stop-end ties', { fill: '#9aa6bf', 'font-size': 9 });
       });
     });
   }
 
   // ---------- material ----------
   function bomGroups(rows) {
-    var groups = [['Panels', /^panel_/], ['Corners', /^(ic|oc)_/], ['Filler blocks (job-built, by others)', /^fb_/], ['Connectors', /^(wedge|clamp|adjclamp|clip|waling)/], ['Bulkheads', /^stopend/],
+    var groups = [['Panels', /^panel_/], ['Corners and T-walls', /^(ic|oc|hi|ha)_/], ['Filler blocks (job-built, by others)', /^fb_/], ['Connectors and walings', /^(wedge|clamp|adjclamp|clip|waling|fxwaling|ws10|fixbolt)/], ['Bulkheads (lumber by others)', /^(stopend|lb_)/],
       ['Form ties', /^(tt|superplate)/], ['Plumbing accessories', /^(strut|propshoe|pipe|speed|bracinghead|anchor|coil)/]];
     return groups.map(function (g) { return { name: g[0], rows: rows.filter(function (r) { return g[1].test(r.key); }) }; }).filter(function (g) { return g.rows.length; });
   }

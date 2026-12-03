@@ -235,7 +235,7 @@
         <input id="proj-name" class="proj-name" value="New project">
         <div class="stat"><span>Walls</span><b id="st-walls">0</b></div>
         <div class="stat"><span>Total wall length</span><b id="st-len">0</b></div>
-        <div class="stat"><span>Corners (90°)</span><b id="st-corners">0</b></div>
+        <div class="stat"><span>Corners + T-walls</span><b id="st-corners">0</b></div>
         <div class="stat"><span>Formwork area</span><b id="st-area">0</b></div>
         <div class="stat"><span>Panels</span><b id="st-panels">0</b></div>
         <div class="stat"><span>Total weight</span><b id="st-weight">0</b></div>
@@ -294,9 +294,13 @@
       <li>Panel widths 3'-0", 2'-6", 2'-0", 1'-6", 1'-0", 6". Heights 3', 4', 6', 9', stacked up to 27'.</li>
       <li>Walls over 9'-0" use the 6" grid: upright 9' panels with panels laid horizontally on top, for example 12' = 3 upright 3'x9' under one 3'x9' laid on its side. Bands are 6" to 3'-0" high (up to two bands), so 10'-6" is 9' + a 1'-6"x9' band. Laid-flat panels only go where their ends line up with joints below. Anywhere else, upright 3' panels of the same width are stacked on the panels below, and a filler column runs the full height. You can switch to upright panels only in the Formwork tab.</li>
       <li>Concrete pressure: 1200 psf allows widths up to 2'-6", and 1500 psf allows up to 2'-0".</li>
-      <li>Closures under 6" use a job-built timber filler block cut to width, bridged with Frami universal walings and wedge clamps (one waling per clamp level).</li>
-      <li>90° corners use a Frami S Xlife inside corner (1'-0" legs) and a Frami S outside corner.</li>
-      <li>Open wall ends get a bulkhead: the smallest panel at least as wide as the wall, held by Frami stop-end waler ties 15-45cm (1 per 3', 2 per 4' or 6', 3 per 9' panel; 2 minimum on a single 3' panel), for walls 6" to 18" thick.</li>
+      <li>Closures under 6" use a job-built timber filler block cut to width.</li>
+      <li>90° corners (A011): Frami S Xlife inside corner (1'-0" legs) and Frami S outside corner. On the outside face the corner panel is sized by wall thickness (2'-0" max up to 16", 2'-6" up to 20", 3'-0" above) with a filler so the first joint lines up with the inside corner for the form tie, plus a universal waling 0.70m over the closure.</li>
+      <li>Angled corners 60°–135° (A015): Frami S hinged inside corner I and hinged outside corner A. 135°–180°: hinged inside corners I on both sides. Frami clamps and universal walings 1.25m from chart 23C.</li>
+      <li>T-walls (A014): two inside corners at the stem. On the back face a 3'-0" max panel (2'-6" min) with fillers spans the stem and corner legs, with a universal waling 0.70m (stems up to 20") or a WS10 6'-0" waling (up to 30").</li>
+      <li>Bulkheads (A016/A017): lumber bulkhead by others. Up to 18": Frami stop-end waler ties. 18" to 30": universal walings with fixing bolts and Super plates (3 x 0.70m up to 16", 5 x 1.25m up to 24", 4 or 5 Framax 1.50m up to 30" per 9'). Panels next to a bulkhead are 1'-0" min.</li>
+      <li>Filler blocks (A008 detail 14R): Frami adjustable clamps, universal walings 0.70m and wedge clamps.</li>
+      <li>Stop-end waler ties 15-45cm: 1 per 3', 2 per 4' or 6', 3 per 9' of bulkhead height (2 minimum on a single 3' panel).</li>
       <li>Wedge clamps: 2 per joint (3'/4'/6' panels) or 3 per joint (9' panels). Joints within 6'-0" of a corner or bulkhead get one extra on 6' and 9' panels (3 and 4), per the stamped System Standards sheet A010.</li>
       <li>Taper ties by wall thickness: 32" (6–12"), 38" (12–18"), 44" (18–24"), 52" (24–30").</li>
       <li>Bracing on one face, with struts spaced by the max. influence width for 10 or 15 psf wind. At least 2 per gang.</li>

@@ -34,6 +34,14 @@
     add('oc_' + h, 'Frami S outside corner ' + fmtFI(h), outsideCorner[h][0], outsideCorner[h][1]);
   });
 
+  // Hinged corners for acute/obtuse angles (pp. 44-45, System Standards A015), galvanized
+  var hingedI = { 108: ['588831500', 162.0], 72: ['588832500', 109.0], 48: ['588863500', 76.5], 36: ['588833500', 60.4] };
+  var hingedA = { 108: ['588894000', 65.0], 72: ['588893000', 43.0], 48: ['588892000', 28.9], 36: ['588891000', 20.9] };
+  PANEL_HEIGHTS.forEach(function (h) {
+    add('hi_' + h, 'Frami S hinged inside corner I galv. ' + fmtFI(h), hingedI[h][0], hingedI[h][1]);
+    add('ha_' + h, 'Frami S hinged outside corner A galv. ' + fmtFI(h), hingedA[h][0], hingedA[h][1]);
+  });
+
   // Steel fillers [width][height]
   var fillers = {
     2: { 108: ['588842000', 22.5], 72: ['588845000', 15.0], 48: ['588866000', 11.0], 36: ['588848000', 9.7] },
@@ -52,7 +60,11 @@
   add('clamp', 'Frami clamp', '588433000', 2.6);
   add('adjclamp', 'Frami adjustable clamp', '588436000', 7.9);
   add('clip', 'Frami clip', '588434000', 0.57);
+  add('waling070', 'Frami universal waling 0.70m', '588439000', 8.2);
   add('waling125', 'Frami universal waling 1.25m', '588440000', 14.1);
+  add('fxwaling150', 'Framax S universal waling 1.50m', '588520000', 39.2);
+  add('ws10', 'Multi-purpose waling WS10 Top50 6\'-0"', '581603000', 82.2);
+  add('fixbolt', 'Frami universal fixing bolt 5-12cm', '588479000', 0.95);
   add('tt32', 'Taper tie 3/4"-1"x32" & 15.0mm ends', '585820000', 3.7);
   add('tt38', 'Taper tie 3/4"-1"x38" & 15.0mm ends', '585821000', 4.9);
   add('tt44', 'Taper tie 3/4"-1"x44" & 15.0mm ends', '585822000', 6.0);
@@ -75,6 +87,38 @@
     var key = 'fb_' + w + 'x' + h;
     if (!A[key]) A[key] = { key: key, name: 'Filler block ' + fmtFI(w) + ' x ' + fmtFI(h) + ' (job-built timber)', art: '', lbs: 0, sort: w * 1000 + h };
     return key;
+  }
+
+  // Lumber bulkhead (job-built, by others), System Standards A016/A017
+  function lumberKey(t, h) {
+    var key = 'lb_' + t + 'x' + h;
+    if (!A[key]) A[key] = { key: key, name: 'Lumber bulkhead ' + fmtFI(t) + ' wall x ' + fmtFI(h) + ' (job-built, by others)', art: '', lbs: 0, sort: t * 1000 + h };
+    return key;
+  }
+
+  // Universal waling bulkhead (System Standards A016 detail 25, per 9'-0" of form height):
+  // up to 16": 3 Frami walings 0.70m, 24": 5 Frami 1.25m, 28": 4 Framax 1.50m, 30": 5 Framax 1.50m; 2 fixing bolts each.
+  function bulkheadWalings(t) {
+    if (t <= 16) return { key: 'waling070', n: 3 };
+    if (t <= 24) return { key: 'waling125', n: 5 };
+    if (t <= 28) return { key: 'fxwaling150', n: 4 };
+    if (t <= 30) return { key: 'fxwaling150', n: 5 };
+    return null;
+  }
+
+  // Hinged corner set: Frami clamps for both vertical joints, by height and the width of the panel next to it (A015 23C)
+  function hingedClamps(h, panelW) {
+    var t2 = { 36: 4, 48: 4, 72: 6, 108: 8 }, t3 = { 36: 4, 48: 6, 72: 8, 108: 12 };
+    return (panelW <= 24 ? t2 : t3)[h];
+  }
+  // Universal walings 1.25m per hinged corner side (A015 23C)
+  function hingedWalings(h) { return h >= 108 ? 8 : 4; }
+
+  // 90° corner (A011 details 20-20E): max. width of the outside panel next to the outside corner, by wall thickness
+  function outsideCornerPanelMax(t) {
+    if (t <= 16) return 24;
+    if (t <= 20) return 30;
+    return 36;
   }
 
   // Inter-panel connection: Frami wedge clamps per vertical joint, upright panels (p. 21)
@@ -164,7 +208,7 @@
     PANEL_WIDTHS: PANEL_WIDTHS, PANEL_HEIGHTS: PANEL_HEIGHTS, ARTICLES: A,
     clampsPerVerticalJoint: clampsPerVerticalJoint, clampsPerHorizontalJoint: clampsPerHorizontalJoint,
     tieLevels: tieLevels, stopEndTies: stopEndTies, taperTieKey: taperTieKey, PRESSURE_CLASSES: PRESSURE_CLASSES,
-    FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
+    FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, lumberKey: lumberKey, bulkheadWalings: bulkheadWalings, hingedClamps: hingedClamps, hingedWalings: hingedWalings, outsideCornerPanelMax: outsideCornerPanelMax, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
     bracing: bracing, fmtFI: fmtFI
   };
 })(typeof window !== 'undefined' ? window : globalThis);
