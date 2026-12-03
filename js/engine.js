@@ -98,13 +98,13 @@
   }
   function sgn(v) { return v >= 0 ? 1 : -1; }
 
-  function compute(walls, settings) {
+  function compute(walls, settings, columns) {
     settings = settings || {};
     var pressure = settings.pressure || 1000;
     var wind = settings.wind || 10;
     var pc = C.PRESSURE_CLASSES.filter(function (p) { return p.psf === pressure; })[0] || C.PRESSURE_CLASSES[0];
     var maxW = pc.maxWidth;
-    var out = { walls: [], corners: [], tees: [], warnings: [], bom: {}, stats: {} };
+    var out = { walls: [], corners: [], tees: [], columns: [], warnings: [], bom: {}, stats: {} };
     var bom = out.bom;
     function addB(key, n) { if (!n) return; bom[key] = (bom[key] || 0) + n; }
     function warn(msg, wallId) { out.warnings.push({ msg: msg, wall: wallId || null }); }
@@ -117,7 +117,8 @@
       var L = len(sub(p2, p1));
       var d = mul(sub(p2, p1), 1 / L);
       return { src: w, id: w.id, p1: p1, p2: p2, L: L, d: d, n: { x: -d.y, y: d.x }, t: w.t, h: w.h,
-        ends: [{ type: 'free' }, { type: 'free' }], junctions: [] };
+        ends: [{ type: 'free' }, { type: 'free' }], junctions: [],
+        formed: w.formed === 'A' || w.formed === 'B' ? w.formed : 'both', endMode: w.endMode || ['bulk', 'bulk'], pil: w.pilasters || [] };
     });
     function byId(id) { return W.filter(function (x) { return x.id === id; })[0]; }
 
@@ -216,16 +217,30 @@
 
     // --- per wall layout ---
     W.forEach(function (w) {
-      var stack = chooseStack(w.h, settings.stacking, maxW);
+      var one = w.formed !== 'both';
+      var stack = chooseStack(w.h, one ? 'v' : settings.stacking, maxW);
+      if (one && w.h <= 36 + 1e-6) {
+        // single-sided up to 3'-0": panels laid down (A023 23A)
+        stack = [widths.slice().reverse().filter(function (x) { return x + 1e-6 >= w.h; })[0] || 36]; stack.orient = ['h'];
+      }
       var res = { id: w.id, L: w.L, t: w.t, h: w.h, stack: stack, orient: stack ? stack.orient : null, faces: [], warnings: [], bulkheads: [] };
       out.walls.push(res);
       totalLen += w.L;
       if (!stack) { warn('Wall height ' + C.fmtFI(w.h) + ' is above 27\'-0": not covered by the planner.', w.id); return; }
+      res.formed = w.formed;
+      w.pil.forEach(function (pl) {
+        if ([12, 18, 24].indexOf(pl.w) < 0) warn('Pilaster width ' + C.fmtFI(pl.w) + ': the front panel is a Frami S Xlife panel 1\'-0", 1\'-6" or 2\'-0" wide (A013).', w.id);
+        if (pl.d < 8 || pl.d > 24) warn('Pilaster depth ' + C.fmtFI(pl.d) + ': the pilaster panel covers 8" to 20" (21A) or up to 24" with outside corners (21C).', w.id);
+        else if (pl.d <= 20 && Math.abs(pl.d / 2 - Math.round(pl.d / 2)) > 0.01) warn('Pilaster depth ' + C.fmtFI(pl.d) + ': pilaster panel holes are on a 2" grid (8" to 20", A013).', w.id);
+        if (pl.pos - pl.w / 2 < 0 || pl.pos + pl.w / 2 > w.L) warn('Pilaster runs past the end of the wall.', w.id);
+      });
+      if (one && w.h > 72 + 1e-6) warn('Single-sided forming is covered up to 6\'-0" pour height (A023). Above that it must be designed separately.', w.id);
       if (w.t > 30) warn('Wall thickness ' + C.fmtFI(w.t) + ' is above 30": taper ties only cover 6" to 30".', w.id);
       if (w.t < 6) warn('Wall thickness ' + C.fmtFI(w.t) + ' is below 6": taper ties only cover 6" to 30".', w.id);
       var stackH = stack.reduce(function (a, b) { return a + b; }, 0);
 
       [1, -1].forEach(function (side) {
+        if (one && (w.formed === 'A') !== (side === 1)) return;
         var ext = [0, 0], piece = [null, null], kinds = ['none', 'none'];
         [0, 1].forEach(function (k) {
           var e = w.ends[k];
@@ -276,6 +291,11 @@
             if (f > 4.01 && j.t <= 20) warn('T-wall back face needs fillers over 4": check detail 22 on A014.', w.id);
           }
         });
+        // pilasters on this face (A013): the run stops at the pilaster sides, pilaster panels + front panel form it
+        w.pil.forEach(function (pl) {
+          if ((pl.side === -1 ? -1 : 1) !== side) return;
+          fixed.push({ type: 'pil', w: pl.w, d: pl.d, x: pl.pos + ext[0] - pl.w / 2, pil: pl });
+        });
         fixed.sort(function (p, q) { return p.x - q.x; });
 
         // free stretches between fixed pieces
@@ -283,7 +303,7 @@
         var all = fixed.slice();
         all.forEach(function (fp, i) {
           if (fp.x > cur + 0.01) {
-            var rk = fp === piece[1] ? kinds[1] : 'corner';
+            var rk = fp === piece[1] ? kinds[1] : fp.type === 'pil' ? 'bulk' : 'corner';
             var x0 = cur, x1 = fp.x;
             // 90° outside corner: panel next to the corner sized so the first joint lines up with the inside corner (A011)
             if (leftKind === 'oc90' && x0 < 0.01) {
@@ -310,7 +330,7 @@
           }
           items.push(fp);
           cur = Math.max(cur, fp.x + fp.w);
-          leftKind = fp.type === 'oc' ? (fp.kind === 'oc' ? 'oc90' : 'oc') : fp.type === 'bulk' ? 'bulk' : 'corner';
+          leftKind = fp.type === 'oc' ? (fp.kind === 'oc' ? 'oc90' : 'oc') : (fp.type === 'bulk' || fp.type === 'pil') ? 'bulk' : 'corner';
         });
         if (cur < faceLen - 0.01) items = items.concat(fillInterval(cur, faceLen, leftKind, 'none'));
 
@@ -344,6 +364,17 @@
                 if (it.teeHw.t <= 20) { addB('waling070', nl); addB('wedge', 2 * nl); }
                 else { addB('ws10', nl); addB('fixbolt', 2 * nl); addB('superplate', 2 * nl); }
               }
+            } else if (it.type === 'pil') {
+              // pilaster (A013 detail 21): 2 pilaster panels + front Xlife panel bolted with fixing bolts + Super plates;
+              // over 20" deep the front closes with outside corners instead (21C)
+              if (band && row > 0 && stack.orient[row - 1] === 'h') return;
+              var pp = band ? 36 : hh, fw = it.w, dep = it.d;
+              addB('pil_' + pp, 2);
+              if (C.ARTICLES['panel_' + fw + 'x' + pp]) { addB('panel_' + fw + 'x' + pp, 1); face.wt += pw('panel_' + fw + 'x' + pp); }
+              if (dep <= 20) { addB('fixbolt', 2 * C.pilasterBolts(pp)); addB('superplate', 2 * C.pilasterBolts(pp)); }
+              else { addB('oc_' + pp, 2); addB('clamp', 2 * C.outsideCornerClamps(pp, 0).clamps); }
+              if (row > 0) addB('wedge', 4 + C.clampsPerHorizontalJoint(fw));
+              face.wt += 2 * pw('pil_' + pp);
             } else if (it.type === 'filler') {
               if (band && it.cont) { addB('waling070', 1); addB('wedge', 2); }
               else {
@@ -371,7 +402,23 @@
 
       // --- bulkheads at open wall ends (A016/A017) ---
       [0, 1].forEach(function (k) {
-        if (w.ends[k].type !== 'free') return;
+        if (w.ends[k].type !== 'free' || one) return;
+        if (w.endMode[k] === 'overlap') {
+          // overlap onto an existing wall (A018 27/27B): extra form ties next to the old concrete,
+          // universal walings 1.25m with wedge clamps, horizontal water seal by others
+          var oRows = [];
+          stack.forEach(function (hh, row) {
+            if (stack.orient[row] === 'h' && row > 0 && stack.orient[row - 1] === 'h') return;
+            var ph = stack.orient[row] === 'h' ? 36 : hh, nt = C.overlapTies(ph), nl = C.tieLevels(ph);
+            if (C.taperTieKey(w.t)) addB(C.taperTieKey(w.t), nt);
+            addB('superplate', 2 * nt);
+            addB('waling125', 2 * nl); addB('wedge', 4 * nl);
+            oRows.push({ h: ph, ties: nt });
+          });
+          addB('seal', Math.ceil(2 * w.h / 12 + w.t / 12));
+          res.overlaps = (res.overlaps || []).concat([{ end: k, rows: oRows }]);
+          return;
+        }
         var method = w.t <= 18 ? 'stopend' : w.t <= 30 ? 'walings' : null;
         if (!method) { warn('Open end on a wall over 30" thick: bulkhead not covered by the System Standards (A016).', w.id); return; }
         var bRows = [];
@@ -406,6 +453,7 @@
           return n + seq.filter(function (i) { return i.type === 'panel' || i.type === 'filler'; }).length;
         }));
       });
+      if (one) ties = 0;
       if (ttKey) addB(ttKey, ties);
       addB('superplate', ties * 2);
       res.ties = ties;
@@ -413,7 +461,19 @@
       // --- plumbing accessories on one face (the longer one): System Standards A005 ---
       var bi = res.faces[0].len >= (res.faces[1] ? res.faces[1].len : 0) ? 0 : 1;
       var bf = res.faces[bi], faceLen = bf.len;
-      var br = C.bracing(stackH, wind);
+      var br = one ? null : C.bracing(stackH, wind);
+      if (one) {
+        // single-sided (A023): struts + Frami bracing clips along the formed face, each anchored by the contractor
+        var sf = res.faces[0], ss = C.singleSidedStrut(w.h), nS = 1, nClip = 0, sPos = [];
+        sf.rows[0].forEach(function (it) {
+          if (it.type === 'hpanel') { var k = it.w >= 108 ? 3 : it.w >= 72 ? 2 : 1; nS += k; nClip += k; }
+          else if (it.type === 'panel') { nS += 1; nClip += 2; }
+        });
+        ss.parts.forEach(function (p) { addB(p, nS); });
+        addB('bracingclip', nClip); addB('anchor', nS + nClip); addB('coil', nS + nClip);
+        for (var q = 0; q < nS; q++) sPos.push(nS > 1 ? q * sf.len / (nS - 1) : sf.len / 2);
+        res.bracing = { label: ss.label, count: nS, pipes: 0, influence: 0, face: 0, struts: sPos, pipePos: [], clips: nClip, single: true };
+      }
       var spread = function (n) { var p = []; for (var q = 0; q < n; q++) p.push((q + 0.5) * faceLen / n); return p; };
       if (br) {
         // every gang-form needs at least 2 plumbing accessories (A005 safety note)
@@ -501,15 +561,75 @@
       });
     });
 
+    // --- columns (A020, A024) ---
+    var colArea = 0;
+    (columns || []).forEach(function (c) {
+      var a = c.a, b = c.b, h = c.h, ft = Math.ceil(h / 12 - 1e-6);
+      var rc = { id: c.id, x: c.x, y: c.y, a: a, b: b, h: h, method: null, rows: [], bracing: null };
+      out.columns.push(rc);
+      var sides29A = [6, 12, 18, 24];
+      var even = function (v) { return Math.abs(v / 2 - Math.round(v / 2)) < 0.01; };
+      if (sides29A.indexOf(a) >= 0 && sides29A.indexOf(b) >= 0 && h <= 108 + 1e-6) rc.method = '29A';
+      else if (a <= 32 && b <= 32 && a >= 6 && b >= 6 && even(a) && even(b) && ft <= 18) rc.method = '29';
+      if (!rc.method) {
+        if (a > 32 || b > 32) warn('Column ' + c.id + ' is over 32" x 32": form it as four walls instead (A020 covers up to 32").', null);
+        else if (ft > 18) warn('Column ' + c.id + ' is taller than 18\'-0": not covered by the A020 tables.', null);
+        else warn('Column ' + c.id + ': sides must be on the 2" grid for universal panels (A020 detail 29).', null);
+        return;
+      }
+      if (rc.method === '29A') {
+        // Xlife panels (side width) + Frami S outside corners at all four corners
+        var st = chooseStack(h, 'v', 36);
+        st.forEach(function (hh, row) {
+          addB('panel_' + a + 'x' + hh, 2); addB('panel_' + b + 'x' + hh, 2); addB('oc_' + hh, 4);
+          addB('clamp', C.COLUMN_29A.clamps[hh]);
+          if (Math.max(a, b) === 24) addB('clip', C.COLUMN_29A.clips[hh]);
+          if (row > 0) addB('clamp', 8);
+          rc.rows.push(hh); panelCount += 4;
+        });
+      } else {
+        // four universal panels in a pinwheel, fixing bolts + Super plates at the hole grid
+        var us = C.UNIV_STACKS[Math.max(2, ft)];
+        us.forEach(function (hh, row) {
+          addB('upanel_' + hh, 4);
+          addB('fixbolt', 4 * C.UNIV_BOLTS[hh]); addB('superplate', 4 * C.UNIV_BOLTS[hh]);
+          if (row > 0) addB('clamp', 8);
+          rc.rows.push(hh); panelCount += 4;
+        });
+      }
+      var formH = rc.rows.reduce(function (s1, v) { return s1 + v; }, 0);
+      if (c.chamfer) addB('triledge', 4 * Math.ceil(formH / 108));
+      colArea += 2 * (a + b) * h;
+      // plumbing: low columns / pedestals (A024), taller columns 2 struts per A005 (A020 29C)
+      if (formH <= 108) {
+        if (Math.min(a, b) >= 24 && h <= 48) rc.bracing = 'None needed (A024 note 2)';
+        else {
+          var ps = formH <= 36 || h <= 48 ? 'adjstrut120' : 'strut260';
+          addB(ps, 2); addB('strutheadeb', 2); addB('strutshoeeb', 2); addB('bracingclip', 4); addB('anchor', 6); addB('coil', 6);
+          rc.bracing = '2 × ' + C.ARTICLES[ps].name + ' + 4 bracing clips (A024)';
+        }
+      } else {
+        var cb = C.bracing(formH, wind);
+        if (cb) {
+          cb.parts.forEach(function (p) { addB(p, 2); });
+          var an = 2 * cb.anchors;
+          if (cb.pipe) { cb.pipe.parts.forEach(function (p) { addB(p, 2); }); an += 2 * cb.pipe.anchors; }
+          addB('anchor', an); addB('coil', an);
+          rc.bracing = '2 × ' + cb.label + (cb.pipe ? ' + 2 × ' + cb.pipe.label : '') + ' (A020 29C)';
+        }
+      }
+    });
+    totalArea += colArea;
+
     // --- stats ---
     var weight = 0;
     Object.keys(bom).forEach(function (k) { weight += bom[k] * C.ARTICLES[k].lbs; });
-    out.stats = { walls: W.length, wallLength: totalLen, formArea: totalArea / 144, panels: panelCount, corners: out.corners.length, tees: out.tees.length, weight: weight, maxPanelWidth: maxW };
+    out.stats = { walls: W.length, wallLength: totalLen, formArea: totalArea / 144, panels: panelCount, corners: out.corners.length, tees: out.tees.length, columns: out.columns.length, weight: weight, maxPanelWidth: maxW };
     return out;
   }
 
   function bomRows(bom) {
-    var order = ['panel_', 'ic_', 'oc_', 'hi_', 'ha_', 'fb_', 'lb_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'fxwaling', 'ws10', 'fixbolt', 'stopend', 'tt', 'superplate', 'strut', 'strutheadeb', 'strutshoeeb', 'propshoe', 'pipe', 'speed', 'bracinghead', 'bracingclip', 'anchor', 'coil', 'bracket60', 'handrailclamp', 'wk_', 'liftinghook', 'chain4'];
+    var order = ['panel_', 'ic_', 'oc_', 'hi_', 'ha_', 'fb_', 'lb_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'fxwaling', 'ws10', 'fixbolt', 'stopend', 'pil_', 'upanel_', 'triledge', 'seal', 'tt', 'superplate', 'adjstrut', 'strut', 'strutheadeb', 'strutshoeeb', 'propshoe', 'pipe', 'speed', 'bracinghead', 'bracingclip', 'anchor', 'coil', 'bracket60', 'handrailclamp', 'wk_', 'liftinghook', 'chain4'];
     function rank(k) { for (var i = 0; i < order.length; i++) if (k.indexOf(order[i]) === 0) return i; return 99; }
     return Object.keys(bom).sort(function (a, b) {
       var r = rank(a) - rank(b);

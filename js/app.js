@@ -6,10 +6,10 @@
   var NS = 'http://www.w3.org/2000/svg';
 
   var WIDTH_COLORS = { 36: '#F5C000', 30: '#ff9800', 24: '#66bb6a', 18: '#26c6da', 12: '#42a5f5', 6: '#ab47bc' };
-  var FILLER_COLOR = '#a1724e', IC_COLOR = '#cfd8dc', OC_COLOR = '#ffffff';
+  var FILLER_COLOR = '#a1724e', IC_COLOR = '#cfd8dc', OC_COLOR = '#ffffff', PIL_COLOR = '#ff7043', UNI_COLOR = '#90caf9', CONC = '#3a4a6a';
 
   // ---------- state ----------
-  var S = { name: 'New project', walls: [], settings: { pressure: 1000, wind: 10, stacking: 'h' }, nextId: 1 };
+  var S = { name: 'New project', walls: [], columns: [], settings: { pressure: 1000, wind: 10, stacking: 'h' }, nextId: 1 };
   var U = {
     tab: 'structure', tool: 'wall', ortho: true, shift: false, labels: true,
     view: { s: 1.2, ox: 80, oy: 0 }, sel: null,
@@ -63,6 +63,7 @@
   function S2W(x, y) { return { x: (x - U.view.ox) / U.view.s, y: -(y - U.view.oy) / U.view.s }; }
   function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
   function wallById(id) { return S.walls.filter(function (w) { return w.id === id; })[0]; }
+  function colById(id) { return (S.columns || []).filter(function (c) { return c.id === id; })[0]; }
 
   function offsetChain(points, off, closed) {
     // points: reference polyline; returns centerline vertices (same count)
@@ -91,15 +92,15 @@
   }
 
   // ---------- history / persistence ----------
-  function snapshot() { return JSON.stringify({ walls: S.walls, nextId: S.nextId }); }
+  function snapshot() { return JSON.stringify({ walls: S.walls, columns: S.columns || [], nextId: S.nextId }); }
   function pushUndo() { undoStack.push(snapshot()); if (undoStack.length > 200) undoStack.shift(); redoStack = []; }
-  function restore(snap) { var o = JSON.parse(snap); S.walls = o.walls; S.nextId = o.nextId; }
+  function restore(snap) { var o = JSON.parse(snap); S.walls = o.walls; S.columns = o.columns || []; S.nextId = o.nextId; }
   function undo() { endChain(); if (!undoStack.length) return; redoStack.push(snapshot()); restore(undoStack.pop()); U.sel = null; changed(); }
   function redo() { if (!redoStack.length) return; undoStack.push(snapshot()); restore(redoStack.pop()); changed(); }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* ignore */ } }
   function load(obj) {
-    S = { name: obj.name || 'Project', walls: obj.walls || [], settings: obj.settings || { pressure: 1000, wind: 10 }, nextId: obj.nextId || 1 };
-    S.walls.forEach(function (w) { var n = parseInt(String(w.id).replace(/\D/g, ''), 10); if (n >= S.nextId) S.nextId = n + 1; });
+    S = { name: obj.name || 'Project', walls: obj.walls || [], columns: obj.columns || [], settings: obj.settings || { pressure: 1000, wind: 10 }, nextId: obj.nextId || 1 };
+    S.walls.concat(S.columns).forEach(function (w) { var n = parseInt(String(w.id).replace(/\D/g, ''), 10); if (n >= S.nextId) S.nextId = n + 1; });
     undoStack = []; redoStack = []; U.sel = null; U.chain = null;
     $('proj-name').value = S.name;
     if (!S.settings.stacking) S.settings.stacking = 'h';
@@ -109,7 +110,7 @@
 
   // ---------- model changes ----------
   function changed() {
-    U.result = E.compute(S.walls, S.settings);
+    U.result = E.compute(S.walls, S.settings, S.columns || []);
     save();
     renderAll();
   }
@@ -164,6 +165,42 @@
     pushUndo();
     var P = [{ x: x1, y: y1 }, { x: x2, y: y1 }, { x: x2, y: y2 }, { x: x1, y: y2 }];
     for (var i = 0; i < 4; i++) newWall(P[i], P[(i + 1) % 4], t, h);
+    changed();
+  }
+
+  function placeColumn(p) {
+    var a = parseLen($('cin-a').value, 'in'), b = parseLen($('cin-b').value, 'in'), h = parseLen($('cin-h').value, 'ft');
+    if (!(a > 0 && b > 0 && h > 0)) { flash('Enter a valid column size and height'); return; }
+    pushUndo();
+    if (!S.columns) S.columns = [];
+    var c = { id: 'C' + (S.nextId++), x: p.x, y: p.y, a: a, b: b, h: h, chamfer: $('cin-ch').checked };
+    S.columns.push(c); U.sel = c.id;
+    changed();
+  }
+  // nearest wall to a world point: {w, t (0..1 along), side (+1 face A / -1 face B), d (distance from centerline)}
+  function nearestWall(p) {
+    var best = null;
+    S.walls.forEach(function (w) {
+      var a = { x: w.x1, y: w.y1 }, b = { x: w.x2, y: w.y2 }, L = dist(a, b);
+      if (L < 1) return;
+      var dx = (b.x - a.x) / L, dy = (b.y - a.y) / L;
+      var t = Math.max(0, Math.min(L, (p.x - a.x) * dx + (p.y - a.y) * dy));
+      var q = { x: a.x + dx * t, y: a.y + dy * t }, d = dist(p, q);
+      var side = ((p.x - a.x) * -dy + (p.y - a.y) * dx) >= 0 ? 1 : -1;
+      if (!best || d - w.t / 2 < best.d - best.w.t / 2) best = { w: w, s: t, side: side, d: d, L: L };
+    });
+    return best;
+  }
+  function placePilaster(p) {
+    var nw = nearestWall(p);
+    if (!nw || nw.d - nw.w.t / 2 > 48) { flash('Click next to a wall face to add a pilaster'); return; }
+    var pw = +$('pin-w').value, pd = parseLen($('pin-d').value, 'in');
+    if (!(pd > 0)) { flash('Enter a valid pilaster depth'); return; }
+    pushUndo();
+    var w = nw.w; if (!w.pilasters) w.pilasters = [];
+    var pos = Math.round(Math.max(pw / 2, Math.min(nw.L - pw / 2, nw.s)));
+    w.pilasters.push({ pos: pos, side: nw.side, w: pw, d: pd });
+    U.sel = w.id;
     changed();
   }
 
@@ -268,8 +305,10 @@
         txt(gWalls, m.x, m.y, fmt(rw.L) + (fw ? '' : '  ·  ' + fmt(w.t)), { fill: sel ? '#F5C000' : '#e3e8f2', 'font-size': 11, 'font-weight': 700, transform: 'rotate(' + readableAngle(d) + ' ' + m.x + ' ' + m.y + ')', 'pointer-events': 'none',
           stroke: '#0a1020', 'stroke-width': 3, 'paint-order': 'stroke' });
       }
+      renderPilasters(w, fw);
       if (fw) renderFaces(rw);
     });
+    renderColumns(fw);
     if (fw) res.corners.forEach(function (c) {
       // outside corner marker at the outer corner point
       var ws = c.walls.map(wallById);
@@ -291,6 +330,57 @@
     });
   }
 
+  function wallFrame(w) {
+    var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1), d = { x: (w.x2 - w.x1) / L, y: (w.y2 - w.y1) / L };
+    return { p1: { x: w.x1, y: w.y1 }, d: d, n: { x: -d.y, y: d.x }, L: L };
+  }
+  function rectPts(o, u, v, a0, a1, b0, b1) {
+    // corners of a rectangle in the (u, v) frame anchored at o: u from a0 to a1, v from b0 to b1
+    var P = function (a, b) { return { x: o.x + u.x * a + v.x * b, y: o.y + u.y * a + v.y * b }; };
+    return [P(a0, b0), P(a1, b0), P(a1, b1), P(a0, b1)];
+  }
+  function renderPilasters(w, fw) {
+    if (!w.pilasters || !w.pilasters.length) return;
+    var F = wallFrame(w), D = 4.5;
+    w.pilasters.forEach(function (pl) {
+      var side = pl.side === -1 ? -1 : 1, o = { x: F.n.x * side, y: F.n.y * side };
+      var base = { x: F.p1.x + F.d.x * pl.pos + o.x * w.t / 2, y: F.p1.y + F.d.y * pl.pos + o.y * w.t / 2 };
+      poly(gWalls, rectPts(base, F.d, o, -pl.w / 2, pl.w / 2, -0.5, pl.d), { fill: fw ? '#26324d' : CONC, stroke: U.sel === w.id ? '#F5C000' : '#8fa3c7', 'stroke-width': 1.2, 'data-wall': w.id, class: 'wall' });
+      if (!fw) return;
+      var deep = Math.max(24, pl.d + 2);
+      poly(gWalls, rectPts(base, F.d, o, -pl.w / 2 - D, -pl.w / 2, 0, deep), { fill: PIL_COLOR, stroke: '#0a1020', 'stroke-width': 0.8 });
+      poly(gWalls, rectPts(base, F.d, o, pl.w / 2, pl.w / 2 + D, 0, deep), { fill: PIL_COLOR, stroke: '#0a1020', 'stroke-width': 0.8 });
+      poly(gWalls, rectPts(base, F.d, o, -pl.w / 2, pl.w / 2, pl.d, pl.d + D), { fill: WIDTH_COLORS[pl.w] || IC_COLOR, stroke: '#0a1020', 'stroke-width': 0.8 });
+      if (pl.d > 20) [-1, 1].forEach(function (k) { poly(gWalls, rectPts(base, F.d, o, k * pl.w / 2, k * (pl.w / 2 + D), pl.d, pl.d + D), { fill: OC_COLOR, stroke: '#000', 'stroke-width': 0.6 }); });
+    });
+  }
+  function renderColumns(fw) {
+    var res = U.result;
+    (S.columns || []).forEach(function (c) {
+      var rc = res && res.columns.filter(function (x) { return x.id === c.id; })[0];
+      var sel = U.sel === c.id, X = { x: 1, y: 0 }, Y = { x: 0, y: 1 }, a = c.a / 2, b = c.b / 2, D = 4.5;
+      var bad = rc && !rc.method;
+      poly(gWalls, rectPts(c, X, Y, -a, a, -b, b), { fill: fw ? '#26324d' : CONC, stroke: sel ? '#F5C000' : bad ? '#ff9800' : '#8fa3c7', 'stroke-width': sel ? 2.5 : 1.2, class: 'wall' });
+      if (fw && rc && rc.method) {
+        if (rc.method === '29A') {
+          var colA = WIDTH_COLORS[c.a] || IC_COLOR, colB = WIDTH_COLORS[c.b] || IC_COLOR;
+          poly(gWalls, rectPts(c, X, Y, -a, a, -b - D, -b), { fill: colA, stroke: '#0a1020', 'stroke-width': 0.8 });
+          poly(gWalls, rectPts(c, X, Y, -a, a, b, b + D), { fill: colA, stroke: '#0a1020', 'stroke-width': 0.8 });
+          poly(gWalls, rectPts(c, X, Y, -a - D, -a, -b, b), { fill: colB, stroke: '#0a1020', 'stroke-width': 0.8 });
+          poly(gWalls, rectPts(c, X, Y, a, a + D, -b, b), { fill: colB, stroke: '#0a1020', 'stroke-width': 0.8 });
+          [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (k) { poly(gWalls, rectPts(c, X, Y, k[0] * a, k[0] * (a + D), k[1] * b, k[1] * (b + D)), { fill: OC_COLOR, stroke: '#000', 'stroke-width': 0.6 }); });
+        } else {
+          // pinwheel of four universal panels
+          [[-a - D, a, -b - D, -b], [a, a + D, -b - D, b], [-a, a + D, b, b + D], [-a - D, -a, -b, b + D]].forEach(function (r) {
+            poly(gWalls, rectPts(c, X, Y, r[0], r[1], r[2], r[3]), { fill: UNI_COLOR, stroke: '#0a1020', 'stroke-width': 0.8 });
+          });
+        }
+      }
+      var m = W2S(c);
+      txt(gWalls, m.x, m.y - (b + 10) * U.view.s - 6, c.id + ' · ' + fmt(c.a) + ' x ' + fmt(c.b) + (fw && rc && rc.method ? ' · ' + (rc.method === '29A' ? 'panels + OC' : 'universal') : ''), { fill: sel ? '#F5C000' : '#e3e8f2', 'font-size': 10, 'font-weight': 700, 'pointer-events': 'none', stroke: '#0a1020', 'stroke-width': 3, 'paint-order': 'stroke' });
+    });
+  }
+
   function renderFaces(rw) {
     var D = 4.5; // panel depth drawn (in)
     (rw.bulkheads || []).forEach(function (bk) {
@@ -303,7 +393,7 @@
     rw.faces.forEach(function (f) {
       var dd = { x: (f.b.x - f.a.x) / f.len, y: (f.b.y - f.a.y) / f.len };
       f.items.forEach(function (it) {
-        if (it.type === 'gap' || it.type === 'oc' || it.type === 'bulk' || !(it.w > 0)) return;
+        if (it.type === 'gap' || it.type === 'oc' || it.type === 'bulk' || it.type === 'pil' || !(it.w > 0)) return;
         var p0 = { x: f.a.x + dd.x * it.x, y: f.a.y + dd.y * it.x };
         var p1 = { x: p0.x + dd.x * it.w, y: p0.y + dd.y * it.w };
         var pts = [p0, p1, { x: p1.x + f.n.x * D, y: p1.y + f.n.y * D }, { x: p0.x + f.n.x * D, y: p0.y + f.n.y * D }];
@@ -360,10 +450,19 @@
         txt(gOver, (a.x + b.x) / 2, Math.min(a.y, b.y) - 12, fmt(Math.abs(c.x - U.rectFirst.x)) + ' × ' + fmt(Math.abs(c.y - U.rectFirst.y)), { fill: '#F5C000', 'font-size': 13, 'font-weight': 700 });
         $('hint').textContent = 'Click the opposite corner';
       } else $('hint').textContent = 'Click the first corner, or enter dimensions in the panel';
+    } else if (U.tool === 'column') {
+      if (c) {
+        var ca = parseLen($('cin-a').value, 'in') || 18, cb = parseLen($('cin-b').value, 'in') || 18;
+        var q0 = W2S({ x: c.x - ca / 2, y: c.y + cb / 2 });
+        el('rect', { x: q0.x, y: q0.y, width: ca * U.view.s, height: cb * U.view.s, fill: 'rgba(245,192,0,.12)', stroke: '#F5C000', 'stroke-dasharray': '4 3' }, gOver);
+      }
+      $('hint').textContent = 'Click to place the column center · set size and height in the panel';
+    } else if (U.tool === 'pilaster') {
+      $('hint').textContent = 'Click on the side of a wall where the pilaster projects';
     } else {
-      $('hint').textContent = U.sel ? 'Edit the wall on the right · Del deletes it' : 'Click a wall to select it · drag to pan · wheel to zoom';
+      $('hint').textContent = U.sel ? (colById(U.sel) ? 'Edit the column on the right · Del deletes it' : 'Edit the wall on the right · Del deletes it') : 'Click a wall or column to select it · drag to pan · wheel to zoom';
     }
-    if (c && (U.tool === 'wall' || U.tool === 'rect')) {
+    if (c && (U.tool === 'wall' || U.tool === 'rect' || U.tool === 'column')) {
       var p = W2S(c);
       el('circle', { cx: p.x, cy: p.y, r: c.snap ? 6 : 3, fill: 'none', stroke: c.snap ? '#4caf50' : '#F5C000', 'stroke-width': 2 }, gOver);
     }
@@ -371,7 +470,7 @@
 
   function renderSide() {
     var r = U.result, st = r.stats;
-    $('st-walls').textContent = st.walls;
+    $('st-walls').textContent = st.walls + (st.columns ? ' + ' + st.columns + ' col.' : '');
     $('st-len').textContent = fmt(st.wallLength);
     $('st-corners').textContent = st.corners + (st.tees ? ' + ' + st.tees + ' T' : '');
     $('st-area').textContent = Math.round(st.formArea).toLocaleString('en-US') + ' sq ft';
@@ -399,6 +498,7 @@
     // selection
     var w = U.sel && wallById(U.sel);
     $('card-sel').classList.toggle('hidden', !w);
+    renderColumnCard();
     if (w) {
       var rw = r.walls.filter(function (x) { return x.id === w.id; })[0];
       var ae = document.activeElement;
@@ -406,8 +506,100 @@
       if (ae !== $('sel-t')) $('sel-t').value = fmt(w.t).replace('"', '');
       if (ae !== $('sel-h')) $('sel-h').value = fmt(w.h);
       $('card-sel').querySelector('.card-hdr').textContent = 'SELECTED WALL · ' + w.id;
-      $('sel-info').innerHTML = rw.stack ? ('Panel stack: ' + stackLabel(rw) + (rw.bracing ? '<br>Bracing (A005): ' + rw.bracing.count + ' × ' + rw.bracing.label.split(' + ')[0] + ' @ ' + fmt(rw.bracing.influence) + ' max o/c' + (rw.bracing.pipes ? ', ' + rw.bracing.pipes + ' × pipe brace 22\'-40\' @ ' + fmt(rw.bracing.pipeInfluence) : '') : '') + (rw.walkway ? '<br>Walkway (A004): bracket 60 @ ' + fmt(rw.walkway.spacing) + ' o/c, ' + rw.walkway.faces.reduce(function (a, f) { return a + f.pos.length; }, 0) + ' brackets' : '') + (rw.gangs ? '<br>Crane gangs (A022): ' + rw.gangs.count + ' gangs, max ' + fmt(rw.gangs.maxW) + ' wide' : '') + '<br>Ties: ' + rw.ties + (rw.bulkheads && rw.bulkheads.length ? '<br>Bulkheads: ' + rw.bulkheads.length + ' × lumber + ' + (rw.bulkheads[0].method === 'walings' ? 'universal walings' : 'stop-end waler ties') : '')) : '';
+      if (ae !== $('sel-formed')) $('sel-formed').value = w.formed || 'both';
+      renderWallExtras(w, rw);
+      $('sel-info').innerHTML = rw.stack ? ('Panel stack: ' + stackLabel(rw) + (rw.bracing ? (rw.bracing.single ? '<br>Bracing: ' + rw.bracing.count + ' × ' + rw.bracing.label : '<br>Bracing (A005): ' + rw.bracing.count + ' × ' + rw.bracing.label.split(' + ')[0] + ' @ ' + fmt(rw.bracing.influence) + ' max o/c') + (rw.bracing.pipes ? ', ' + rw.bracing.pipes + ' × pipe brace 22\'-40\' @ ' + fmt(rw.bracing.pipeInfluence) : '') : '') + (rw.walkway ? '<br>Walkway (A004): bracket 60 @ ' + fmt(rw.walkway.spacing) + ' o/c, ' + rw.walkway.faces.reduce(function (a, f) { return a + f.pos.length; }, 0) + ' brackets' : '') + (rw.gangs ? '<br>Crane gangs (A022): ' + rw.gangs.count + ' gangs, max ' + fmt(rw.gangs.maxW) + ' wide' : '') + '<br>Ties: ' + rw.ties + (rw.bulkheads && rw.bulkheads.length ? '<br>Bulkheads: ' + rw.bulkheads.length + ' × lumber + ' + (rw.bulkheads[0].method === 'walings' ? 'universal walings' : 'stop-end waler ties') : '')) : '';
+      if (rw.overlaps && rw.overlaps.length) $('sel-info').insertAdjacentHTML('beforeend', '<br>Overlap ends (A018): ' + rw.overlaps.length + ', ' + rw.overlaps[0].rows.map(function (r) { return r.ties; }).reduce(function (x, y) { return x + y; }, 0) + ' extra ties each, water seal by others');
+      if (rw.formed && rw.formed !== 'both' && rw.bracing) $('sel-info').insertAdjacentHTML('beforeend', '<br>Single-sided (A023): no form ties, ' + rw.bracing.clips + ' bracing clips, ends by others');
     }
+  }
+
+  function renderWallExtras(w, rw) {
+    var ends = $('sel-ends');
+    var ae = document.activeElement;
+    if (ends.contains(ae) || $('sel-pils').contains(ae)) return; // don't rebuild while typing
+    var wr = U.result.walls.filter(function (x) { return x.id === w.id; })[0];
+    var freeEnds = [0, 1].filter(function (k) { return (wr.bulkheads || []).concat(wr.overlaps || []).some(function (x) { return x.end === k; }); });
+    var mode = w.endMode || ['bulk', 'bulk'];
+    ends.innerHTML = (w.formed && w.formed !== 'both') || !freeEnds.length ? '' : '<div class="pil-hdr">OPEN ENDS</div>' + freeEnds.map(function (k) {
+      return '<label class="prop">' + (k === 0 ? 'Start' : 'End') + '<select class="sel" data-end="' + k + '"><option value="bulk">Bulkhead (A016)</option><option value="overlap"' + (mode[k] === 'overlap' ? ' selected' : '') + '>Overlap existing wall (A018)</option></select></label>';
+    }).join('');
+    ends.querySelectorAll('select[data-end]').forEach(function (sl) {
+      sl.onchange = function () { pushUndo(); var m = (w.endMode || ['bulk', 'bulk']).slice(); m[+sl.dataset.end] = sl.value; w.endMode = m; changed(); };
+    });
+    var pils = w.pilasters || [];
+    var h = '<div class="pil-hdr">PILASTERS (A013)<button class="tbtn mini" id="pil-add">+ Add</button></div>';
+    h += pils.length ? '<div class="muted small">Face · center from start · width · depth</div>' : '<div class="muted small">None. Use + Add or the Pilaster tool.</div>';
+    pils.forEach(function (pl, i) {
+      h += '<div class="pil-row" data-i="' + i + '"><select class="sel" data-k="side"><option value="1">A</option><option value="-1"' + (pl.side === -1 ? ' selected' : '') + '>B</option></select>' +
+        '<input data-k="pos" value="' + esc(fmt(pl.pos)) + '" title="Center, measured from the wall start">' +
+        '<select class="sel" data-k="w">' + [12, 18, 24].map(function (x) { return '<option value="' + x + '"' + (pl.w === x ? ' selected' : '') + '>' + fmt(x) + '</option>'; }).join('') + '</select>' +
+        '<input data-k="d" value="' + esc(fmt(pl.d)) + '" title="Depth">' +
+        '<button class="tbtn mini" data-k="del" title="Remove">✕</button></div>';
+    });
+    $('sel-pils').innerHTML = h;
+    $('pil-add').onclick = function () {
+      pushUndo(); if (!w.pilasters) w.pilasters = [];
+      w.pilasters.push({ pos: Math.round(wr.L / 2), side: 1, w: 24, d: 12 }); changed();
+    };
+    $('sel-pils').querySelectorAll('.pil-row').forEach(function (row) {
+      var pl = w.pilasters[+row.dataset.i];
+      row.querySelectorAll('[data-k]').forEach(function (inp) {
+        var k = inp.dataset.k;
+        if (k === 'del') { inp.onclick = function () { pushUndo(); w.pilasters.splice(+row.dataset.i, 1); changed(); }; return; }
+        var apply = function () {
+          var v = k === 'side' || k === 'w' ? +inp.value : parseLen(inp.value, k === 'pos' ? 'ft' : 'in');
+          if (!(k === 'side' ? v : v > 0) || v === pl[k]) { renderSide(); return; }
+          pushUndo(); pl[k] = v; inp.blur(); changed();
+        };
+        inp.onchange = apply;
+        inp.onkeydown = function (e) { if (e.key === 'Enter') apply(); };
+      });
+    });
+  }
+  function renderColumnCard() {
+    var c = U.sel && colById(U.sel);
+    $('card-col').classList.toggle('hidden', !c);
+    if (!c) return;
+    var rc = U.result.columns.filter(function (x) { return x.id === c.id; })[0];
+    var ae = document.activeElement;
+    $('card-col').querySelector('.card-hdr').textContent = 'SELECTED COLUMN · ' + c.id;
+    if (ae !== $('col-a')) $('col-a').value = fmt(c.a).replace('"', '');
+    if (ae !== $('col-b')) $('col-b').value = fmt(c.b).replace('"', '');
+    if (ae !== $('col-h')) $('col-h').value = fmt(c.h);
+    $('col-ch').checked = !!c.chamfer;
+    $('col-info').innerHTML = rc && rc.method ? ((rc.method === '29A' ? 'Xlife panels + Frami S outside corners (A020 29A)' : '4 Xlife universal panels, pinwheel (A020 29)') +
+      '<br>Panel stack: ' + rc.rows.map(fmt).join(' + ') + '<br>Bracing: ' + (rc.bracing || '—') + '<br>Concrete pressure up to 1,650 psf') : 'Not covered by A020: see warnings.';
+  }
+  function applyColProp(key, id, unit) {
+    var c = colById(U.sel); if (!c) return;
+    var v = parseLen($(id).value, unit);
+    if (!(v > 0) || Math.abs(v - c[key]) < 0.001) { renderSide(); return; }
+    pushUndo(); c[key] = v; changed();
+  }
+
+  // ---------- System Standards sheets ----------
+  var sheetIdx = 0;
+  function renderSheets() {
+    var g = $('sheet-grid');
+    if (g.childElementCount || !window.FramiSheets) return;
+    var tagTxt = { auto: 'In the planner', part: 'Partly', ref: 'Reference' };
+    window.FramiSheets.forEach(function (sh, i) {
+      var d = document.createElement('div');
+      d.className = 'sheet-card';
+      d.innerHTML = '<img loading="lazy" src="sheets/' + sh.no + '-t.jpg" alt="' + sh.no + '"><div class="sc-body"><div class="sc-title"><span class="sc-no">' + sh.no + '</span>' + esc(sh.title) +
+        '<span class="tag ' + sh.status + '">' + tagTxt[sh.status] + '</span></div>' + esc(sh.note) + '</div>';
+      d.onclick = function () { openSheet(i); };
+      g.appendChild(d);
+    });
+  }
+  function openSheet(i) {
+    var list = window.FramiSheets; sheetIdx = (i + list.length) % list.length;
+    var sh = list[sheetIdx];
+    $('sheet-title').textContent = sh.no + ' · ' + sh.title;
+    $('sheet-img').src = 'sheets/' + sh.no + '.jpg'; $('sheet-img').classList.remove('zoom');
+    $('sheet-note').textContent = sh.note;
+    $('sheet-view').classList.add('show');
   }
 
   function stackLabel(rw) {
@@ -432,7 +624,7 @@
     rw.faces.forEach(function (f, fi) {
       var top = gap + fi * (stackH * sc + gap);
       var base = top + stackH * sc;
-      txt(es, 8, top - 12, 'Face ' + f.name + (f.side === 1 ? ' (left of wall direction)' : ' (right of wall direction)') + ' · ' + fmt(f.len), { 'text-anchor': 'start', fill: '#F5C000', 'font-size': 11, 'font-weight': 700 });
+      txt(es, 8, top - 12, 'Face ' + f.name + (f.side === 1 ? ' (left of wall direction)' : ' (right of wall direction)') + ' · ' + fmt(f.len) + (rw.formed && rw.formed !== 'both' ? ' · single-sided (A023), no form ties' : ''), { 'text-anchor': 'start', fill: '#F5C000', 'font-size': 11, 'font-weight': 700 });
       // pour height line
       var ph = base - rw.h * sc;
       el('line', { x1: left - 6, y1: ph, x2: left + f.len * sc + 6, y2: ph, stroke: '#4fc3f7', 'stroke-dasharray': '5 3' }, es);
@@ -443,14 +635,14 @@
         f.rows[row].forEach(function (it) {
           if (it.type === 'gap' || it.type === 'oc' || it.type === 'bulk' || !(it.w > 0)) return;
           var x0 = left + it.x * sc, wpx = it.w * sc;
-          var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'hpanel' ? WIDTH_COLORS[it.b] : it.type === 'filler' ? FILLER_COLOR : IC_COLOR;
+          var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'hpanel' ? WIDTH_COLORS[it.b] : it.type === 'filler' ? FILLER_COLOR : it.type === 'pil' ? PIL_COLOR : IC_COLOR;
           // upright pieces inside a band are 3' panels; corners in a band are 3' corners
           var ph = band && it.type !== 'hpanel' && it.type !== 'filler' ? Math.max(hh, 36) : hh;
           if (band && it.type === 'filler' && it.cont) { el('rect', { x: x0, y: y0, width: Math.max(wpx, 1), height: hh * sc + 1, fill: col, stroke: 'none' }, es); return; }
           el('rect', { x: x0, y: y - ph * sc, width: Math.max(wpx, 1), height: ph * sc, fill: col, stroke: '#0a1020', 'stroke-width': 1 }, es);
           if (it.type === 'hpanel') el('line', { x1: x0 + 4, y1: (y + y0) / 2 + 7, x2: x0 + wpx - 4, y2: (y + y0) / 2 + 7, stroke: 'rgba(10,16,32,.45)', 'stroke-width': 1 }, es);
           if (wpx > 22 && hh * sc > 9) {
-            var lab = it.type === 'panel' ? fmt(it.w) : it.type === 'hpanel' ? fmt(it.b) + ' x ' + fmt(it.w) + ' ↔' : it.type === 'ic' ? (it.kind === 'hi' ? 'HI' : 'IC') : fmt(it.w);
+            var lab = it.type === 'panel' ? fmt(it.w) : it.type === 'hpanel' ? fmt(it.b) + ' x ' + fmt(it.w) + ' ↔' : it.type === 'ic' ? (it.kind === 'hi' ? 'HI' : 'IC') : it.type === 'pil' ? 'PIL' : fmt(it.w);
             if (it.type === 'hpanel' && wpx < 70) lab = fmt(it.w) + ' ↔';
             txt(es, x0 + wpx / 2, (y + y0) / 2, lab, { fill: '#0a1020', 'font-size': hh * sc < 14 ? 8 : 10, 'font-weight': 700 });
           }
@@ -501,8 +693,8 @@
 
   // ---------- material ----------
   function bomGroups(rows) {
-    var groups = [['Panels (A003)', /^panel_/], ['Corners and T-walls (A011, A014, A015)', /^(ic|oc|hi|ha)_/], ['Filler blocks, job-built by others (A008)', /^fb_/], ['Connectors and walings (A007, A010)', /^(wedge|clamp|adjclamp|clip|waling|fxwaling|ws10|fixbolt)/], ['Bulkheads, lumber by others (A016, A017)', /^(stopend|lb_)/],
-      ['Form ties (A007)', /^(tt|superplate)/], ['Plumbing accessories (A005, A006)', /^(strut|propshoe|pipe|speed|bracinghead|bracingclip|anchor|coil)/],
+    var groups = [['Panels (A003)', /^panel_/], ['Corners and T-walls (A011, A014, A015)', /^(ic|oc|hi|ha)_/], ['Filler blocks, job-built by others (A008)', /^fb_/], ['Connectors and walings (A007, A010)', /^(wedge|clamp|adjclamp|clip|waling|fxwaling|ws10|fixbolt)/], ['Bulkheads and overlaps (A016, A017, A018)', /^(stopend|lb_|seal)/], ['Pilasters and columns (A013, A020)', /^(pil_|upanel_|triledge)/],
+      ['Form ties (A007)', /^(tt|superplate)/], ['Plumbing accessories (A005, A006)', /^(adjstrut|strut|propshoe|pipe|speed|bracinghead|bracingclip|anchor|coil)/],
       ['Working platform (A004)', /^(bracket60|handrailclamp|wk_)/], ['Crane handling (A022)', /^(liftinghook|chain4)/]];
     return groups.map(function (g) { return { name: g[0], rows: rows.filter(function (r) { return g[1].test(r.key); }) }; }).filter(function (g) { return g.rows.length; });
   }
@@ -552,6 +744,7 @@
     if (!S.walls.length) { U.view.s = Math.min(r.width, r.height) / (60 * 12) * 0.9 || 1; U.view.ox = 60; U.view.oy = r.height - 50; renderAll(); return; }
     var xs = [], ys = [];
     S.walls.forEach(function (w) { xs.push(w.x1, w.x2); ys.push(w.y1, w.y2); });
+    (S.columns || []).forEach(function (c) { xs.push(c.x - c.a, c.x + c.a); ys.push(c.y - c.b, c.y + c.b); });
     var x0 = Math.min.apply(null, xs) - 48, x1 = Math.max.apply(null, xs) + 48, y0 = Math.min.apply(null, ys) - 48, y1 = Math.max.apply(null, ys) + 48;
     var s = Math.min((r.width - 80) / (x1 - x0), (r.height - 80) / (y1 - y0));
     U.view.s = Math.max(0.05, Math.min(s, 20));
@@ -777,8 +970,10 @@
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.classList.toggle('act', b.dataset.tab === t); });
     $('tools-structure').classList.toggle('hidden', t !== 'structure');
     $('tools-formwork').classList.toggle('hidden', t !== 'formwork');
-    $('view-plan').classList.toggle('hidden', t === 'material');
+    $('view-plan').classList.toggle('hidden', t === 'material' || t === 'sheets');
     $('view-material').classList.toggle('hidden', t !== 'material');
+    $('view-sheets').classList.toggle('hidden', t !== 'sheets');
+    if (t === 'sheets') renderSheets();
     $('card-legend').classList.toggle('hidden', t === 'structure');
     endChain(); U.rectFirst = null;
     updatePanels();
@@ -794,6 +989,8 @@
     $('panel-wall').classList.toggle('hidden', !(st && U.tool === 'wall'));
     $('panel-rect').classList.toggle('hidden', !(st && U.tool === 'rect'));
     $('panel-pdf').classList.toggle('hidden', !(st && U.tool === 'pdf'));
+    $('panel-column').classList.toggle('hidden', !(st && U.tool === 'column'));
+    $('panel-pilaster').classList.toggle('hidden', !(st && U.tool === 'pilaster'));
     if (U.tool !== 'pdf') setCalib(false);
     svg.classList.toggle('select', !st || U.tool === 'select' || (U.tool === 'pdf' && !P.calib));
     updateWallPanel();
@@ -808,6 +1005,7 @@
     if (!U.sel) return;
     pushUndo();
     S.walls = S.walls.filter(function (w) { return w.id !== U.sel; });
+    S.columns = (S.columns || []).filter(function (c) { return c.id !== U.sel; });
     U.sel = null; changed();
   }
   function selectAt(sx, sy) {
@@ -825,6 +1023,10 @@
         var d = dist(p, c) - bk.w / 2;
         if (d < bd) { bd = d; best = wallById(rw.id); }
       });
+    });
+    (S.columns || []).forEach(function (c) {
+      var d = Math.max(Math.abs(p.x - c.x) - c.a / 2, Math.abs(p.y - c.y) - c.b / 2) - 6;
+      if (d < bd) { bd = d; best = c; }
     });
     U.sel = best && bd < 14 / U.view.s ? best.id : null;
     renderAll();
@@ -862,6 +1064,8 @@
     var P = [[0, 0], [40 * 12, 0], [40 * 12, 28 * 12], [0, 28 * 12]].map(function (p) { return { x: p[0] + (p[0] ? -off : off), y: p[1] + (p[1] ? -off : off) }; });
     for (var i = 0; i < 4; i++) newWall(P[i], P[(i + 1) % 4], t, h);
     newWall({ x: 52 * 12, y: 6 }, { x: 52 * 12 + 32 * 12 + 6, y: 6 }, 12, 12 * 12);
+    S.walls[0].pilasters = [{ pos: 20 * 12, side: 1, w: 24, d: 12 }];
+    S.columns = [{ id: 'C' + (S.nextId++), x: 20 * 12, y: 14 * 12, a: 18, b: 18, h: 108 }];
     changed(); fitView();
   }
 
@@ -941,6 +1145,16 @@
     onEnterBlur('sel-len', applyLength);
     onEnterBlur('sel-t', function () { applyProp('t', 'sel-t', 'in'); });
     onEnterBlur('sel-h', function () { applyProp('h', 'sel-h', 'ft'); });
+    $('sel-formed').onchange = function () { var w = wallById(U.sel); if (!w) return; pushUndo(); w.formed = this.value === 'both' ? undefined : this.value; changed(); };
+    onEnterBlur('col-a', function () { applyColProp('a', 'col-a', 'in'); });
+    onEnterBlur('col-b', function () { applyColProp('b', 'col-b', 'in'); });
+    onEnterBlur('col-h', function () { applyColProp('h', 'col-h', 'ft'); });
+    $('col-ch').onchange = function () { var c = colById(U.sel); if (!c) return; pushUndo(); c.chamfer = this.checked; changed(); };
+    $('col-del').onclick = deleteSel;
+    $('sheet-close').onclick = closeOverlays;
+    $('sheet-prev').onclick = function () { openSheet(sheetIdx - 1); };
+    $('sheet-next').onclick = function () { openSheet(sheetIdx + 1); };
+    $('sheet-img').onclick = function () { this.classList.toggle('zoom'); };
 
     // canvas
     svg.addEventListener('mousemove', function (e) {
@@ -952,7 +1166,7 @@
       }
       U.shift = e.shiftKey; $('btn-ortho').classList.toggle('tmp', U.shift);
       U.cursor = S2W(sx, sy);
-      var wantSnap = U.tab === 'structure' && (U.tool === 'wall' || U.tool === 'rect' || (U.tool === 'pdf' && P.calib));
+      var wantSnap = U.tab === 'structure' && (U.tool === 'wall' || U.tool === 'rect' || U.tool === 'column' || (U.tool === 'pdf' && P.calib));
       U.snapped = wantSnap ? snapPoint(U.cursor, U.tool === 'wall' && orthoActive()) : null;
       var cp = U.snapped || U.cursor;
       $('cursor-pos').textContent = 'X ' + fmt(cp.x) + '   Y ' + fmt(cp.y);
@@ -967,6 +1181,8 @@
       if (e.button !== 0) return;
       if (U.tool === 'pdf' && P.calib) { calibClick(U.snapped || U.cursor); return; }
       if (U.tool === 'wall') { if (U.snapped) chainAdd({ x: U.snapped.x, y: U.snapped.y }); }
+      else if (U.tool === 'column') { if (U.snapped) placeColumn({ x: U.snapped.x, y: U.snapped.y }); }
+      else if (U.tool === 'pilaster') { placePilaster(U.cursor); }
       else if (U.tool === 'rect') {
         if (!U.rectFirst) U.rectFirst = U.snapped;
         else { placeRect(U.rectFirst, U.snapped); U.rectFirst = null; }
@@ -1003,8 +1219,8 @@
     document.addEventListener('keyup', function (e) { if (e.key === 'Shift') { U.shift = false; $('btn-ortho').classList.remove('tmp'); } });
   }
   function newProject() {
-    if (S.walls.length) pushUndo();
-    S = { name: 'New project', walls: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h', walkway: $('set-walkway').value || 'none', crane: $('set-crane').value || 'hand' }, nextId: S.nextId || 1 };
+    if (S.walls.length || (S.columns || []).length) pushUndo();
+    S = { name: 'New project', walls: [], columns: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h', walkway: $('set-walkway').value || 'none', crane: $('set-crane').value || 'hand' }, nextId: S.nextId || 1 };
     $('proj-name').value = S.name; U.sel = null; U.chain = null;
     changed(); fitView(); setTab('structure'); setTool('wall');
   }

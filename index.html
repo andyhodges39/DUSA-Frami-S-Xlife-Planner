@@ -29,6 +29,7 @@
     <button class="tbtn act" data-tab="structure">Structure</button>
     <button class="tbtn" data-tab="formwork">Formwork</button>
     <button class="tbtn" data-tab="material">Material list</button>
+    <button class="tbtn" data-tab="sheets">System Standards</button>
     <span class="sep">|</span>
     <span class="view-ctl">
       <button class="tbtn" id="zoom-in" title="Zoom in">+</button>
@@ -46,6 +47,9 @@
     <span class="tg-lbl">WALLS</span>
     <button class="tbtn act" data-tool="wall">▭ Wall</button>
     <button class="tbtn" data-tool="rect">⬚ Rectangle</button>
+    <span class="tg-lbl">ELEMENTS</span>
+    <button class="tbtn" data-tool="column" title="Place a column (System Standards A020/A024)">▣ Column</button>
+    <button class="tbtn" data-tool="pilaster" title="Add a pilaster to a wall face (System Standards A013)">▥ Pilaster</button>
     <span class="tg-lbl">EDIT</span>
     <button class="tbtn" data-tool="select">✎ Select</button>
     <button class="tbtn" id="btn-del" title="Delete the selected wall (Del)">⌫ Delete</button>
@@ -149,6 +153,32 @@
       </div>
 
 
+      <div class="fpanel hidden" id="panel-column">
+        <div class="fp-hdr">COLUMN</div>
+        <div class="fp-body">
+          <div class="row2">
+            <label>Size X<span class="inp"><input id="cin-a" value="18"><i>in</i></span></label>
+            <label>Size Y<span class="inp"><input id="cin-b" value="18"><i>in</i></span></label>
+          </div>
+          <div class="row2">
+            <label>Height (pour)<span class="inp"><input id="cin-h" value="9'-0&quot;"><i>ft-in</i></span></label>
+            <label class="chk" style="align-self:end"><input type="checkbox" id="cin-ch"> 3/4" chamfer</label>
+          </div>
+          <div class="muted small">Click on the plan to place the column center. 6", 12", 18" or 24" sides use Xlife panels with outside corners (A020 29A); other sizes up to 32" on the 2" grid use universal panels (29).</div>
+        </div>
+      </div>
+
+      <div class="fpanel hidden" id="panel-pilaster">
+        <div class="fp-hdr">PILASTER</div>
+        <div class="fp-body">
+          <div class="row2">
+            <label>Width<select id="pin-w" class="sel"><option value="12">1'-0"</option><option value="18">1'-6"</option><option value="24" selected>2'-0"</option></select></label>
+            <label>Depth<span class="inp"><input id="pin-d" value="12"><i>in</i></span></label>
+          </div>
+          <div class="muted small">Click on the side of a wall where the pilaster projects. Depth 8" to 20" on a 2" grid (A013 21A), or up to 24" with outside corners (21C).</div>
+        </div>
+      </div>
+
       <div class="fpanel hidden" id="panel-pdf">
         <div class="fp-hdr">PDF IMPORT</div>
         <div class="fp-body">
@@ -241,6 +271,18 @@
     </div>
   </section>
 
+  <section id="view-sheets" class="view hidden">
+    <div class="mat-wrap">
+      <div class="mat-head">
+        <div>
+          <h2>Frami S Xlife System Standards</h2>
+          <div class="muted">Doka USA standard system drawings A000–A024 (PE-stamped, 1,000 psf unless noted). Click a sheet to open it full size. The tag shows how the planner uses it.</div>
+        </div>
+      </div>
+      <div id="sheet-grid"></div>
+    </div>
+  </section>
+
   <aside id="side">
     <div class="card">
       <div class="card-hdr">PROJECT</div>
@@ -261,9 +303,25 @@
         <label class="prop">Length<span class="inp"><input id="sel-len"><i>ft-in</i></span></label>
         <label class="prop">Thickness<span class="inp"><input id="sel-t"><i>in</i></span></label>
         <label class="prop">Pour height<span class="inp"><input id="sel-h"><i>ft-in</i></span></label>
+        <label class="prop">Formed faces<select id="sel-formed" class="sel"><option value="both">Both faces (tied)</option><option value="A">Face A only: single-sided (A023)</option><option value="B">Face B only: single-sided (A023)</option></select></label>
+        <div id="sel-ends"></div>
+        <div id="sel-pils"></div>
         <div class="muted small" id="sel-info"></div>
         <div class="fp-actions">
           <button class="btn-x wide" id="sel-del">⌫ Delete wall</button>
+        </div>
+      </div>
+    </div>
+    <div class="card hidden" id="card-col">
+      <div class="card-hdr">SELECTED COLUMN</div>
+      <div class="card-body">
+        <label class="prop">Size X<span class="inp"><input id="col-a"><i>in</i></span></label>
+        <label class="prop">Size Y<span class="inp"><input id="col-b"><i>in</i></span></label>
+        <label class="prop">Pour height<span class="inp"><input id="col-h"><i>ft-in</i></span></label>
+        <label class="chk"><input type="checkbox" id="col-ch"> 3/4" chamfer (triangular ledge)</label>
+        <div class="muted small" id="col-info"></div>
+        <div class="fp-actions">
+          <button class="btn-x wide" id="col-del">⌫ Delete column</button>
         </div>
       </div>
     </div>
@@ -290,6 +348,7 @@
   </div>
 </div>
 
+<div class="overlay" id="sheet-view"><div class="sheet-box"><div class="sheet-bar"><b id="sheet-title"></b><span class="spacer"></span><button class="tbtn" id="sheet-prev">◀</button><button class="tbtn" id="sheet-next">▶</button><button class="tbtn" id="sheet-close">✕</button></div><div class="sheet-scroll"><img id="sheet-img" alt=""></div><div class="small muted" id="sheet-note"></div></div></div>
 <div class="overlay" id="help">
   <div class="modal left">
     <h2>How to use</h2>
@@ -300,7 +359,9 @@
       <li><b>Rectangle</b> places four walls from outside, centerline or inside dimensions.</li>
       <li><b>Select</b> a wall to change its length, thickness or height. Drag on empty space to pan, and use the mouse wheel to zoom.</li>
       <li><b>Formwork</b> shows the automatic Frami S Xlife layout. Click a wall to see its elevation.</li>
-      <li><b>Material list</b> sums all parts with article numbers and weights. Export it as XLS (CSV) or print it.</li>
+      <li><b>Material list</b> sums all parts with article numbers and weights, grouped with the System Standards sheet each group comes from. Export it as XLS (CSV) or print it.</li>
+      <li><b>Column</b> places a column by its center. <b>Pilaster</b> adds a pilaster where you click beside a wall; edit or remove pilasters in the Selected wall card. The same card sets single-sided forming (A023) and bulkhead or overlap (A018) for open ends.</li>
+      <li><b>System Standards</b> shows all 25 stamped sheets (A000–A024), each tagged with how the planner uses it. Click a sheet to open it full size, and click the sheet again to zoom.</li>
     </ol>
     <h3>Rules used (User Information 01/2026)</h3>
     <ul>
@@ -317,6 +378,10 @@
       <li>Wedge clamps: 2 per joint (3'/4'/6' panels) or 3 per joint (9' panels). Joints within 6'-0" of a corner or bulkhead get one extra on 6' and 9' panels (3 and 4), per the stamped System Standards sheet A010.</li>
       <li>Taper ties by wall thickness: 32" (6–12"), 38" (12–18"), 44" (18–24"), 52" (24–30").</li>
       <li>Plumbing accessories (A005 detail 3): on the longer face, spaced at the max. influence width for 10 or 15 psf wind. Up to 9': Plumbing strut 260 with strut head EB and strut shoe EB. 12': Strut 340. 15'–18': Strut 540. 21'–27': Strut 340/540 plus Pipe braces 22'-40' on their own spacing. Each strut has a Frami bracing head EB and a Frami bracing clip (3B); every shoe and clip is fixed with a Doka express anchor (A006, min. 3,000 psi concrete, 3 kip anchor SWL). At least 2 per gang. Over 15 psf wind or over 27' must be designed separately. The elevation marks struts S and pipe braces P.</li>
+      <li>Pilasters (A013): 2 Frami S Xlife pilaster panels and a front panel 1'-0" to 2'-0" wide, 8" to 20" deep on the 2" hole grid, with 2/2/3/4 fixing bolts and Super plates per pilaster panel (3'/4'/6'/9'). 21" to 24" deep closes with outside corners (21C). Wall panels next to a pilaster are 1'-0" min. with no filler.</li>
+      <li>Columns (A020): 6", 12", 18" or 24" sides up to 9' use Xlife panels with Frami S outside corners, clamps and clips from chart 29A. Other sizes up to 32"x32" on the 2" grid use four universal panels (29) with the 1'-0" height grid up to 18', 6/4/3/2/1 fixing bolts per 9'/6'/4'/3'/2' panel. 1,650 psf concrete pressure. Low columns and pedestals (A024) use 2 adjusting struts 120 or Struts 260 with 4 bracing clips, or none at 2'-0" wide and up to 4'-0" high. Taller columns get 2 struts from the A005 chart.</li>
+      <li>Single-sided walls (A023): one face only, up to 6'-0". Up to 3'-0" the panels are laid down. Struts at each panel joint plus one at the end, with bracing clips: adjusting strut 120 up to 3', Strut 260 up to 4', Strut 340 up to 6'. No form ties.</li>
+      <li>Overlaps (A018 27/27B): an open end can overlap an existing wall instead of a bulkhead: 2/2/3/4 extra form ties per 3'/4'/6'/9' of height, 1.25m universal walings with wedge clamps, and a water seal by others.</li>
       <li>Working platform (A004 detail 1): Frami bracket 60 at the top of the form, max. 6'-0" o/c for 25 psf or 4'-0" o/c for 50 psf live load, with 2x10 scaffold planks, 2x4 guardrail and 1x6 midrail/toe-board by the contractor, and 2 Handrail clamps S across each exposed platform end. With a walkway on one side only, fall protection is needed on the other.</li>
       <li>Crane handling (A022): 2 Frami lifting hooks (1,100 lbs each at sling angle up to 30°) lift about 270 sq ft, so each gang is limited by both area and weight. Hooks go over panel joints or cross profiles. The list adds one set of 2 hooks and a 4-part chain.</li>
     </ul>
@@ -327,6 +392,7 @@
 <script src="js/catalog.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/detect.js"></script>
+<script src="js/sheets.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

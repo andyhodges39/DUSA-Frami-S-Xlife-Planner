@@ -85,6 +85,16 @@
   add('bracinghead', 'Frami S bracing head EB', '588853500', 8.6);
   add('anchor', 'Doka express anchor 16x125mm', '588631000', 0.68);
   add('coil', 'Doka coil 16mm', '588633000', 0.02);
+  // Pilaster panels (A013), universal panels (A012, A018, A020), column accessories (A020, A024)
+  [[108, '588838500', 206.0], [72, '588839500', 144.0], [48, '588865500', 99.6], [36, '588840500', 78.9]].forEach(function (r) {
+    add('pil_' + r[0], 'Frami S Xlife pilaster panel ' + fmtFI(r[0]), r[1], r[2]);
+  });
+  [[108, '588807500', 237.0], [72, '588808500', 162.0], [48, '588860500', 107.0], [36, '588809500', 83.8], [24, '588810500', 56.2]].forEach(function (r) {
+    add('upanel_' + r[0], 'Frami S Xlife universal panel 3\'-0"x' + fmtFI(r[0]), r[1], r[2]);
+  });
+  add('triledge', 'Frami S frontal triangular ledge 3/4" 9\'-0"', '588878000', 3.7);
+  add('adjstrut120', 'Adjusting strut 120 IB', '588248500', 16.8);
+  A['seal'] = { key: 'seal', name: 'Horizontal water seal at overlap (by others), linear ft', art: '', lbs: 0, sort: 0, unit: 'LF' };
   // Working platform (A004 detail 1) and crane handling (A022)
   add('bracket60', 'Frami bracket 60', '588442000', 17.0);
   add('handrailclamp', 'Handrail clamp S', '580470000', 25.4);
@@ -235,11 +245,31 @@
     return (neg ? '-' : '') + ft + "'-" + inStr;
   }
 
+  // Pilaster (A013 chart): universal fixing bolts 5-12cm + Super plates per single pilaster panel
+  function pilasterBolts(h) { return { 36: 2, 48: 2, 72: 3, 108: 4 }[h] || 2; }
+
+  // Overlap onto an existing wall (A018 27B): form ties per overlap by panel height, tie position X up to 6"
+  function overlapTies(h) { return { 36: 2, 48: 2, 72: 3, 108: 4 }[h] || 2; }
+
+  // Single-sided pedestals and grade beams (A023 23A-23D), pour height up to 6'-0"
+  function singleSidedStrut(h) {
+    if (h <= 36) return { label: 'Adjusting strut 120 IB (A023 23A)', parts: ['adjstrut120', 'strutheadeb', 'strutshoeeb'] };
+    if (h <= 48) return { label: 'Plumbing strut 260 IB (A023 23B)', parts: ['strut260', 'strutheadeb', 'strutshoeeb'] };
+    return { label: 'Plumbing strut 340 IB EF (A023 ' + (h <= 60 ? '23C' : '23D') + ')', parts: ['strut340', 'bracinghead', 'propshoe'] };
+  }
+
+  // Columns (A020): Xlife panels + outside corners for 6"/12"/18"/24" sides (29A), universal panels up to 32"x32" (29)
+  var COLUMN_29A = { clamps: { 36: 16, 48: 24, 72: 32, 108: 48 }, clips: { 36: 8, 48: 8, 72: 16, 108: 16 } };
+  var UNIV_STACKS = { 2: [24], 3: [36], 4: [48], 5: [36, 24], 6: [72], 7: [48, 36], 8: [72, 24], 9: [108], 10: [72, 48], 11: [108, 24],
+    12: [108, 36], 13: [108, 48], 14: [108, 36, 24], 15: [108, 72], 16: [108, 48, 36], 17: [108, 72, 24], 18: [108, 108] };
+  var UNIV_BOLTS = { 108: 6, 72: 4, 48: 3, 36: 2, 24: 1 };
+
   root.FramiCatalog = {
     PANEL_WIDTHS: PANEL_WIDTHS, PANEL_HEIGHTS: PANEL_HEIGHTS, ARTICLES: A,
     clampsPerVerticalJoint: clampsPerVerticalJoint, clampsPerHorizontalJoint: clampsPerHorizontalJoint,
     tieLevels: tieLevels, stopEndTies: stopEndTies, taperTieKey: taperTieKey, PRESSURE_CLASSES: PRESSURE_CLASSES,
     FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, lumberKey: lumberKey, bulkheadWalings: bulkheadWalings, hingedClamps: hingedClamps, hingedWalings: hingedWalings, outsideCornerPanelMax: outsideCornerPanelMax, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
+    pilasterBolts: pilasterBolts, overlapTies: overlapTies, singleSidedStrut: singleSidedStrut, COLUMN_29A: COLUMN_29A, UNIV_STACKS: UNIV_STACKS, UNIV_BOLTS: UNIV_BOLTS,
     bracing: bracing, walkwaySpacing: walkwaySpacing, GANG_MAX_SF: GANG_MAX_SF, HOOK_SWL_LBS: HOOK_SWL_LBS, fmtFI: fmtFI
   };
 })(typeof window !== 'undefined' ? window : globalThis);

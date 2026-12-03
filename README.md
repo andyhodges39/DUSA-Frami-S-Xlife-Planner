@@ -16,6 +16,9 @@ Open `index.html` in a browser. There's no build step and no server.
   - 90° corners (A011), hinged corners from 60° to 180° (A015), T-walls (A014) and lumber bulkheads with stop-end waler ties or universal walings (A016/A017)
   - plumbing accessories by the A005 spacing chart (struts 260/340/540, pipe braces 22'-40', bracing heads and clips, express anchors)
   - optional Frami bracket 60 walkways (A004) and crane-handled gangs with lifting hooks (A022)
+  - pilasters (A013), single-sided pours up to 6' (A023) and overlaps onto existing walls (A018)
+- **Columns:** Xlife panels with outside corners (A020 29A) or universal-panel pinwheels up to 32"x32" (29), with pedestal bracing from A024.
+- **System Standards tab:** all 25 stamped sheets (A000–A024) as images (`sheets/`), each tagged with how the planner applies it.
   - an elevation view of each wall face
 - **Material list:** panels, corners, filler blocks, wedge clamps, Frami clamps, walings, taper ties (by wall thickness), Super plates, plumbing struts and anchors, with Doka article numbers and weights. Export it as CSV (opens in Excel) or print it to PDF.
 - Projects autosave in the browser and can be saved or opened as `.frami.json` files.
@@ -28,7 +31,7 @@ The rules live in `js/catalog.js`. The layout and material logic is in `js/engin
 
 ## Not yet covered
 
-Pilasters, overlaps, columns, bias-cut walls and shafts, pedestals and grade beams (sheets A012, A013, A018, A020–A024) are in progress.
+Universal-panel corners (A012), lumber overlaps and corners against existing walls (A018 27A, 27C–27F), mixed universal/standard columns (A020 29B), gang stacking walers (A019) and bias-cut shaft forms (A021) are reference only: open them in the System Standards tab.
 Tie quantities are simplified estimates. Check every plan against the User Information and with a Doka technician.
 
 ## Files
@@ -38,5 +41,7 @@ Tie quantities are simplified estimates. Check every plan against the User Infor
 - `js/catalog.js`: Frami S Xlife article list and rules
 - `js/engine.js`: corner detection, panel layout and material list
 - `js/detect.js`: wall detection from PDF line work
+- `js/sheets.js`: System Standards sheet list and how each sheet is used
+- `sheets/`: sheet images rendered from the stamped PDF
 - `js/app.js`: drawing, views, PDF import and export
 - `lib/`: pdf.js 3.11.174 (Apache-2.0), used to read PDF drawings in the browser

@@ -112,7 +112,7 @@ h3{color:var(--yel);font-size:13px;margin:4px 0 8px;letter-spacing:1px;}
 
 @media print{
   body{background:#fff;color:#000;height:auto;overflow:visible;display:block;}
-  #hdr,#side,#view-plan,.mat-head button,.overlay{display:none !important;}
+  #hdr,#side,#view-plan,#view-sheets,.mat-head button,.overlay{display:none !important;}
   #main{display:block;}
   #view-material{display:block !important;}
   .mat-wrap{overflow:visible;height:auto;padding:0;}
@@ -120,3 +120,24 @@ h3{color:var(--yel);font-size:13px;margin:4px 0 8px;letter-spacing:1px;}
   td{border-bottom:1px solid #ccc;}
   .muted,.disclaimer{color:#333;}
 }
+/* System Standards sheets */
+#sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px;}
+.sheet-card{background:#141d33;border:1px solid #26324d;border-radius:8px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;}
+.sheet-card:hover{border-color:#F5C000;}
+.sheet-card img{width:100%;display:block;background:#fff;aspect-ratio:3/2;object-fit:cover;}
+.sheet-card .sc-body{padding:8px 10px 10px;font-size:12px;line-height:1.4;color:#c8d0e0;}
+.sheet-card .sc-title{display:flex;gap:8px;align-items:center;margin-bottom:4px;color:#fff;font-weight:700;font-size:13px;}
+.sheet-card .sc-no{color:#F5C000;}
+.tag{font-size:10px;font-weight:700;border-radius:3px;padding:1px 6px;margin-left:auto;white-space:nowrap;}
+.tag.auto{background:#2e7d32;color:#fff;} .tag.part{background:#f9a825;color:#111;} .tag.ref{background:#455a7a;color:#fff;}
+.sheet-box{background:#0d1426;border:1px solid #26324d;border-radius:8px;width:94vw;height:92vh;display:flex;flex-direction:column;padding:8px;gap:6px;}
+.sheet-bar{display:flex;align-items:center;gap:6px;color:#fff;}
+.sheet-bar .spacer{flex:1;}
+.sheet-scroll{flex:1;overflow:auto;background:#fff;border-radius:4px;}
+.sheet-scroll img{display:block;width:100%;cursor:zoom-in;}
+.sheet-scroll img.zoom{width:200%;cursor:zoom-out;}
+#sel-ends .row2,#sel-pils .pil-row{display:flex;gap:6px;margin:4px 0;}
+#sel-pils .pil-row input,#sel-pils .pil-row select{width:100%;min-width:0;}
+#sel-pils .pil-row .sel{padding:2px;}
+.pil-hdr{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11px;color:#9aa6bf;font-weight:700;letter-spacing:.04em;}
+.mini{font-size:11px;padding:2px 8px;}
