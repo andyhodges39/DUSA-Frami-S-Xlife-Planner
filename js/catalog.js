@@ -1,0 +1,158 @@
+/* Frami S Xlife catalog and rules.
+ * Source: Doka "User Information Framed formwork Frami S Xlife", 999803214 - 01/2026 (en-US).
+ * All lengths in inches, weights in lbs. Page numbers refer to that booklet.
+ */
+(function (root) {
+  'use strict';
+
+  // Panel widths (p. 18) and heights used in the planner.
+  var PANEL_WIDTHS = [36, 30, 24, 18, 12, 6];
+  var PANEL_HEIGHTS = [108, 72, 48, 36];
+
+  // Article list (pp. 103-108). Key -> {name, art, lbs}
+  var A = {};
+  function add(key, name, art, lbs) { A[key] = { key: key, name: name, art: art, lbs: lbs }; }
+
+  // Frami S Xlife panels: [width][height] = [article, lbs]
+  var panelData = {
+    108: { 36: ['588801500', 181.0], 30: ['588802500', 159.0], 24: ['588803500', 145.0], 18: ['588804500', 116.0], 12: ['588805500', 95.5], 6: ['588806500', 63.5] },
+    72: { 36: ['588811500', 135.0], 30: ['588812500', 109.0], 24: ['588813500', 98.8], 18: ['588814500', 80.2], 12: ['588815500', 65.3], 6: ['588816500', 41.9] },
+    48: { 36: ['588854500', 94.8], 30: ['588855500', 75.8], 24: ['588856500', 66.1], 18: ['588857500', 55.1], 12: ['588858500', 46.1], 6: ['588859500', 29.3] },
+    36: { 36: ['588821500', 69.4], 30: ['588822500', 61.3], 24: ['588823500', 53.1], 18: ['588824500', 45.2], 12: ['588825500', 37.5], 6: ['588826500', 21.8] }
+  };
+  PANEL_HEIGHTS.forEach(function (h) {
+    PANEL_WIDTHS.forEach(function (w) {
+      var d = panelData[h][w];
+      add('panel_' + w + 'x' + h, 'Frami S Xlife panel ' + fmtFI(w) + 'x' + fmtFI(h), d[0], d[1]);
+    });
+  });
+
+  var insideCorner = { 108: ['588817500', 138.0], 72: ['588818500', 94.1], 48: ['588861500', 67.2], 36: ['588819500', 52.5] };
+  var outsideCorner = { 108: ['588827000', 54.0], 72: ['588828000', 35.5], 48: ['588862000', 24.3], 36: ['588829000', 17.4] };
+  PANEL_HEIGHTS.forEach(function (h) {
+    add('ic_' + h, 'Frami S Xlife inside corner 1\'-0"x' + fmtFI(h), insideCorner[h][0], insideCorner[h][1]);
+    add('oc_' + h, 'Frami S outside corner ' + fmtFI(h), outsideCorner[h][0], outsideCorner[h][1]);
+  });
+
+  // Steel fillers [width][height]
+  var fillers = {
+    2: { 108: ['588842000', 22.5], 72: ['588845000', 15.0], 48: ['588866000', 11.0], 36: ['588848000', 9.7] },
+    1.5: { 108: ['588843000', 20.9], 72: ['588846000', 13.9], 48: ['588867000', 10.4], 36: ['588849000', 8.6] },
+    1: { 108: ['588844000', 15.4], 72: ['588847000', 9.3], 48: ['588868000', 7.5], 36: ['588850000', 6.4] }
+  };
+  var fillerLabel = { 2: '2"', 1.5: '1 1/2"', 1: '1"' };
+  [2, 1.5, 1].forEach(function (w) {
+    PANEL_HEIGHTS.forEach(function (h) {
+      add('filler_' + w + 'x' + h, 'Frami S steel filler ' + fillerLabel[w] + 'x' + fmtFI(h), fillers[w][h][0], fillers[w][h][1]);
+    });
+  });
+
+  add('wedge', 'Frami wedge clamp', '588441000', 2.4);
+  add('clamp', 'Frami clamp', '588433000', 2.6);
+  add('adjclamp', 'Frami adjustable clamp', '588436000', 7.9);
+  add('clip', 'Frami clip', '588434000', 0.57);
+  add('waling125', 'Frami universal waling 1.25m', '588440000', 14.1);
+  add('tt32', 'Taper tie 3/4"-1"x32" & 15.0mm ends', '585820000', 3.7);
+  add('tt38', 'Taper tie 3/4"-1"x38" & 15.0mm ends', '585821000', 4.9);
+  add('tt44', 'Taper tie 3/4"-1"x44" & 15.0mm ends', '585822000', 6.0);
+  add('tt52', 'Taper tie 3/4"-1"x52" & 15.0mm ends', '585823000', 7.1);
+  add('superplate', 'Super plate 15.0', '581966000', 2.2);
+  add('strut260', 'Plumbing strut 260 IB', '588437500', 28.2);
+  add('strut340', 'Plumbing strut 340 IB EF', '588247500', 32.8);
+  add('strut540', 'Plumbing strut 540 IB EF', '588250500', 63.7);
+  add('propshoe', 'Prop shoe EB', '588245500', 4.0);
+  add('pipebrace2240', 'Pipe brace 22\'-0"-40\'-0"', '585092000', 410.0);
+  add('pipeshoe', 'Pipe brace shoe S', '585088500', 6.4);
+  add('speedbolt', 'Speed bolt 3/4"x4"', '585650000', 0.64);
+  add('speednut', 'Speed nut 3/4"', '585652000', 0.2);
+  add('bracinghead', 'Frami S bracing head EB', '588853500', 8.6);
+  add('anchor', 'Doka express anchor 16x125mm', '588631000', 0.68);
+  add('coil', 'Doka coil 16mm', '588633000', 0.02);
+
+  // Inter-panel connection: Frami wedge clamps per vertical joint, upright panels (p. 21)
+  function clampsPerVerticalJoint(h) { return h >= 108 ? 3 : 2; }
+  // Wedge clamps along a horizontal joint (stacked panels), by panel width (p. 21 horizontal table)
+  function clampsPerHorizontalJoint(w) { return w >= 24 ? 2 : 1; }
+
+  // Tie levels per panel height (p. 18 system grid; 9' panels need only 2 ties in the vertical, p. 23).
+  function tieLevels(h) { return h >= 72 ? 2 : 1; }
+
+  // Taper tie length by wall thickness (p. 23)
+  function taperTieKey(t) {
+    if (t <= 12) return 'tt32';
+    if (t <= 18) return 'tt38';
+    if (t <= 24) return 'tt44';
+    if (t <= 30) return 'tt52';
+    return null;
+  }
+
+  // Max panel width by permitted fresh-concrete pressure (p. 17)
+  var PRESSURE_CLASSES = [
+    { psf: 1000, kn: 48, maxWidth: 36 },
+    { psf: 1200, kn: 58, maxWidth: 30 },
+    { psf: 1500, kn: 72, maxWidth: 24 }
+  ];
+
+  // Steel filler combinations in 1/2" increments (pp. 26-29)
+  var FILLER_COMBOS = {
+    1: [1], 1.5: [1.5], 2: [2], 2.5: [1, 1.5], 3: [1, 2], 3.5: [1.5, 2],
+    4: [2, 2], 4.5: [1, 1.5, 2], 5: [1.5, 1.5, 2], 5.5: [1.5, 2, 2]
+  };
+
+  // Vertical stacking combinations, bottom -> top (pp. 25, 54-57)
+  var STACKS = [
+    [36], [48], [72], [48, 48], [108], [72, 36], [72, 48], [108, 36], [72, 72],
+    [108, 48], [108, 72], [108, 108], [108, 108, 36], [108, 108, 48], [108, 108, 72], [108, 108, 108]
+  ];
+
+  // Outside corner: Frami clamps (and clips) per corner by height and wall thickness (p. 33)
+  function outsideCornerClamps(h, t) {
+    var col = t <= 16 ? 0 : t <= 24 ? 1 : 2;
+    var table = { 36: [4, 4, 4], 48: [6, 6, 6], 72: [6, 8, 8], 108: [10, 12, 12] };
+    var clips = (col === 2 && h >= 72) ? 4 : 0;
+    return { clamps: table[h][col], clips: clips };
+  }
+
+  // Plumbing accessories by formwork height and wind pressure (p. 60)
+  // Returns {items:[keys per strut position], influence (in)}
+  function bracing(height, windPsf) {
+    var w10 = windPsf <= 10;
+    var ft = height / 12;
+    if (ft <= 9) return { label: 'Plumbing strut 260', parts: ['strut260', 'bracinghead'], influence: w10 ? 108 : 72 };
+    if (ft <= 12) return { label: 'Strut 340', parts: ['strut340', 'propshoe', 'bracinghead'], influence: w10 ? 144 : 108 };
+    if (ft <= 15) return { label: 'Strut 540', parts: ['strut540', 'propshoe', 'bracinghead'], influence: w10 ? 180 : 120 };
+    if (ft <= 18) return { label: 'Strut 540', parts: ['strut540', 'propshoe', 'bracinghead'], influence: w10 ? 126 : 81 };
+    var pb = ['pipebrace2240', 'pipeshoe', 'speedbolt', 'speedbolt', 'speednut', 'speednut', 'bracinghead'];
+    if (ft <= 22) return { label: 'Strut 340 + Pipe brace 22\'-40\'', parts: ['strut340', 'propshoe', 'bracinghead'].concat(pb), influence: w10 ? 144 : 108 };
+    if (ft <= 24) return { label: 'Strut 340 + Pipe brace 22\'-40\'', parts: ['strut340', 'propshoe', 'bracinghead'].concat(pb), influence: w10 ? 126 : 81 };
+    return { label: 'Strut 540 + Pipe brace 22\'-40\'', parts: ['strut540', 'propshoe', 'bracinghead'].concat(pb), influence: w10 ? 144 : 108 };
+  }
+
+  // ---- imperial formatting ----
+  function fmtFI(inches) {
+    // 108 -> 9'-0"   6 -> 6"
+    var neg = inches < 0; inches = Math.abs(inches);
+    var r = Math.round(inches * 16) / 16;
+    var ft = Math.floor(r / 12 + 1e-9);
+    var inch = r - ft * 12;
+    var whole = Math.floor(inch + 1e-9);
+    var frac = inch - whole;
+    var fs = '';
+    if (frac > 1e-6) {
+      var n = Math.round(frac * 16), d = 16;
+      while (n % 2 === 0) { n /= 2; d /= 2; }
+      fs = (whole ? ' ' : '') + n + '/' + d;
+    }
+    var inStr = (whole || !fs ? whole : '') + fs + '"';
+    if (ft === 0) return (neg ? '-' : '') + inStr;
+    return (neg ? '-' : '') + ft + "'-" + inStr;
+  }
+
+  root.FramiCatalog = {
+    PANEL_WIDTHS: PANEL_WIDTHS, PANEL_HEIGHTS: PANEL_HEIGHTS, ARTICLES: A,
+    clampsPerVerticalJoint: clampsPerVerticalJoint, clampsPerHorizontalJoint: clampsPerHorizontalJoint,
+    tieLevels: tieLevels, taperTieKey: taperTieKey, PRESSURE_CLASSES: PRESSURE_CLASSES,
+    FILLER_COMBOS: FILLER_COMBOS, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
+    bracing: bracing, fmtFI: fmtFI
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

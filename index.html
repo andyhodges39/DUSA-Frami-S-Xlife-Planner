@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F5C000">
+<title>Frami S Xlife Planner</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="hdr">
+  <div id="hdr-r1">
+    <div class="logo"><span class="logo-badge">FRAMI S</span><span class="logo-x">Xlife</span></div>
+    <div class="title">Wall Planner</div>
+    <div class="spacer"></div>
+    <button class="hbtn" id="btn-new" title="New project">➕ New</button>
+    <button class="hbtn" id="btn-open" title="Open a saved project file">📂 Open</button>
+    <button class="hbtn" id="btn-save" title="Download the project as a file">💾 Save</button>
+    <span class="sep">|</span>
+    <button class="hbtn" id="btn-undo" title="Undo (Ctrl+Z)">↶</button>
+    <button class="hbtn" id="btn-redo" title="Redo (Ctrl+Y)">↷</button>
+    <span class="sep">|</span>
+    <button class="hbtn xls" id="btn-csv" title="Export the material list for Excel (CSV)">XLS</button>
+    <button class="hbtn pdf" id="btn-print" title="Print or save as PDF">PDF</button>
+    <button class="hbtn round" id="btn-help" title="Help">?</button>
+    <input type="file" id="file-open" accept=".json,.frami" hidden>
+  </div>
+  <div class="tab-row" id="tabs">
+    <button class="tbtn act" data-tab="structure">Structure</button>
+    <button class="tbtn" data-tab="formwork">Formwork</button>
+    <button class="tbtn" data-tab="material">Material list</button>
+    <span class="sep">|</span>
+    <span class="view-ctl">
+      <button class="tbtn" id="zoom-in" title="Zoom in">+</button>
+      <button class="tbtn" id="zoom-out" title="Zoom out">−</button>
+      <button class="tbtn" id="zoom-fit" title="Zoom to fit">⊡</button>
+      <span id="zoom-lbl" class="muted"></span>
+    </span>
+    <span class="units-note">Imperial · ft-in · lbs · psf</span>
+  </div>
+  <div class="tab-row tools" id="tools-structure">
+    <span class="tg-lbl">HELPERS</span>
+    <button class="tbtn on orthoBtn" id="btn-ortho" title="Ortho: draw at right angles. Hold Shift to toggle temporarily.">Ortho <small>⇧ Shift</small></button>
+    <span class="tg-lbl">WALLS</span>
+    <button class="tbtn act" data-tool="wall">▭ Wall</button>
+    <button class="tbtn" data-tool="rect">⬚ Rectangle</button>
+    <span class="tg-lbl">EDIT</span>
+    <button class="tbtn" data-tool="select">✎ Select</button>
+    <button class="tbtn" id="btn-del" title="Delete the selected wall (Del)">⌫ Delete</button>
+    <button class="tbtn" id="btn-example" title="Load an example building">★ Example</button>
+  </div>
+  <div class="tab-row tools hidden" id="tools-formwork">
+    <span class="tg-lbl">CONCRETE PRESSURE</span>
+    <select id="set-pressure" class="sel">
+      <option value="1000">1000 psf (48 kN/m²): all widths up to 3'-0"</option>
+      <option value="1200">1200 psf (58 kN/m²): widths up to 2'-6"</option>
+      <option value="1500">1500 psf (72 kN/m²): widths up to 2'-0"</option>
+    </select>
+    <span class="tg-lbl">WIND</span>
+    <select id="set-wind" class="sel">
+      <option value="10">10 psf</option>
+      <option value="15">15 psf</option>
+    </select>
+    <span class="tg-lbl">VIEW</span>
+    <button class="tbtn on" id="btn-labels">Panel widths</button>
+    <span class="muted hint-inline">Click a wall to see its elevation.</span>
+  </div>
+</header>
+
+<main id="main">
+  <section id="view-plan" class="view">
+    <div id="canvas-wrap">
+      <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
+
+      <div class="fpanel" id="panel-wall">
+        <div class="fp-hdr">NEW WALL</div>
+        <div class="fp-body">
+          <div class="row2">
+            <label>Thickness<span class="inp"><input id="in-t" value="8"><i>in</i></span></label>
+            <label>Height (pour)<span class="inp"><input id="in-h" value="9'-0&quot;"><i>ft-in</i></span></label>
+          </div>
+          <div class="lbl">Wall thickness goes</div>
+          <div class="seg" id="seg-ref">
+            <button data-ref="left">◀ Left</button>
+            <button data-ref="center" class="act">Centered</button>
+            <button data-ref="right">Right ▶</button>
+          </div>
+          <div class="fp-sub" id="wall-step">START POINT (Enter to set)</div>
+          <div class="row2" id="wall-start">
+            <label>X<span class="inp"><input id="in-x" placeholder="0"><i>ft</i></span></label>
+            <label>Y<span class="inp"><input id="in-y" placeholder="0"><i>ft</i></span></label>
+          </div>
+          <div class="row1 hidden" id="wall-len">
+            <label>Length (type, then Enter)<span class="inp"><input id="in-len" placeholder="e.g. 24'-6&quot;"><i>ft-in</i></span></label>
+          </div>
+          <div class="fp-actions">
+            <button class="btn-yel" id="btn-set">✓ Set</button>
+            <button class="btn-x" id="btn-endchain" title="Finish the wall chain (Esc)">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fpanel hidden" id="panel-rect">
+        <div class="fp-hdr">RECTANGLE</div>
+        <div class="fp-body">
+          <div class="row2">
+            <label>Thickness<span class="inp"><input id="rin-t" value="8"><i>in</i></span></label>
+            <label>Height (pour)<span class="inp"><input id="rin-h" value="9'-0&quot;"><i>ft-in</i></span></label>
+          </div>
+          <div class="row2">
+            <label>Length (X)<span class="inp"><input id="rin-w" value="30'-0&quot;"><i>ft-in</i></span></label>
+            <label>Width (Y)<span class="inp"><input id="rin-d" value="20'-0&quot;"><i>ft-in</i></span></label>
+          </div>
+          <div class="lbl">Dimensions are</div>
+          <div class="seg" id="seg-rref">
+            <button data-ref="outside" class="act">Outside</button>
+            <button data-ref="center">Centerline</button>
+            <button data-ref="inside">Inside</button>
+          </div>
+          <div class="row2">
+            <label>Corner X<span class="inp"><input id="rin-x" value="0"><i>ft</i></span></label>
+            <label>Corner Y<span class="inp"><input id="rin-y" value="0"><i>ft</i></span></label>
+          </div>
+          <div class="fp-actions">
+            <button class="btn-yel" id="btn-rect-place">✓ Place</button>
+          </div>
+          <div class="muted small">Or click two corners on the plan.</div>
+        </div>
+      </div>
+
+      <div id="hint"></div>
+      <div id="cursor-pos" class="muted"></div>
+    </div>
+
+    <div id="elev" class="hidden">
+      <div class="elev-hdr">
+        <span class="tg-lbl" id="elev-title">ELEVATION</span>
+        <span class="muted" id="elev-info"></span>
+        <div class="spacer"></div>
+        <button class="tbtn" id="elev-close">✕</button>
+      </div>
+      <svg id="elev-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </section>
+
+  <section id="view-material" class="view hidden">
+    <div class="mat-wrap">
+      <div class="mat-head">
+        <div>
+          <h2>Material list: Frami S Xlife</h2>
+          <div class="muted" id="mat-sub"></div>
+        </div>
+        <div class="spacer"></div>
+        <button class="hbtn xls" id="btn-csv2">Export XLS (CSV)</button>
+        <button class="hbtn pdf" id="btn-print2">Print / PDF</button>
+      </div>
+      <table id="mat-table">
+        <thead><tr><th>Qty</th><th>Article #</th><th>Description</th><th class="r">Unit wt [lbs]</th><th class="r">Total [lbs]</th></tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+      <h3>Walls</h3>
+      <table id="wall-table">
+        <thead><tr><th>Wall</th><th>Length</th><th>Thickness</th><th>Pour height</th><th>Panel stack</th><th>Face A</th><th>Face B</th><th>Ties</th><th>Bracing</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="disclaimer">
+        Quantities are a planning estimate based on the Frami S Xlife User Information (999803214, 01/2026).
+        Tie and clip counts are simplified. Check the layout against the User Information and with your Doka technician before ordering.
+      </div>
+    </div>
+  </section>
+
+  <aside id="side">
+    <div class="card">
+      <div class="card-hdr">PROJECT</div>
+      <div class="card-body">
+        <input id="proj-name" class="proj-name" value="New project">
+        <div class="stat"><span>Walls</span><b id="st-walls">0</b></div>
+        <div class="stat"><span>Total wall length</span><b id="st-len">0</b></div>
+        <div class="stat"><span>Corners (90°)</span><b id="st-corners">0</b></div>
+        <div class="stat"><span>Formwork area</span><b id="st-area">0</b></div>
+        <div class="stat"><span>Panels</span><b id="st-panels">0</b></div>
+        <div class="stat"><span>Total weight</span><b id="st-weight">0</b></div>
+        <div class="stat"><span>Warnings</span><b id="st-warn" class="w0">0</b></div>
+      </div>
+    </div>
+    <div class="card hidden" id="card-sel">
+      <div class="card-hdr">SELECTED WALL</div>
+      <div class="card-body">
+        <label class="prop">Length<span class="inp"><input id="sel-len"><i>ft-in</i></span></label>
+        <label class="prop">Thickness<span class="inp"><input id="sel-t"><i>in</i></span></label>
+        <label class="prop">Pour height<span class="inp"><input id="sel-h"><i>ft-in</i></span></label>
+        <div class="muted small" id="sel-info"></div>
+        <div class="fp-actions">
+          <button class="btn-x wide" id="sel-del">⌫ Delete wall</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="card-legend">
+      <div class="card-hdr">PANEL WIDTHS</div>
+      <div class="card-body" id="legend"></div>
+    </div>
+    <div class="card" id="card-warn">
+      <div class="card-hdr">WARNINGS</div>
+      <div class="card-body" id="warn-list"><div class="muted small">None</div></div>
+    </div>
+  </aside>
+</main>
+
+<div class="overlay show" id="welcome">
+  <div class="modal">
+    <h1>Frami S Xlife Planner</h1>
+    <div class="muted">Wall formwork planning · imperial units</div>
+    <button class="btn-yel big" id="w-new">➕ New project</button>
+    <button class="btn-dark big" id="w-continue">↻ Continue last project</button>
+    <button class="btn-dark big" id="w-open">📂 Open project file</button>
+    <button class="btn-dark big" id="w-example">★ Load example</button>
+    <div class="muted small">Press ESC to close</div>
+  </div>
+</div>
+
+<div class="overlay" id="help">
+  <div class="modal left">
+    <h2>How to use</h2>
+    <ol>
+      <li><b>Structure:</b> pick <b>Wall</b>, set thickness and height, then click points on the plan. Type a length (for example <code>24'6</code>, <code>24.5</code> or <code>294"</code>) and press Enter to place a wall exactly. Plain numbers are feet. Esc, double-click or right-click ends the chain.</li>
+      <li><b>Ortho</b> keeps walls at right angles. Hold Shift to switch it temporarily.</li>
+      <li><b>Rectangle</b> places four walls from outside, centerline or inside dimensions.</li>
+      <li><b>Select</b> a wall to change its length, thickness or height. Drag on empty space to pan, and use the mouse wheel to zoom.</li>
+      <li><b>Formwork</b> shows the automatic Frami S Xlife layout. Click a wall to see its elevation.</li>
+      <li><b>Material list</b> sums all parts with article numbers and weights. Export it as XLS (CSV) or print it.</li>
+    </ol>
+    <h3>Rules used (User Information 01/2026)</h3>
+    <ul>
+      <li>Panel widths 3'-0", 2'-6", 2'-0", 1'-6", 1'-0", 6". Heights 3', 4', 6', 9', stacked up to 27'.</li>
+      <li>Concrete pressure: 1200 psf allows widths up to 2'-6", and 1500 psf allows up to 2'-0".</li>
+      <li>Closures under 6" use Frami S steel fillers (1", 1 1/2", 2") in 1/2" steps, with adjustable clamps and universal walings.</li>
+      <li>90° corners use a Frami S Xlife inside corner (1'-0" legs) and a Frami S outside corner.</li>
+      <li>Wedge clamps: 2 per joint (3'/4'/6' panels) or 3 per joint (9' panels).</li>
+      <li>Taper ties by wall thickness: 32" (6–12"), 38" (12–18"), 44" (18–24"), 52" (24–30").</li>
+      <li>Bracing on one face, with struts spaced by the max. influence width for 10 or 15 psf wind. At least 2 per gang.</li>
+    </ul>
+    <div class="fp-actions"><button class="btn-yel" id="help-close">Close</button></div>
+  </div>
+</div>
+
+<script src="js/catalog.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
