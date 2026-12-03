@@ -609,6 +609,8 @@
   // ---------- elevation ----------
   function renderElev() {
     var box = $('elev');
+    var rc = U.tab === 'formwork' && U.sel && U.result.columns.filter(function (x) { return x.id === U.sel; })[0];
+    if (rc) { renderColElev(rc); return; }
     var rw = U.tab === 'formwork' && U.sel && U.result.walls.filter(function (x) { return x.id === U.sel; })[0];
     if (!rw || !rw.stack) { box.classList.add('hidden'); return; }
     box.classList.remove('hidden');
@@ -618,7 +620,13 @@
     var maxLen = Math.max.apply(null, rw.faces.map(function (f) { return f.len; }));
     var gap = 34, left = 70;
     var bks = rw.bulkheads || [], BW = 44, BG = 70; // bulkheads drawn at a fixed width, beside face A
-    var sc = Math.min((Wd - left - 20 - bks.length * (BW + BG)) / maxLen, (Ht - 2 * gap - 24) / (2 * stackH));
+    var wsrc = wallById(rw.id), pils = (wsrc && wsrc.pilasters) || [];
+    var pilOn = function (fi) { var side = rw.faces[fi].side; return pils.filter(function (pl) { return (pl.side === -1 ? -1 : 1) === side; }); };
+    var slots = Math.max.apply(null, rw.faces.map(function (f, fi) { return pilOn(fi).length + (fi === 0 ? bks.length : 0); }).concat([0]));
+    var sc = Math.min((Wd - left - 20 - slots * (BW + BG)) / maxLen, (Ht - 2 * gap - 24) / (2 * stackH));
+    // pilaster rows: same stack as the wall, one 3' pilaster panel for the horizontal bands
+    var pilRows = [];
+    rw.stack.forEach(function (hh, row) { if (rw.orient[row] === 'h') { if (row > 0 && rw.orient[row - 1] === 'h') return; hh = 36; } pilRows.push(hh); });
     $('elev-title').textContent = 'ELEVATION · ' + rw.id;
     $('elev-info').textContent = 'Length ' + fmt(rw.L) + ' · thickness ' + fmt(rw.t) + ' · pour height ' + fmt(rw.h) + ' · stack ' + stackLabel(rw);
     rw.faces.forEach(function (f, fi) {
@@ -666,6 +674,29 @@
         el('line', { x1: left, y1: yt - 3, x2: left + f.len * sc, y2: yt - 3, stroke: '#8bc34a', 'stroke-width': 2 }, es);
         wf.pos.forEach(function (px) { var xx = left + px * sc; el('rect', { x: xx - 2, y: yt - 7, width: 4, height: 8, fill: '#8bc34a', stroke: '#0a1020', 'stroke-width': 0.5 }, es); });
       });
+      // pilasters on this face (A013): front view of the front panel between the two pilaster panels
+      pilOn(fi).forEach(function (pl, pi) {
+        var PW = BW + 16, bx = left + maxLen * sc + BG / 2 + (pi + (fi === 0 ? bks.length : 0)) * (BW + BG), by = base;
+        txt(es, bx + PW / 2 - 8, top - 12, 'Pilaster ' + fmt(pl.w) + ' x ' + fmt(pl.d), { fill: '#F5C000', 'font-size': 11, 'font-weight': 700 });
+        var nb = 0;
+        pilRows.forEach(function (ph) {
+          var y0 = by - ph * sc;
+          el('rect', { x: bx - 8, y: y0, width: 8, height: ph * sc, fill: PIL_COLOR, stroke: '#0a1020', 'stroke-width': 0.8 }, es);
+          el('rect', { x: bx + PW - 16, y: y0, width: 8, height: ph * sc, fill: PIL_COLOR, stroke: '#0a1020', 'stroke-width': 0.8 }, es);
+          el('rect', { x: bx, y: y0, width: PW - 16, height: ph * sc, fill: WIDTH_COLORS[pl.w] || IC_COLOR, stroke: '#0a1020', 'stroke-width': 1 }, es);
+          if (ph * sc > 14) txt(es, bx + (PW - 16) / 2, y0 + ph * sc / 2, fmt(pl.w), { fill: '#0a1020', 'font-size': 9, 'font-weight': 700 });
+          if (pl.d <= 20) {
+            var k = { 36: 2, 48: 2, 72: 3, 108: 4 }[ph] || 2; nb += 2 * k;
+            for (var i = 0; i < k; i++) {
+              var yy = y0 + ph * sc * (i + 1) / (k + 1);
+              el('circle', { cx: bx - 4, cy: yy, r: 2.2, fill: '#e3e8f2', stroke: '#0a1020', 'stroke-width': 0.5 }, es);
+              el('circle', { cx: bx + PW - 12, cy: yy, r: 2.2, fill: '#e3e8f2', stroke: '#0a1020', 'stroke-width': 0.5 }, es);
+            }
+          }
+          by = y0;
+        });
+        txt(es, bx + PW / 2 - 8, base + 12, pl.d <= 20 ? nb + ' fixing bolts (A013)' : '+ 2 outside corners (21C)', { fill: '#9aa6bf', 'font-size': 9 });
+      });
       if (fi !== 0) return;
       // bulkheads (stop ends): panel across the wall end with its stop-end waler ties
       bks.forEach(function (bk, bi) {
@@ -688,6 +719,45 @@
         var nt = bk.rows.reduce(function (a, r) { return a + r.ties; }, 0), nw = bk.rows.reduce(function (a, r) { return a + (r.walings || 0); }, 0);
         txt(es, bx + BW / 2, base + 12, bk.method === 'walings' ? nw + ' walings (A016)' : nt + ' stop-end ties', { fill: '#9aa6bf', 'font-size': 9 });
       });
+    });
+  }
+
+  // column elevation (A020): the X side and the Y side, row by row
+  function renderColElev(rc) {
+    var box = $('elev'); box.classList.remove('hidden');
+    var es = $('elev-svg'); es.innerHTML = '';
+    var r = es.getBoundingClientRect(), Wd = r.width || 800, Ht = r.height || 250;
+    $('elev-title').textContent = 'ELEVATION · ' + rc.id;
+    if (!rc.method) { $('elev-info').textContent = 'Not covered by A020: see warnings.'; return; }
+    var H = rc.rows.reduce(function (a, b) { return a + b; }, 0), uni = rc.method === '29';
+    $('elev-info').textContent = fmt(rc.a) + ' x ' + fmt(rc.b) + ' · pour height ' + fmt(rc.h) + ' · ' + (uni ? '4 universal panels (A020 29)' : 'Xlife panels + outside corners (A020 29A)') + ' · bracing: ' + (rc.bracing || '—');
+    var top = 34, left = 70, D = 4.5;
+    var sideW = function (s) { return uni ? 36 : s + 2 * D; };
+    var sc = Math.min((Wd - left - 140) / (sideW(rc.a) + sideW(rc.b) + 60), (Ht - top - 40) / H);
+    var x = left;
+    [['Side X', rc.a], ['Side Y', rc.b]].forEach(function (sd) {
+      var s = sd[1], base = top + H * sc, y = base;
+      txt(es, x, top - 14, sd[0] + ' · ' + fmt(s), { 'text-anchor': 'start', fill: '#F5C000', 'font-size': 11, 'font-weight': 700 });
+      var ph = base - rc.h * sc;
+      el('line', { x1: x - 6, y1: ph, x2: x + sideW(s) * sc + 6, y2: ph, stroke: '#4fc3f7', 'stroke-dasharray': '5 3' }, es);
+      rc.rows.forEach(function (hh) {
+        var y0 = y - hh * sc;
+        if (x === left) txt(es, left - 10, (y + y0) / 2, fmt(hh), { 'text-anchor': 'end', fill: '#9aa6bf', 'font-size': 10 });
+        if (uni) {
+          // universal panel 3'-0" wide: the column side plus the overhang that closes the next side (pinwheel)
+          el('rect', { x: x, y: y0, width: 36 * sc, height: hh * sc, fill: UNI_COLOR, stroke: '#0a1020', 'stroke-width': 1 }, es);
+          el('rect', { x: x + (36 - s - D) * sc, y: y0, width: s * sc, height: hh * sc, fill: 'rgba(10,16,32,.12)', stroke: 'none' }, es);
+          if (hh * sc > 12) txt(es, x + 18 * sc, (y + y0) / 2, 'U 3\' x ' + fmt(hh), { fill: '#0a1020', 'font-size': 10, 'font-weight': 700 });
+        } else {
+          el('rect', { x: x, y: y0, width: D * sc, height: hh * sc, fill: OC_COLOR, stroke: '#0a1020' }, es);
+          el('rect', { x: x + D * sc, y: y0, width: s * sc, height: hh * sc, fill: WIDTH_COLORS[s] || IC_COLOR, stroke: '#0a1020', 'stroke-width': 1 }, es);
+          el('rect', { x: x + (D + s) * sc, y: y0, width: D * sc, height: hh * sc, fill: OC_COLOR, stroke: '#0a1020' }, es);
+          if (hh * sc > 12 && s * sc > 22) txt(es, x + (D + s / 2) * sc, (y + y0) / 2, fmt(s), { fill: '#0a1020', 'font-size': 10, 'font-weight': 700 });
+        }
+        y = y0;
+      });
+      txt(es, x + sideW(s) * sc / 2, base + 14, uni ? 'pinwheel, bolted on the 2" grid' : 'outside corners both ends', { fill: '#9aa6bf', 'font-size': 9 });
+      x += sideW(s) * sc + 80;
     });
   }
 
@@ -964,7 +1034,12 @@
   }
 
   // ---------- UI wiring ----------
-  function flash(msg) { var h = $('hint'); h.textContent = msg; }
+  var toastT = null;
+  function flash(msg) {
+    var t = $('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
   function setTab(t) {
     U.tab = t;
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.classList.toggle('act', b.dataset.tab === t); });
@@ -1024,6 +1099,14 @@
         if (d < bd) { bd = d; best = wallById(rw.id); }
       });
     });
+    S.walls.forEach(function (w) {
+      (w.pilasters || []).forEach(function (pl) {
+        var F = wallFrame(w), side = pl.side === -1 ? -1 : 1;
+        var c = { x: F.p1.x + F.d.x * pl.pos + F.n.x * side * (w.t / 2 + pl.d / 2), y: F.p1.y + F.d.y * pl.pos + F.n.y * side * (w.t / 2 + pl.d / 2) };
+        var d = dist(p, c) - Math.max(pl.w, pl.d) / 2;
+        if (d < bd) { bd = d; best = w; }
+      });
+    });
     (S.columns || []).forEach(function (c) {
       var d = Math.max(Math.abs(p.x - c.x) - c.a / 2, Math.abs(p.y - c.y) - c.b / 2) - 6;
       if (d < bd) { bd = d; best = c; }
@@ -1066,7 +1149,10 @@
     newWall({ x: 52 * 12, y: 6 }, { x: 52 * 12 + 32 * 12 + 6, y: 6 }, 12, 12 * 12);
     S.walls[0].pilasters = [{ pos: 20 * 12, side: 1, w: 24, d: 12 }];
     S.columns = [{ id: 'C' + (S.nextId++), x: 20 * 12, y: 14 * 12, a: 18, b: 18, h: 108 }];
+    U.sel = null; closeOverlays();
+    setTab('formwork');
     changed(); fitView();
+    flash('Example loaded: 5 walls, a pilaster and a column. Click a wall, pilaster or column to see its elevation.');
   }
 
   function bind() {
@@ -1076,7 +1162,7 @@
     $('btn-ortho').onclick = function () { U.ortho = !U.ortho; this.classList.toggle('on', U.ortho); };
     $('btn-labels').onclick = function () { U.labels = !U.labels; this.classList.toggle('on', U.labels); renderAll(); };
     $('btn-del').onclick = deleteSel; $('sel-del').onclick = deleteSel;
-    $('btn-example').onclick = example;
+    $('btn-example').onclick = example; $('btn-example2').onclick = example;
     $('zoom-in').onclick = function () { zoomAt(1.25); };
     $('zoom-out').onclick = function () { zoomAt(0.8); };
     $('zoom-fit').onclick = fitView;
