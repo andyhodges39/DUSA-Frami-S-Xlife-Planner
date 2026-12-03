@@ -363,11 +363,19 @@
       poly(gWalls, rectPts(c, X, Y, -a, a, -b, b), { fill: fw ? '#26324d' : CONC, stroke: sel ? '#F5C000' : bad ? '#ff9800' : '#8fa3c7', 'stroke-width': sel ? 2.5 : 1.2, class: 'wall' });
       if (fw && rc && rc.method) {
         if (rc.method === '29A') {
-          var colA = WIDTH_COLORS[c.a] || IC_COLOR, colB = WIDTH_COLORS[c.b] || IC_COLOR;
-          poly(gWalls, rectPts(c, X, Y, -a, a, -b - D, -b), { fill: colA, stroke: '#0a1020', 'stroke-width': 0.8 });
-          poly(gWalls, rectPts(c, X, Y, -a, a, b, b + D), { fill: colA, stroke: '#0a1020', 'stroke-width': 0.8 });
-          poly(gWalls, rectPts(c, X, Y, -a - D, -a, -b, b), { fill: colB, stroke: '#0a1020', 'stroke-width': 0.8 });
-          poly(gWalls, rectPts(c, X, Y, a, a + D, -b, b), { fill: colB, stroke: '#0a1020', 'stroke-width': 0.8 });
+          var pc = function (pt) { return pt.filler ? FILLER_COLOR : WIDTH_COLORS[pt.w] || IC_COLOR; };
+          var s0 = -a;
+          rc.sides.a.forEach(function (pt) {
+            poly(gWalls, rectPts(c, X, Y, s0, s0 + pt.w, -b - D, -b), { fill: pc(pt), stroke: '#0a1020', 'stroke-width': 0.8 });
+            poly(gWalls, rectPts(c, X, Y, s0, s0 + pt.w, b, b + D), { fill: pc(pt), stroke: '#0a1020', 'stroke-width': 0.8 });
+            s0 += pt.w;
+          });
+          s0 = -b;
+          rc.sides.b.forEach(function (pt) {
+            poly(gWalls, rectPts(c, X, Y, -a - D, -a, s0, s0 + pt.w), { fill: pc(pt), stroke: '#0a1020', 'stroke-width': 0.8 });
+            poly(gWalls, rectPts(c, X, Y, a, a + D, s0, s0 + pt.w), { fill: pc(pt), stroke: '#0a1020', 'stroke-width': 0.8 });
+            s0 += pt.w;
+          });
           [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (k) { poly(gWalls, rectPts(c, X, Y, k[0] * a, k[0] * (a + D), k[1] * b, k[1] * (b + D)), { fill: OC_COLOR, stroke: '#000', 'stroke-width': 0.6 }); });
         } else {
           // pinwheel of four universal panels
@@ -594,6 +602,7 @@
       });
     });
   }
+  function sideTxt(parts) { return parts.map(function (p) { return fmt(p.w) + (p.filler ? ' filler block' : ' panel'); }).join(' + ') + ' + 2 outside corners'; }
   function renderColumnCard() {
     var c = U.sel && colById(U.sel);
     $('card-col').classList.toggle('hidden', !c);
@@ -605,7 +614,8 @@
     if (ae !== $('col-b')) $('col-b').value = fmt(c.b).replace('"', '');
     if (ae !== $('col-h')) $('col-h').value = fmt(c.h);
     $('col-ch').checked = !!c.chamfer;
-    $('col-info').innerHTML = rc && rc.method ? ((rc.method === '29A' ? 'Xlife panels + Frami S outside corners (A020 29A)' : '4 Xlife universal panels, pinwheel (A020 29)') +
+    if (ae !== $('col-form')) $('col-form').value = c.form === 'univ' ? 'univ' : 'oc';
+    $('col-info').innerHTML = rc && rc.method ? ((rc.method === '29A' ? 'Xlife panels + Frami S outside corners (A020 29A)<br>Side X: ' + sideTxt(rc.sides.a) + '<br>Side Y: ' + sideTxt(rc.sides.b) : '4 Xlife universal panels, pinwheel (A020 29)') +
       '<br>Panel stack: ' + rc.rows.map(fmt).join(' + ') + '<br>Bracing: ' + (rc.bracing || '—') + '<br>Concrete pressure up to 1,650 psf') : 'Not covered by A020: see warnings.';
   }
   function applyColProp(key, id, unit) {
@@ -806,7 +816,7 @@
     var sideW = function (s) { return uni ? 36 : s + 2 * D; };
     var sc = Math.min((Wd - left - 140) / (sideW(rc.a) + sideW(rc.b) + 60), (Ht - top - 40) / H);
     var x = left;
-    [['Side X', rc.a], ['Side Y', rc.b]].forEach(function (sd) {
+    [['Side X', rc.a, rc.sides ? rc.sides.a : []], ['Side Y', rc.b, rc.sides ? rc.sides.b : []]].forEach(function (sd) {
       var s = sd[1], base = top + H * sc, y = base;
       txt(es, x, top - 14, sd[0] + ' · ' + fmt(s), { 'text-anchor': 'start', fill: '#F5C000', 'font-size': 11, 'font-weight': 700 });
       var ph = base - rc.h * sc;
@@ -821,9 +831,13 @@
           if (hh * sc > 12) txt(es, x + 18 * sc, (y + y0) / 2, 'U 3\' x ' + fmt(hh), { fill: '#0a1020', 'font-size': 10, 'font-weight': 700 });
         } else {
           el('rect', { x: x, y: y0, width: D * sc, height: hh * sc, fill: OC_COLOR, stroke: '#0a1020' }, es);
-          el('rect', { x: x + D * sc, y: y0, width: s * sc, height: hh * sc, fill: WIDTH_COLORS[s] || IC_COLOR, stroke: '#0a1020', 'stroke-width': 1 }, es);
+          var px = x + D * sc;
+          sd[2].forEach(function (pt) {
+            el('rect', { x: px, y: y0, width: pt.w * sc, height: hh * sc, fill: pt.filler ? FILLER_COLOR : WIDTH_COLORS[pt.w] || IC_COLOR, stroke: '#0a1020', 'stroke-width': 1 }, es);
+            if (hh * sc > 12 && pt.w * sc > 22) txt(es, px + pt.w * sc / 2, (y + y0) / 2, fmt(pt.w), { fill: '#0a1020', 'font-size': 10, 'font-weight': 700 });
+            px += pt.w * sc;
+          });
           el('rect', { x: x + (D + s) * sc, y: y0, width: D * sc, height: hh * sc, fill: OC_COLOR, stroke: '#0a1020' }, es);
-          if (hh * sc > 12 && s * sc > 22) txt(es, x + (D + s / 2) * sc, (y + y0) / 2, fmt(s), { fill: '#0a1020', 'font-size': 10, 'font-weight': 700 });
         }
         y = y0;
       });
@@ -1381,6 +1395,7 @@
     onEnterBlur('col-a', function () { applyColProp('a', 'col-a', 'in'); });
     onEnterBlur('col-b', function () { applyColProp('b', 'col-b', 'in'); });
     onEnterBlur('col-h', function () { applyColProp('h', 'col-h', 'ft'); });
+    $('col-form').onchange = function () { var c = colById(U.sel); if (!c) return; pushUndo(); c.form = this.value; changed(); };
     $('col-ch').onchange = function () { var c = colById(U.sel); if (!c) return; pushUndo(); c.chamfer = this.checked; changed(); };
     $('col-del').onclick = deleteSel;
     $('sheet-close').onclick = closeOverlays;
