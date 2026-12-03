@@ -69,6 +69,13 @@
   add('anchor', 'Doka express anchor 16x125mm', '588631000', 0.68);
   add('coil', 'Doka coil 16mm', '588633000', 0.02);
 
+  // Job-built filler block (dimensional lumber / plywood), cut to width. Not a Doka article.
+  function fillerBlockKey(w, h) {
+    var key = 'fb_' + w + 'x' + h;
+    if (!A[key]) A[key] = { key: key, name: 'Filler block ' + fmtFI(w) + ' x ' + fmtFI(h) + ' (job-built timber)', art: '', lbs: 0, sort: w * 1000 + h };
+    return key;
+  }
+
   // Inter-panel connection: Frami wedge clamps per vertical joint, upright panels (p. 21)
   function clampsPerVerticalJoint(h) { return h >= 108 ? 3 : 2; }
   // Wedge clamps along a horizontal joint (stacked panels), by panel width (p. 21 horizontal table)
@@ -152,7 +159,7 @@
     PANEL_WIDTHS: PANEL_WIDTHS, PANEL_HEIGHTS: PANEL_HEIGHTS, ARTICLES: A,
     clampsPerVerticalJoint: clampsPerVerticalJoint, clampsPerHorizontalJoint: clampsPerHorizontalJoint,
     tieLevels: tieLevels, taperTieKey: taperTieKey, PRESSURE_CLASSES: PRESSURE_CLASSES,
-    FILLER_COMBOS: FILLER_COMBOS, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
+    FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
     bracing: bracing, fmtFI: fmtFI
   };
 })(typeof window !== 'undefined' ? window : globalThis);

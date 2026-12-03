@@ -11,10 +11,10 @@ Open `index.html` in a browser. There's no build step and no server.
 - **Formwork:** lays out Frami S Xlife panels automatically on both faces of every wall:
   - panel widths 3'-0" … 6", limited by the permitted concrete pressure (1000 / 1200 / 1500 psf)
   - vertical stacking of 3', 4', 6' and 9' panels up to 27'
-  - Frami S steel fillers (1", 1 1/2", 2") for closures in 1/2" steps
+  - job-built timber filler blocks, cut to width, for closures under 6" (bridged with universal walings and wedge clamps)
   - 90° corners with a Frami S Xlife inside corner and a Frami S outside corner
   - an elevation view of each wall face
-- **Material list:** panels, corners, fillers, wedge clamps, Frami clamps, adjustable clamps, walings, taper ties (by wall thickness), Super plates, plumbing struts and anchors, with Doka article numbers and weights. Export it as CSV (opens in Excel) or print it to PDF.
+- **Material list:** panels, corners, filler blocks, wedge clamps, Frami clamps, walings, taper ties (by wall thickness), Super plates, plumbing struts and anchors, with Doka article numbers and weights. Export it as CSV (opens in Excel) or print it to PDF.
 - Projects autosave in the browser and can be saved or opened as `.frami.json` files.
 
 ## Source data
@@ -25,7 +25,7 @@ The rules live in `js/catalog.js`. The layout and material logic is in `js/engin
 ## Not yet covered
 
 Acute/obtuse corners, T-junctions, bulkheads/stop-ends, columns, footings, the 8'-0"x9'-0" panel, horizontal panel use, universal-panel corners, lifting accessories and platforms.
-Tie and clip quantities are simplified estimates. Check every plan against the User Information and with a Doka technician.
+Tie quantities are simplified estimates. Check every plan against the User Information and with a Doka technician.
 
 ## Files
 

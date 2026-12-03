@@ -6,7 +6,7 @@
   var NS = 'http://www.w3.org/2000/svg';
 
   var WIDTH_COLORS = { 36: '#F5C000', 30: '#ff9800', 24: '#66bb6a', 18: '#26c6da', 12: '#42a5f5', 6: '#ab47bc' };
-  var FILLER_COLOR = '#ef5350', IC_COLOR = '#cfd8dc', OC_COLOR = '#ffffff';
+  var FILLER_COLOR = '#a1724e', IC_COLOR = '#cfd8dc', OC_COLOR = '#ffffff';
 
   // ---------- state ----------
   var S = { name: 'New project', walls: [], settings: { pressure: 1000, wind: 10 }, nextId: 1 };
@@ -374,7 +374,7 @@
       var ok = w <= st.maxPanelWidth;
       lg.insertAdjacentHTML('beforeend', '<div class="lg"' + (ok ? '' : ' style="opacity:.35"') + '><i style="background:' + WIDTH_COLORS[w] + '"></i>' + fmt(w) + (ok ? '' : ' (not allowed at this pressure)') + '</div>');
     });
-    lg.insertAdjacentHTML('beforeend', '<div class="lg"><i style="background:' + FILLER_COLOR + '"></i>Steel filler</div><div class="lg"><i style="background:' + IC_COLOR + '"></i>Inside corner</div><div class="lg"><i style="background:' + OC_COLOR + '"></i>Outside corner</div>');
+    lg.insertAdjacentHTML('beforeend', '<div class="lg"><i style="background:' + FILLER_COLOR + '"></i>Filler block (timber)</div><div class="lg"><i style="background:' + IC_COLOR + '"></i>Inside corner</div><div class="lg"><i style="background:' + OC_COLOR + '"></i>Outside corner</div>');
     // selection
     var w = U.sel && wallById(U.sel);
     $('card-sel').classList.toggle('hidden', !w);
@@ -435,7 +435,7 @@
 
   // ---------- material ----------
   function bomGroups(rows) {
-    var groups = [['Panels', /^panel_/], ['Corners', /^(ic|oc)_/], ['Fillers', /^filler_/], ['Connectors', /^(wedge|clamp|adjclamp|clip|waling)/],
+    var groups = [['Panels', /^panel_/], ['Corners', /^(ic|oc)_/], ['Filler blocks (job-built, by others)', /^fb_/], ['Connectors', /^(wedge|clamp|adjclamp|clip|waling)/],
       ['Form ties', /^(tt|superplate)/], ['Plumbing accessories', /^(strut|propshoe|pipe|speed|bracinghead|anchor|coil)/]];
     return groups.map(function (g) { return { name: g[0], rows: rows.filter(function (r) { return g[1].test(r.key); }) }; }).filter(function (g) { return g.rows.length; });
   }
@@ -449,7 +449,7 @@
       tb.insertAdjacentHTML('beforeend', '<tr class="grp"><td colspan="5">' + g.name + '</td></tr>');
       g.rows.forEach(function (x) {
         total += x.total;
-        tb.insertAdjacentHTML('beforeend', '<tr><td>' + x.qty + '</td><td>' + x.art + '</td><td>' + esc(x.name) + '</td><td class="r">' + x.lbs.toFixed(2) + '</td><td class="r">' + Math.round(x.total).toLocaleString('en-US') + '</td></tr>');
+        tb.insertAdjacentHTML('beforeend', '<tr><td>' + x.qty + '</td><td>' + (x.art || '—') + '</td><td>' + esc(x.name) + '</td><td class="r">' + (x.lbs ? x.lbs.toFixed(2) : '—') + '</td><td class="r">' + (x.lbs ? Math.round(x.total).toLocaleString('en-US') : '—') + '</td></tr>');
       });
     });
     if (!rows.length) tb.innerHTML = '<tr><td colspan="5" class="muted">Draw walls in the Structure tab to get a material list.</td></tr>';

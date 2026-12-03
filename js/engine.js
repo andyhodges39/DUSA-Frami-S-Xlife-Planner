@@ -25,16 +25,14 @@
     return best ? best.s.slice() : null;
   }
 
-  // Fill a straight run with panels (widest first) and a steel-filler closure.
+  // Fill a straight run with panels (widest first) and a job-built filler block for the rest.
+  // Filler blocks are cut to the exact width, so any closure under 6" can be made.
   function fillRun(length, maxW) {
     var res = { items: [], gap: 0, warnings: [] };
     if (length <= 0.01) return res;
     var L = Math.round(length * 16) / 16;
     var base = Math.floor(L / 6 + 1e-9) * 6;
-    var r = L - base;
-    var rh = Math.round(r * 2) / 2;
-    if (rh >= 6) { base += 6; rh = 0; }
-    if (Math.abs(r - rh) > 0.01 && !(rh === 0 && r > 5.5)) res.gap = r - rh;
+    var r = Math.round((L - base) * 16) / 16;
     var widths = C.PANEL_WIDTHS.filter(function (w) { return w <= maxW; });
     var rest = base;
     widths.forEach(function (w) {
@@ -42,11 +40,9 @@
       for (var i = 0; i < k; i++) res.items.push({ type: 'panel', w: w });
       rest -= k * w;
     });
-    if (rh === 0.5) {
-      res.gap += 0.5;
-      res.warnings.push('1/2" closure cannot be made with steel fillers: use a job-built timber filler or adjust the wall length.');
-    } else if (rh >= 1) {
-      res.items.push({ type: 'filler', w: rh, combo: C.FILLER_COMBOS[rh].slice() });
+    if (r > 0.01) {
+      if (r < 1) res.warnings.push('Filler block only ' + C.fmtFI(r) + ' wide: consider shimming instead, or adjust the wall length.');
+      res.items.push({ type: 'filler', w: r });
     }
     return res;
   }
@@ -177,9 +173,11 @@
               addB('panel_' + it.w + 'x' + hh, 1); panelCount++;
               if (row > 0) addB('wedge', C.clampsPerHorizontalJoint(it.w));
             } else if (it.type === 'filler') {
-              it.combo.forEach(function (fw) { addB('filler_' + fw + 'x' + hh, 1); addB('clip', 2); });
-              addB('adjclamp', C.clampsPerVerticalJoint(hh));
-              if (!(it.combo.length === 1 && it.combo[0] === 2)) addB('waling125', C.tieLevels(hh));
+              // job-built filler block, bridged by Frami universal walings fixed with wedge clamps
+              addB(C.fillerBlockKey(it.w, hh), 1);
+              var nWal = C.clampsPerVerticalJoint(hh);
+              addB('waling125', nWal);
+              addB('wedge', nWal * 2);
             }
             var nx = seq[i + 1];
             if (nx && it.type !== 'filler' && nx.type !== 'filler') addB('wedge', C.clampsPerVerticalJoint(hh));
@@ -230,12 +228,14 @@
   }
 
   function bomRows(bom) {
-    var order = ['panel_', 'ic_', 'oc_', 'filler_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'tt', 'superplate', 'strut', 'propshoe', 'pipe', 'speed', 'bracinghead', 'anchor', 'coil'];
+    var order = ['panel_', 'ic_', 'oc_', 'fb_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'tt', 'superplate', 'strut', 'propshoe', 'pipe', 'speed', 'bracinghead', 'anchor', 'coil'];
     function rank(k) { for (var i = 0; i < order.length; i++) if (k.indexOf(order[i]) === 0) return i; return 99; }
     return Object.keys(bom).sort(function (a, b) {
       var r = rank(a) - rank(b);
       if (r) return r;
-      return C.ARTICLES[a].art < C.ARTICLES[b].art ? -1 : 1;
+      var A1 = C.ARTICLES[a], B1 = C.ARTICLES[b];
+      if (A1.sort != null && B1.sort != null) return B1.sort - A1.sort;
+      return A1.art < B1.art ? -1 : 1;
     }).map(function (k) {
       var a = C.ARTICLES[k];
       return { key: k, art: a.art, name: a.name, qty: bom[k], lbs: a.lbs, total: bom[k] * a.lbs };
