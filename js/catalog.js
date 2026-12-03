@@ -48,6 +48,7 @@
   });
 
   add('wedge', 'Frami wedge clamp', '588441000', 2.4);
+  add('stopend', 'Frami stop-end waler tie 15-45cm', '588498000', 19.4);
   add('clamp', 'Frami clamp', '588433000', 2.6);
   add('adjclamp', 'Frami adjustable clamp', '588436000', 7.9);
   add('clip', 'Frami clip', '588434000', 0.57);
@@ -80,6 +81,10 @@
   function clampsPerVerticalJoint(h) { return h >= 108 ? 3 : 2; }
   // Wedge clamps along a horizontal joint (stacked panels), by panel width (p. 21 horizontal table)
   function clampsPerHorizontalJoint(w) { return w >= 24 ? 2 : 1; }
+
+  // Frami stop-end waler ties 15-45cm per bulkhead panel, upright, by height (p. 48).
+  // Wall thickness 6" to 18". Single panels not part of a gang need at least 2.
+  function stopEndTies(h) { return h >= 108 ? 3 : h >= 48 ? 2 : 1; }
 
   // Tie levels per panel height (p. 18 system grid; 9' panels need only 2 ties in the vertical, p. 23).
   function tieLevels(h) { return h >= 72 ? 2 : 1; }
@@ -158,7 +163,7 @@
   root.FramiCatalog = {
     PANEL_WIDTHS: PANEL_WIDTHS, PANEL_HEIGHTS: PANEL_HEIGHTS, ARTICLES: A,
     clampsPerVerticalJoint: clampsPerVerticalJoint, clampsPerHorizontalJoint: clampsPerHorizontalJoint,
-    tieLevels: tieLevels, taperTieKey: taperTieKey, PRESSURE_CLASSES: PRESSURE_CLASSES,
+    tieLevels: tieLevels, stopEndTies: stopEndTies, taperTieKey: taperTieKey, PRESSURE_CLASSES: PRESSURE_CLASSES,
     FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
     bracing: bracing, fmtFI: fmtFI
   };

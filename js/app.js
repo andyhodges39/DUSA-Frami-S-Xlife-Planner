@@ -293,6 +293,13 @@
 
   function renderFaces(rw) {
     var D = 4.5; // panel depth drawn (in)
+    (rw.bulkheads || []).forEach(function (bk) {
+      // bulkhead panel across the open end, just outside it
+      var c0 = { x: bk.p.x - bk.n.x * bk.w / 2, y: bk.p.y - bk.n.y * bk.w / 2 }, c1 = { x: bk.p.x + bk.n.x * bk.w / 2, y: bk.p.y + bk.n.y * bk.w / 2 };
+      poly(gWalls, [c0, c1, { x: c1.x + bk.d.x * D, y: c1.y + bk.d.y * D }, { x: c0.x + bk.d.x * D, y: c0.y + bk.d.y * D }], { fill: WIDTH_COLORS[bk.w], stroke: '#e3e8f2', 'stroke-width': 1.2 });
+      var q = W2S({ x: bk.p.x + bk.d.x * (D + 8 / U.view.s * 1.5), y: bk.p.y + bk.d.y * (D + 8 / U.view.s * 1.5) });
+      if (U.labels) txt(gWalls, q.x, q.y, 'Bulkhead', { fill: '#ccd', 'font-size': 9, 'pointer-events': 'none' });
+    });
     rw.faces.forEach(function (f) {
       var dd = { x: (f.b.x - f.a.x) / f.len, y: (f.b.y - f.a.y) / f.len };
       f.items.forEach(function (it) {
@@ -398,7 +405,7 @@
       if (ae !== $('sel-t')) $('sel-t').value = fmt(w.t).replace('"', '');
       if (ae !== $('sel-h')) $('sel-h').value = fmt(w.h);
       $('card-sel').querySelector('.card-hdr').textContent = 'SELECTED WALL · ' + w.id;
-      $('sel-info').innerHTML = rw.stack ? ('Panel stack: ' + stackLabel(rw) + '<br>Bracing: ' + rw.bracing.count + ' × ' + rw.bracing.label + '<br>Ties: ' + rw.ties) : '';
+      $('sel-info').innerHTML = rw.stack ? ('Panel stack: ' + stackLabel(rw) + '<br>Bracing: ' + rw.bracing.count + ' × ' + rw.bracing.label + '<br>Ties: ' + rw.ties + (rw.bulkheads && rw.bulkheads.length ? '<br>Bulkheads: ' + rw.bulkheads.length + ' × ' + fmt(rw.bulkheads[0].w) + ' panel + stop-end waler ties' : '')) : '';
     }
   }
 
@@ -457,7 +464,7 @@
 
   // ---------- material ----------
   function bomGroups(rows) {
-    var groups = [['Panels', /^panel_/], ['Corners', /^(ic|oc)_/], ['Filler blocks (job-built, by others)', /^fb_/], ['Connectors', /^(wedge|clamp|adjclamp|clip|waling)/],
+    var groups = [['Panels', /^panel_/], ['Corners', /^(ic|oc)_/], ['Filler blocks (job-built, by others)', /^fb_/], ['Connectors', /^(wedge|clamp|adjclamp|clip|waling)/], ['Bulkheads', /^stopend/],
       ['Form ties', /^(tt|superplate)/], ['Plumbing accessories', /^(strut|propshoe|pipe|speed|bracinghead|anchor|coil)/]];
     return groups.map(function (g) { return { name: g[0], rows: rows.filter(function (r) { return g[1].test(r.key); }) }; }).filter(function (g) { return g.rows.length; });
   }

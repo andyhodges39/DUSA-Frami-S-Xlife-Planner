@@ -248,6 +248,24 @@
         });
       });
 
+      // --- bulkheads (stop ends) at open wall ends: panel across the end + stop-end waler ties (p. 48) ---
+      res.bulkheads = [];
+      [0, 1].forEach(function (k) {
+        if (w.ends[k].type !== 'free') return;
+        var wb = C.PANEL_WIDTHS.slice().reverse().filter(function (pw) { return pw >= w.t - 0.01 && pw <= maxW; })[0];
+        if (!wb) { warn('Open end: wall is too thick for a bulkhead panel; form the bulkhead by other means.', w.id); return; }
+        var tieOk = w.t >= 6 - 0.01 && w.t <= 18 + 0.01;
+        if (!tieOk) warn('Open end: stop-end waler ties 15-45cm cover walls 6" to 18" thick. Use universal walings or an outside-corner bulkhead here (not yet in the planner).', w.id);
+        stack.forEach(function (hh, row) {
+          var ph = stack.orient[row] === 'h' ? 36 : hh;
+          if (stack.orient[row] === 'h' && row > 0 && stack.orient[row - 1] === 'h') return; // one 3' panel covers stacked bands
+          addB('panel_' + wb + 'x' + ph, 1); panelCount++;
+          if (row > 0) addB('wedge', C.clampsPerHorizontalJoint(wb));
+          if (tieOk) addB('stopend', stack.length === 1 && ph === 36 ? 2 : C.stopEndTies(ph));
+        });
+        res.bulkheads.push({ end: k, w: wb, p: k === 0 ? w.p1 : w.p2, d: k === 0 ? mul(w.d, -1) : w.d, n: w.n, t: w.t });
+      });
+
       // --- ties (through both faces: count once per wall) ---
       var ttKey = C.taperTieKey(w.t);
       var ties = 0;
@@ -298,7 +316,7 @@
   }
 
   function bomRows(bom) {
-    var order = ['panel_', 'ic_', 'oc_', 'fb_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'tt', 'superplate', 'strut', 'propshoe', 'pipe', 'speed', 'bracinghead', 'anchor', 'coil'];
+    var order = ['panel_', 'ic_', 'oc_', 'fb_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'stopend', 'tt', 'superplate', 'strut', 'propshoe', 'pipe', 'speed', 'bracinghead', 'anchor', 'coil'];
     function rank(k) { for (var i = 0; i < order.length; i++) if (k.indexOf(order[i]) === 0) return i; return 99; }
     return Object.keys(bom).sort(function (a, b) {
       var r = rank(a) - rank(b);
