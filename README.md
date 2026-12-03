@@ -13,7 +13,9 @@ Open `index.html` in a browser. There's no build step and no server.
   - panel widths 3'-0" … 6", limited by the permitted concrete pressure (1000 / 1200 / 1500 psf)
   - walls up to 9': upright 3', 4', 6' or 9' panels; taller walls use the 6" grid, with upright 9' panels and panels laid horizontally on top ("3 up, 1 down": 12' = three 3'x9' upright under one 3'x9' laid flat), up to 27'. Upright-only stacking is an option
   - job-built timber filler blocks, cut to width, for closures under 6" (bridged with universal walings and wedge clamps)
-  - 90° corners with a Frami S Xlife inside corner and a Frami S outside corner
+  - 90° corners (A011), hinged corners from 60° to 180° (A015), T-walls (A014) and lumber bulkheads with stop-end waler ties or universal walings (A016/A017)
+  - plumbing accessories by the A005 spacing chart (struts 260/340/540, pipe braces 22'-40', bracing heads and clips, express anchors)
+  - optional Frami bracket 60 walkways (A004) and crane-handled gangs with lifting hooks (A022)
   - an elevation view of each wall face
 - **Material list:** panels, corners, filler blocks, wedge clamps, Frami clamps, walings, taper ties (by wall thickness), Super plates, plumbing struts and anchors, with Doka article numbers and weights. Export it as CSV (opens in Excel) or print it to PDF.
 - Projects autosave in the browser and can be saved or opened as `.frami.json` files.
@@ -26,7 +28,7 @@ The rules live in `js/catalog.js`. The layout and material logic is in `js/engin
 
 ## Not yet covered
 
-Acute/obtuse corners, T-junctions, bulkheads/stop-ends, columns, footings, the 8'-0"x9'-0" panel, horizontal panel use, universal-panel corners, lifting accessories and platforms.
+Pilasters, overlaps, columns, bias-cut walls and shafts, pedestals and grade beams (sheets A012, A013, A018, A020–A024) are in progress.
 Tie quantities are simplified estimates. Check every plan against the User Information and with a Doka technician.
 
 ## Files

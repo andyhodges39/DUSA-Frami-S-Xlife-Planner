@@ -103,7 +103,7 @@
     undoStack = []; redoStack = []; U.sel = null; U.chain = null;
     $('proj-name').value = S.name;
     if (!S.settings.stacking) S.settings.stacking = 'h';
-    $('set-pressure').value = S.settings.pressure; $('set-wind').value = S.settings.wind; $('set-stack').value = S.settings.stacking;
+    $('set-pressure').value = S.settings.pressure; $('set-wind').value = S.settings.wind; $('set-stack').value = S.settings.stacking; $('set-walkway').value = S.settings.walkway || 'none'; $('set-crane').value = S.settings.crane || 'hand';
     changed(); fitView();
   }
 
@@ -406,7 +406,7 @@
       if (ae !== $('sel-t')) $('sel-t').value = fmt(w.t).replace('"', '');
       if (ae !== $('sel-h')) $('sel-h').value = fmt(w.h);
       $('card-sel').querySelector('.card-hdr').textContent = 'SELECTED WALL · ' + w.id;
-      $('sel-info').innerHTML = rw.stack ? ('Panel stack: ' + stackLabel(rw) + '<br>Bracing: ' + rw.bracing.count + ' × ' + rw.bracing.label + '<br>Ties: ' + rw.ties + (rw.bulkheads && rw.bulkheads.length ? '<br>Bulkheads: ' + rw.bulkheads.length + ' × lumber + ' + (rw.bulkheads[0].method === 'walings' ? 'universal walings' : 'stop-end waler ties') : '')) : '';
+      $('sel-info').innerHTML = rw.stack ? ('Panel stack: ' + stackLabel(rw) + (rw.bracing ? '<br>Bracing (A005): ' + rw.bracing.count + ' × ' + rw.bracing.label.split(' + ')[0] + ' @ ' + fmt(rw.bracing.influence) + ' max o/c' + (rw.bracing.pipes ? ', ' + rw.bracing.pipes + ' × pipe brace 22\'-40\' @ ' + fmt(rw.bracing.pipeInfluence) : '') : '') + (rw.walkway ? '<br>Walkway (A004): bracket 60 @ ' + fmt(rw.walkway.spacing) + ' o/c, ' + rw.walkway.faces.reduce(function (a, f) { return a + f.pos.length; }, 0) + ' brackets' : '') + (rw.gangs ? '<br>Crane gangs (A022): ' + rw.gangs.count + ' gangs, max ' + fmt(rw.gangs.maxW) + ' wide' : '') + '<br>Ties: ' + rw.ties + (rw.bulkheads && rw.bulkheads.length ? '<br>Bulkheads: ' + rw.bulkheads.length + ' × lumber + ' + (rw.bulkheads[0].method === 'walings' ? 'universal walings' : 'stop-end waler ties') : '')) : '';
     }
   }
 
@@ -426,7 +426,7 @@
     var maxLen = Math.max.apply(null, rw.faces.map(function (f) { return f.len; }));
     var gap = 34, left = 70;
     var bks = rw.bulkheads || [], BW = 44, BG = 70; // bulkheads drawn at a fixed width, beside face A
-    var sc = Math.min((Wd - left - 20 - bks.length * (BW + BG)) / maxLen, (Ht - 2 * gap - 10) / (2 * stackH));
+    var sc = Math.min((Wd - left - 20 - bks.length * (BW + BG)) / maxLen, (Ht - 2 * gap - 24) / (2 * stackH));
     $('elev-title').textContent = 'ELEVATION · ' + rw.id;
     $('elev-info').textContent = 'Length ' + fmt(rw.L) + ' · thickness ' + fmt(rw.t) + ' · pour height ' + fmt(rw.h) + ' · stack ' + stackLabel(rw);
     rw.faces.forEach(function (f, fi) {
@@ -462,6 +462,18 @@
         });
         y = y0;
       });
+      // plumbing accessories (A005): S = strut, P = pipe brace, at the base of the braced face
+      if (rw.bracing && rw.bracing.face === fi) {
+        rw.bracing.struts.forEach(function (px) { var xx = left + px * sc; el('path', { d: 'M' + (xx - 5) + ',' + (base + 9) + 'L' + xx + ',' + (base + 1) + 'L' + (xx + 5) + ',' + (base + 9) + 'Z', fill: '#ff8a3d', stroke: '#0a1020', 'stroke-width': 0.6 }, es); txt(es, xx, base + 16, 'S', { fill: '#ff8a3d', 'font-size': 8, 'font-weight': 700 }); });
+        rw.bracing.pipePos.forEach(function (px) { var xx = left + px * sc + 8; el('path', { d: 'M' + (xx - 5) + ',' + (base + 9) + 'L' + xx + ',' + (base + 1) + 'L' + (xx + 5) + ',' + (base + 9) + 'Z', fill: '#ce93d8', stroke: '#0a1020', 'stroke-width': 0.6 }, es); txt(es, xx, base + 16, 'P', { fill: '#ce93d8', 'font-size': 8, 'font-weight': 700 }); });
+      }
+      // walkway brackets (A004) along the top of the face
+      (rw.walkway ? rw.walkway.faces : []).forEach(function (wf) {
+        if (wf.face !== fi) return;
+        var yt = base - stackH * sc;
+        el('line', { x1: left, y1: yt - 3, x2: left + f.len * sc, y2: yt - 3, stroke: '#8bc34a', 'stroke-width': 2 }, es);
+        wf.pos.forEach(function (px) { var xx = left + px * sc; el('rect', { x: xx - 2, y: yt - 7, width: 4, height: 8, fill: '#8bc34a', stroke: '#0a1020', 'stroke-width': 0.5 }, es); });
+      });
       if (fi !== 0) return;
       // bulkheads (stop ends): panel across the wall end with its stop-end waler ties
       bks.forEach(function (bk, bi) {
@@ -489,8 +501,9 @@
 
   // ---------- material ----------
   function bomGroups(rows) {
-    var groups = [['Panels', /^panel_/], ['Corners and T-walls', /^(ic|oc|hi|ha)_/], ['Filler blocks (job-built, by others)', /^fb_/], ['Connectors and walings', /^(wedge|clamp|adjclamp|clip|waling|fxwaling|ws10|fixbolt)/], ['Bulkheads (lumber by others)', /^(stopend|lb_)/],
-      ['Form ties', /^(tt|superplate)/], ['Plumbing accessories', /^(strut|propshoe|pipe|speed|bracinghead|anchor|coil)/]];
+    var groups = [['Panels (A003)', /^panel_/], ['Corners and T-walls (A011, A014, A015)', /^(ic|oc|hi|ha)_/], ['Filler blocks, job-built by others (A008)', /^fb_/], ['Connectors and walings (A007, A010)', /^(wedge|clamp|adjclamp|clip|waling|fxwaling|ws10|fixbolt)/], ['Bulkheads, lumber by others (A016, A017)', /^(stopend|lb_)/],
+      ['Form ties (A007)', /^(tt|superplate)/], ['Plumbing accessories (A005, A006)', /^(strut|propshoe|pipe|speed|bracinghead|bracingclip|anchor|coil)/],
+      ['Working platform (A004)', /^(bracket60|handrailclamp|wk_)/], ['Crane handling (A022)', /^(liftinghook|chain4)/]];
     return groups.map(function (g) { return { name: g[0], rows: rows.filter(function (r) { return g[1].test(r.key); }) }; }).filter(function (g) { return g.rows.length; });
   }
   function renderMaterial() {
@@ -886,6 +899,8 @@
     $('set-pressure').onchange = function () { S.settings.pressure = +this.value; changed(); };
     $('set-wind').onchange = function () { S.settings.wind = +this.value; changed(); };
     $('set-stack').onchange = function () { S.settings.stacking = this.value; changed(); };
+    $('set-walkway').onchange = function () { S.settings.walkway = this.value; changed(); };
+    $('set-crane').onchange = function () { S.settings.crane = this.value; changed(); };
     $('elev-close').onclick = function () { U.sel = null; renderAll(); };
     document.querySelectorAll('#seg-ref button').forEach(function (b) { b.onclick = function () { U.ref = b.dataset.ref; document.querySelectorAll('#seg-ref button').forEach(function (x) { x.classList.toggle('act', x === b); }); }; });
     document.querySelectorAll('#seg-rref button').forEach(function (b) { b.onclick = function () { U.rref = b.dataset.ref; document.querySelectorAll('#seg-rref button').forEach(function (x) { x.classList.toggle('act', x === b); }); }; });
@@ -989,7 +1004,7 @@
   }
   function newProject() {
     if (S.walls.length) pushUndo();
-    S = { name: 'New project', walls: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h' }, nextId: S.nextId || 1 };
+    S = { name: 'New project', walls: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h', walkway: $('set-walkway').value || 'none', crane: $('set-crane').value || 'hand' }, nextId: S.nextId || 1 };
     $('proj-name').value = S.name; U.sel = null; U.chain = null;
     changed(); fitView(); setTab('structure'); setTool('wall');
   }

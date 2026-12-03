@@ -325,16 +325,18 @@
 
         var special = [0, 1].map(function (k) { return w.ends[k].type !== 'joint'; });
         // --- BOM for this face ---
+        var face = res.faces[res.faces.length - 1], pw = function (k) { return C.ARTICLES[k] ? C.ARTICLES[k].lbs : 0; };
+        face.wt = 0;
         stack.forEach(function (hh, row) {
           var seq = rows[row];
           var band = stack.orient[row] === 'h';
           var ph = band ? 36 : hh;
           seq.forEach(function (it, i) {
             if (it.type === 'hpanel') {
-              addB('panel_' + it.b + 'x' + it.w, 1); panelCount++;
+              addB('panel_' + it.b + 'x' + it.w, 1); panelCount++; face.wt += pw('panel_' + it.b + 'x' + it.w);
               addB('wedge', C.clampsPerVerticalJoint(it.w));
             } else if (it.type === 'panel') {
-              addB('panel_' + it.w + 'x' + ph, 1); panelCount++;
+              addB('panel_' + it.w + 'x' + ph, 1); panelCount++; face.wt += pw('panel_' + it.w + 'x' + ph);
               if (row > 0) addB('wedge', C.clampsPerHorizontalJoint(it.w));
               if (it.teeHw) {
                 // back-face waling across the T-wall (A014): 0.70m waling up to 20", WS10 6'-0" up to 30"
@@ -408,15 +410,59 @@
       addB('superplate', ties * 2);
       res.ties = ties;
 
-      // --- plumbing accessories on one face (the longer one) ---
+      // --- plumbing accessories on one face (the longer one): System Standards A005 ---
+      var bi = res.faces[0].len >= (res.faces[1] ? res.faces[1].len : 0) ? 0 : 1;
+      var bf = res.faces[bi], faceLen = bf.len;
       var br = C.bracing(stackH, wind);
-      var faceLen = Math.max.apply(null, res.faces.map(function (f) { return f.len; }));
-      var nStruts = Math.max(2, Math.ceil(faceLen / br.influence));
-      br.parts.forEach(function (p) { addB(p, nStruts); });
-      var feet = nStruts * (br.parts.indexOf('pipebrace2240') >= 0 ? 2 : 1);
-      addB('anchor', feet); addB('coil', feet);
-      res.bracing = { label: br.label, count: nStruts, influence: br.influence };
+      var spread = function (n) { var p = []; for (var q = 0; q < n; q++) p.push((q + 0.5) * faceLen / n); return p; };
+      if (br) {
+        // every gang-form needs at least 2 plumbing accessories (A005 safety note)
+        var nStruts = Math.max(2, Math.ceil(faceLen / br.influence));
+        br.parts.forEach(function (p) { addB(p, nStruts); });
+        var nAnch = nStruts * br.anchors, nPipe = 0;
+        if (br.pipe) {
+          nPipe = Math.max(2, Math.ceil(faceLen / br.pipe.influence));
+          br.pipe.parts.forEach(function (p) { addB(p, nPipe); });
+          nAnch += nPipe * br.pipe.anchors;
+        }
+        addB('anchor', nAnch); addB('coil', nAnch);
+        res.bracing = { label: br.label + (br.pipe ? ' + ' + br.pipe.label : ''), count: nStruts, pipes: nPipe, influence: br.influence,
+          pipeInfluence: br.pipe ? br.pipe.influence : 0, face: bi, struts: spread(nStruts), pipePos: spread(nPipe), table: br.rowFt };
+      }
+      if (wind > 15) warn('Wind pressure over 15 psf: number and spacing of plumbing accessories must be determined separately (A005).', w.id);
+
+      // --- working platform: Frami bracket 60 (A004 detail 1) ---
+      var wk = settings.walkway || 'none';
+      res.walkway = null;
+      if (wk !== 'none') {
+        var sp = C.walkwaySpacing(wk === 'one50' ? 50 : 25);
+        var wfaces = wk === 'both25' ? res.faces.map(function (f, k) { return k; }) : [bi];
+        var openEnds = w.ends.filter(function (e) { return e.type === 'free'; }).length;
+        var brk = [];
+        wfaces.forEach(function (k) {
+          var fl = res.faces[k].len, nb = Math.ceil(fl / sp) + 1, pos = [];
+          for (var q = 0; q < nb; q++) pos.push(Math.min(fl, q * fl / (nb - 1)));
+          addB('bracket60', nb);
+          addB('wk_plank', Math.ceil(2 * fl / 12)); addB('wk_rail', Math.ceil(fl / 12)); addB('wk_mid', Math.ceil(2 * fl / 12));
+          addB('handrailclamp', 2 * openEnds); // sideguard across exposed platform ends
+          brk.push({ face: k, pos: pos });
+        });
+        res.walkway = { spacing: sp, faces: brk };
+        if (wk !== 'both25') warn('Walkway on one side only: make sure fall protection is provided on the other side (A004 fig. 2/3).', w.id);
+      }
+
+      // --- crane handling: gang width limited by 2 lifting hooks (UI p. 10, A022) ---
+      if (settings.crane === 'crane') {
+        var gw = Infinity;
+        res.faces.forEach(function (f) {
+          var byArea = C.GANG_MAX_SF * 144 / stackH;
+          var byWt = f.wt > 0 ? 2 * C.HOOK_SWL_LBS / (f.wt / f.len) : Infinity;
+          gw = Math.min(gw, byArea, byWt);
+        });
+        res.gangs = { maxW: Math.floor(gw / 6) * 6, count: res.faces.reduce(function (a, f) { return a + Math.ceil(f.len / Math.max(6, Math.floor(gw / 6) * 6)); }, 0) };
+      }
     });
+    if (settings.crane === 'crane' && W.length) { addB('liftinghook', 2); addB('chain4', 1); }
 
     // --- corners ---
     out.corners.forEach(function (c) {
@@ -463,7 +509,7 @@
   }
 
   function bomRows(bom) {
-    var order = ['panel_', 'ic_', 'oc_', 'hi_', 'ha_', 'fb_', 'lb_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'fxwaling', 'ws10', 'fixbolt', 'stopend', 'tt', 'superplate', 'strut', 'propshoe', 'pipe', 'speed', 'bracinghead', 'anchor', 'coil'];
+    var order = ['panel_', 'ic_', 'oc_', 'hi_', 'ha_', 'fb_', 'lb_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'fxwaling', 'ws10', 'fixbolt', 'stopend', 'tt', 'superplate', 'strut', 'strutheadeb', 'strutshoeeb', 'propshoe', 'pipe', 'speed', 'bracinghead', 'bracingclip', 'anchor', 'coil', 'bracket60', 'handrailclamp', 'wk_', 'liftinghook', 'chain4'];
     function rank(k) { for (var i = 0; i < order.length; i++) if (k.indexOf(order[i]) === 0) return i; return 99; }
     return Object.keys(bom).sort(function (a, b) {
       var r = rank(a) - rank(b);

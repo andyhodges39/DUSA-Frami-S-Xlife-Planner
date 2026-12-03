@@ -74,6 +74,10 @@
   add('strut340', 'Plumbing strut 340 IB EF', '588247500', 32.8);
   add('strut540', 'Plumbing strut 540 IB EF', '588250500', 63.7);
   add('propshoe', 'Prop shoe EB', '588245500', 4.0);
+  add('strutheadeb', 'Strut head EB', '588945000', 3.1);
+  add('strutshoeeb', 'Strut shoe EB', '588946000', 2.1);
+  add('bracingclip', 'Frami bracing clip', '588495000', 1.5);
+  add('pipebrace1221', 'Pipe brace 12\'-0"-21\'-0"', '585091000', 160.0);
   add('pipebrace2240', 'Pipe brace 22\'-0"-40\'-0"', '585092000', 410.0);
   add('pipeshoe', 'Pipe brace shoe S', '585088500', 6.4);
   add('speedbolt', 'Speed bolt 3/4"x4"', '585650000', 0.64);
@@ -81,6 +85,15 @@
   add('bracinghead', 'Frami S bracing head EB', '588853500', 8.6);
   add('anchor', 'Doka express anchor 16x125mm', '588631000', 0.68);
   add('coil', 'Doka coil 16mm', '588633000', 0.02);
+  // Working platform (A004 detail 1) and crane handling (A022)
+  add('bracket60', 'Frami bracket 60', '588442000', 17.0);
+  add('handrailclamp', 'Handrail clamp S', '580470000', 25.4);
+  add('liftinghook', 'Frami lifting hook', '588438000', 16.5);
+  add('chain4', 'Doka 4-part chain 3.20m', '588620000', 33.1);
+  // Site-provided walkway lumber (A004 detail 1, UI p. 68), quantity in linear feet
+  A['wk_plank'] = { key: 'wk_plank', name: 'Scaffold plank 2x10 (site-provided), linear ft', art: '', lbs: 0, sort: 1, unit: 'LF' };
+  A['wk_rail'] = { key: 'wk_rail', name: 'Guardrail 2x4 (site-provided), linear ft', art: '', lbs: 0, sort: 2, unit: 'LF' };
+  A['wk_mid'] = { key: 'wk_mid', name: 'Midrail / toe-board 1x6 (site-provided), linear ft', art: '', lbs: 0, sort: 3, unit: 'LF' };
 
   // Job-built filler block (dimensional lumber / plywood), cut to width. Not a Doka article.
   function fillerBlockKey(w, h) {
@@ -169,20 +182,38 @@
     return { clamps: table[h][col], clips: clips };
   }
 
-  // Plumbing accessories by formwork height and wind pressure (p. 60)
-  // Returns {items:[keys per strut position], influence (in)}
+  // Plumbing accessories, System Standards A005 detail 3 / UI p. 59.
+  // Max influence width (o/c) per strut and per pipe brace at 10 psf / 15 psf.
+  // Each position: strut + shoe + head + Frami bracing clip (A005 detail 3B), anchored with Doka express anchors.
+  var BRACE_TABLE = [
+    { ft: 6,  strut: 260, s: [108, 72] },
+    { ft: 9,  strut: 260, s: [108, 72] },
+    { ft: 12, strut: 340, s: [144, 108] },
+    { ft: 15, strut: 540, s: [180, 120] },
+    { ft: 18, strut: 540, s: [126, 81] },
+    { ft: 21, strut: 340, s: [144, 108], pb: [144, 108] },
+    { ft: 22, strut: 340, s: [144, 108], pb: [144, 108] },
+    { ft: 24, strut: 340, s: [126, 81], pb: [144, 108] },
+    { ft: 27, strut: 540, s: [144, 108], pb: [144, 108] }
+  ];
   function bracing(height, windPsf) {
-    var w10 = windPsf <= 10;
-    var ft = height / 12;
-    if (ft <= 9) return { label: 'Plumbing strut 260', parts: ['strut260', 'bracinghead'], influence: w10 ? 108 : 72 };
-    if (ft <= 12) return { label: 'Strut 340', parts: ['strut340', 'propshoe', 'bracinghead'], influence: w10 ? 144 : 108 };
-    if (ft <= 15) return { label: 'Strut 540', parts: ['strut540', 'propshoe', 'bracinghead'], influence: w10 ? 180 : 120 };
-    if (ft <= 18) return { label: 'Strut 540', parts: ['strut540', 'propshoe', 'bracinghead'], influence: w10 ? 126 : 81 };
-    var pb = ['pipebrace2240', 'pipeshoe', 'speedbolt', 'speedbolt', 'speednut', 'speednut', 'bracinghead'];
-    if (ft <= 22) return { label: 'Strut 340 + Pipe brace 22\'-40\'', parts: ['strut340', 'propshoe', 'bracinghead'].concat(pb), influence: w10 ? 144 : 108 };
-    if (ft <= 24) return { label: 'Strut 340 + Pipe brace 22\'-40\'', parts: ['strut340', 'propshoe', 'bracinghead'].concat(pb), influence: w10 ? 126 : 81 };
-    return { label: 'Strut 540 + Pipe brace 22\'-40\'', parts: ['strut540', 'propshoe', 'bracinghead'].concat(pb), influence: w10 ? 144 : 108 };
+    var col = windPsf <= 10 ? 0 : 1;
+    var ft = height / 12, row = null;
+    for (var i = 0; i < BRACE_TABLE.length; i++) if (ft <= BRACE_TABLE[i].ft + 1e-6) { row = BRACE_TABLE[i]; break; }
+    if (!row) return null;
+    var strut = { 260: ['strut260', 'strutheadeb', 'strutshoeeb', 'bracingclip'],
+                  340: ['strut340', 'propshoe', 'bracinghead', 'bracingclip'],
+                  540: ['strut540', 'propshoe', 'bracinghead', 'bracingclip'] }[row.strut];
+    var r = { label: (row.strut === 260 ? 'Plumbing strut 260' : 'Strut ' + row.strut), parts: strut, influence: row.s[col], anchors: 2, rowFt: row.ft };
+    if (row.pb) r.pipe = { label: 'Pipe brace 22\'-40\'', parts: ['pipebrace2240', 'pipeshoe', 'speedbolt', 'speedbolt', 'speednut', 'speednut', 'bracinghead'], influence: row.pb[col], anchors: 1 };
+    return r;
   }
+
+  // Frami bracket 60 working platform (A004 detail 1): max o/c 6'-0" at 25 psf, 4'-0" at 50 psf live load.
+  function walkwaySpacing(liveLoadPsf) { return liveLoadPsf >= 50 ? 48 : 72; }
+
+  // Crane handling (UI p. 10, A022): 2 Frami lifting hooks lift approx. 270 sq ft (1100 lbs per hook, sling angle up to 30 deg).
+  var GANG_MAX_SF = 270, HOOK_SWL_LBS = 1100;
 
   // ---- imperial formatting ----
   function fmtFI(inches) {
@@ -209,6 +240,6 @@
     clampsPerVerticalJoint: clampsPerVerticalJoint, clampsPerHorizontalJoint: clampsPerHorizontalJoint,
     tieLevels: tieLevels, stopEndTies: stopEndTies, taperTieKey: taperTieKey, PRESSURE_CLASSES: PRESSURE_CLASSES,
     FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, lumberKey: lumberKey, bulkheadWalings: bulkheadWalings, hingedClamps: hingedClamps, hingedWalings: hingedWalings, outsideCornerPanelMax: outsideCornerPanelMax, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
-    bracing: bracing, fmtFI: fmtFI
+    bracing: bracing, walkwaySpacing: walkwaySpacing, GANG_MAX_SF: GANG_MAX_SF, HOOK_SWL_LBS: HOOK_SWL_LBS, fmtFI: fmtFI
   };
 })(typeof window !== 'undefined' ? window : globalThis);

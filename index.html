@@ -62,6 +62,19 @@
     <select id="set-wind" class="sel">
       <option value="10">10 psf</option>
       <option value="15">15 psf</option>
+      <option value="20">over 15 psf (by engineer)</option>
+    </select>
+    <span class="tg-lbl">WALKWAY</span>
+    <select id="set-walkway" class="sel" title="Frami bracket 60 working platform (System Standards A004)">
+      <option value="none">None</option>
+      <option value="one25">One side · 25 psf (brackets 6'-0" o/c)</option>
+      <option value="one50">One side · 50 psf (brackets 4'-0" o/c)</option>
+      <option value="both25">Both sides · 25 psf</option>
+    </select>
+    <span class="tg-lbl">HANDLING</span>
+    <select id="set-crane" class="sel" title="Lifting by crane (System Standards A022)">
+      <option value="hand">Hand-set</option>
+      <option value="crane">Crane-handled gangs</option>
     </select>
     <span class="tg-lbl">WALLS OVER 9'</span>
     <select id="set-stack" class="sel" title="How panels are stacked on walls taller than 9'-0&quot;">
@@ -303,7 +316,9 @@
       <li>Stop-end waler ties 15-45cm: 1 per 3', 2 per 4' or 6', 3 per 9' of bulkhead height (2 minimum on a single 3' panel).</li>
       <li>Wedge clamps: 2 per joint (3'/4'/6' panels) or 3 per joint (9' panels). Joints within 6'-0" of a corner or bulkhead get one extra on 6' and 9' panels (3 and 4), per the stamped System Standards sheet A010.</li>
       <li>Taper ties by wall thickness: 32" (6–12"), 38" (12–18"), 44" (18–24"), 52" (24–30").</li>
-      <li>Bracing on one face, with struts spaced by the max. influence width for 10 or 15 psf wind. At least 2 per gang.</li>
+      <li>Plumbing accessories (A005 detail 3): on the longer face, spaced at the max. influence width for 10 or 15 psf wind. Up to 9': Plumbing strut 260 with strut head EB and strut shoe EB. 12': Strut 340. 15'–18': Strut 540. 21'–27': Strut 340/540 plus Pipe braces 22'-40' on their own spacing. Each strut has a Frami bracing head EB and a Frami bracing clip (3B); every shoe and clip is fixed with a Doka express anchor (A006, min. 3,000 psi concrete, 3 kip anchor SWL). At least 2 per gang. Over 15 psf wind or over 27' must be designed separately. The elevation marks struts S and pipe braces P.</li>
+      <li>Working platform (A004 detail 1): Frami bracket 60 at the top of the form, max. 6'-0" o/c for 25 psf or 4'-0" o/c for 50 psf live load, with 2x10 scaffold planks, 2x4 guardrail and 1x6 midrail/toe-board by the contractor, and 2 Handrail clamps S across each exposed platform end. With a walkway on one side only, fall protection is needed on the other.</li>
+      <li>Crane handling (A022): 2 Frami lifting hooks (1,100 lbs each at sling angle up to 30°) lift about 270 sq ft, so each gang is limited by both area and weight. Hooks go over panel joints or cross profiles. The list adds one set of 2 hooks and a 4-part chain.</li>
     </ul>
     <div class="fp-actions"><button class="btn-yel" id="help-close">Close</button></div>
   </div>
