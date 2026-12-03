@@ -11,7 +11,7 @@ Open `index.html` in a browser. There's no build step and no server.
 - **PDF Import:** load a CAD-exported PDF floor plan as an underlay. The scale is read from the drawing when it can be found, or picked from a list or calibrated by clicking two points. **Detect walls** finds pairs of parallel lines 6" to 30" apart and adds them as walls (joined at corners) for you to review. The Wall tool snaps to the drawing's line ends for tracing. Scanned PDFs have no line data, so they can only be traced.
 - **Formwork:** lays out Frami S Xlife panels automatically on both faces of every wall:
   - panel widths 3'-0" … 6", limited by the permitted concrete pressure (1000 / 1200 / 1500 psf)
-  - vertical stacking of 3', 4', 6' and 9' panels up to 27'
+  - walls up to 9': upright 3', 4', 6' or 9' panels; taller walls use the 6" grid, with upright 9' panels and panels laid horizontally on top ("3 up, 1 down": 12' = three 3'x9' upright under one 3'x9' laid flat), up to 27'. Upright-only stacking is an option
   - job-built timber filler blocks, cut to width, for closures under 6" (bridged with universal walings and wedge clamps)
   - 90° corners with a Frami S Xlife inside corner and a Frami S outside corner
   - an elevation view of each wall face

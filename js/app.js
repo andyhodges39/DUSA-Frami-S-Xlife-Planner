@@ -9,7 +9,7 @@
   var FILLER_COLOR = '#a1724e', IC_COLOR = '#cfd8dc', OC_COLOR = '#ffffff';
 
   // ---------- state ----------
-  var S = { name: 'New project', walls: [], settings: { pressure: 1000, wind: 10 }, nextId: 1 };
+  var S = { name: 'New project', walls: [], settings: { pressure: 1000, wind: 10, stacking: 'h' }, nextId: 1 };
   var U = {
     tab: 'structure', tool: 'wall', ortho: true, shift: false, labels: true,
     view: { s: 1.2, ox: 80, oy: 0 }, sel: null,
@@ -102,7 +102,8 @@
     S.walls.forEach(function (w) { var n = parseInt(String(w.id).replace(/\D/g, ''), 10); if (n >= S.nextId) S.nextId = n + 1; });
     undoStack = []; redoStack = []; U.sel = null; U.chain = null;
     $('proj-name').value = S.name;
-    $('set-pressure').value = S.settings.pressure; $('set-wind').value = S.settings.wind;
+    if (!S.settings.stacking) S.settings.stacking = 'h';
+    $('set-pressure').value = S.settings.pressure; $('set-wind').value = S.settings.wind; $('set-stack').value = S.settings.stacking;
     changed(); fitView();
   }
 
@@ -397,8 +398,12 @@
       if (ae !== $('sel-t')) $('sel-t').value = fmt(w.t).replace('"', '');
       if (ae !== $('sel-h')) $('sel-h').value = fmt(w.h);
       $('card-sel').querySelector('.card-hdr').textContent = 'SELECTED WALL · ' + w.id;
-      $('sel-info').innerHTML = rw.stack ? ('Panel stack: ' + rw.stack.map(fmt).join(' + ') + '<br>Bracing: ' + rw.bracing.count + ' × ' + rw.bracing.label + '<br>Ties: ' + rw.ties) : '';
+      $('sel-info').innerHTML = rw.stack ? ('Panel stack: ' + stackLabel(rw) + '<br>Bracing: ' + rw.bracing.count + ' × ' + rw.bracing.label + '<br>Ties: ' + rw.ties) : '';
     }
+  }
+
+  function stackLabel(rw) {
+    return rw.stack.map(function (h, i) { return fmt(h) + (rw.orient[i] === 'h' ? ' horizontal' : ''); }).join(' + ');
   }
 
   // ---------- elevation ----------
@@ -414,7 +419,7 @@
     var gap = 34, left = 70;
     var sc = Math.min((Wd - left - 20) / maxLen, (Ht - 2 * gap - 10) / (2 * stackH));
     $('elev-title').textContent = 'ELEVATION · ' + rw.id;
-    $('elev-info').textContent = 'Length ' + fmt(rw.L) + ' · thickness ' + fmt(rw.t) + ' · pour height ' + fmt(rw.h) + ' · stack ' + rw.stack.map(fmt).join(' + ');
+    $('elev-info').textContent = 'Length ' + fmt(rw.L) + ' · thickness ' + fmt(rw.t) + ' · pour height ' + fmt(rw.h) + ' · stack ' + stackLabel(rw);
     rw.faces.forEach(function (f, fi) {
       var top = gap + fi * (stackH * sc + gap);
       var base = top + stackH * sc;
@@ -423,16 +428,20 @@
       var ph = base - rw.h * sc;
       el('line', { x1: left - 6, y1: ph, x2: left + f.len * sc + 6, y2: ph, stroke: '#4fc3f7', 'stroke-dasharray': '5 3' }, es);
       var y = base;
-      rw.stack.forEach(function (hh) {
-        var y0 = y - hh * sc;
-        txt(es, left - 10, (y + y0) / 2, fmt(hh), { 'text-anchor': 'end', fill: '#9aa6bf', 'font-size': 10 });
-        f.items.forEach(function (it) {
+      rw.stack.forEach(function (hh, row) {
+        var y0 = y - hh * sc, band = rw.orient[row] === 'h';
+        txt(es, left - 10, (y + y0) / 2, fmt(hh) + (band ? ' ↔' : ''), { 'text-anchor': 'end', fill: band ? '#4fc3f7' : '#9aa6bf', 'font-size': 10 });
+        f.rows[row].forEach(function (it) {
           var x0 = left + it.x * sc, wpx = it.w * sc;
-          var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'filler' ? FILLER_COLOR : IC_COLOR;
-          el('rect', { x: x0, y: y0, width: Math.max(wpx, 1), height: hh * sc, fill: col, stroke: '#0a1020', 'stroke-width': 1 }, es);
-          if (wpx > 22) {
-            var lab = it.type === 'panel' ? fmt(it.w) : it.type === 'ic' ? 'IC' : fmt(it.w);
-            txt(es, x0 + wpx / 2, (y + y0) / 2, lab, { fill: '#0a1020', 'font-size': 10, 'font-weight': 700 });
+          var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'hpanel' ? WIDTH_COLORS[it.b] : it.type === 'filler' ? FILLER_COLOR : IC_COLOR;
+          // upright pieces inside a band are 3' panels; corners in a band are 3' corners
+          var ph = band && it.type !== 'hpanel' && it.type !== 'filler' ? Math.max(hh, 36) : hh;
+          el('rect', { x: x0, y: y - ph * sc, width: Math.max(wpx, 1), height: ph * sc, fill: col, stroke: '#0a1020', 'stroke-width': 1 }, es);
+          if (it.type === 'hpanel') el('line', { x1: x0 + 4, y1: (y + y0) / 2 + 7, x2: x0 + wpx - 4, y2: (y + y0) / 2 + 7, stroke: 'rgba(10,16,32,.45)', 'stroke-width': 1 }, es);
+          if (wpx > 22 && hh * sc > 9) {
+            var lab = it.type === 'panel' ? fmt(it.w) : it.type === 'hpanel' ? fmt(it.b) + ' x ' + fmt(it.w) + ' ↔' : it.type === 'ic' ? 'IC' : fmt(it.w);
+            if (it.type === 'hpanel' && wpx < 70) lab = fmt(it.w) + ' ↔';
+            txt(es, x0 + wpx / 2, (y + y0) / 2, lab, { fill: '#0a1020', 'font-size': hh * sc < 14 ? 8 : 10, 'font-weight': 700 });
           }
         });
         [0, 1].forEach(function (k) {
@@ -469,7 +478,7 @@
     var wb = $('wall-table').querySelector('tbody'); wb.innerHTML = '';
     r.walls.forEach(function (w) {
       var f = function (face) { return face ? fmt(face.len) + ' · ' + face.items.filter(function (i) { return i.type === 'panel'; }).length + ' panels' : ''; };
-      wb.insertAdjacentHTML('beforeend', '<tr><td>' + w.id + '</td><td>' + fmt(w.L) + '</td><td>' + fmt(w.t) + '</td><td>' + fmt(w.h) + '</td><td>' + (w.stack ? w.stack.map(fmt).join(' + ') : '—') +
+      wb.insertAdjacentHTML('beforeend', '<tr><td>' + w.id + '</td><td>' + fmt(w.L) + '</td><td>' + fmt(w.t) + '</td><td>' + fmt(w.h) + '</td><td>' + (w.stack ? stackLabel(w) : '—') +
         '</td><td>' + f(w.faces[0]) + '</td><td>' + f(w.faces[1]) + '</td><td>' + (w.ties || 0) + '</td><td>' + (w.bracing ? w.bracing.count + ' × ' + w.bracing.label : '') + '</td></tr>');
     });
   }
@@ -835,6 +844,7 @@
     $('proj-name').oninput = function () { S.name = this.value; save(); };
     $('set-pressure').onchange = function () { S.settings.pressure = +this.value; changed(); };
     $('set-wind').onchange = function () { S.settings.wind = +this.value; changed(); };
+    $('set-stack').onchange = function () { S.settings.stacking = this.value; changed(); };
     $('elev-close').onclick = function () { U.sel = null; renderAll(); };
     document.querySelectorAll('#seg-ref button').forEach(function (b) { b.onclick = function () { U.ref = b.dataset.ref; document.querySelectorAll('#seg-ref button').forEach(function (x) { x.classList.toggle('act', x === b); }); }; });
     document.querySelectorAll('#seg-rref button').forEach(function (b) { b.onclick = function () { U.rref = b.dataset.ref; document.querySelectorAll('#seg-rref button').forEach(function (x) { x.classList.toggle('act', x === b); }); }; });
@@ -938,7 +948,7 @@
   }
   function newProject() {
     if (S.walls.length) pushUndo();
-    S = { name: 'New project', walls: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10 }, nextId: S.nextId || 1 };
+    S = { name: 'New project', walls: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h' }, nextId: S.nextId || 1 };
     $('proj-name').value = S.name; U.sel = null; U.chain = null;
     changed(); fitView(); setTab('structure'); setTool('wall');
   }

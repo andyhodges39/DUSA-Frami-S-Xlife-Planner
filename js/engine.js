@@ -14,15 +14,54 @@
   function len(a) { return Math.hypot(a.x, a.y); }
   function near(a, b) { return Math.hypot(a.x - b.x, a.y - b.y) <= EPS; }
 
-  // Choose a vertical stack (bottom -> top) for a pour height.
-  function chooseStack(h) {
+  // Choose a stack (bottom -> top) for a pour height.
+  // Returns an array of row heights with .orient = ['v'|'h', ...].
+  // mode 'h' (default): walls over 9'-0" use upright 9' panels plus horizontal bands of panels laid
+  // on their side (e.g. 12' = 9' upright + 3'x9' laid horizontally: "3 up, 1 down"), see pp. 25, 54-55.
+  function chooseStack(h, mode, maxW) {
+    maxW = maxW || 36;
+    if (mode !== 'v' && h > 108 + 1e-6) {
+      var bandMax = Math.min(36, maxW);
+      for (var k9 = Math.floor(h / 108 - 1e-9); k9 <= 3; k9++) {
+        var rows = [], orient = [];
+        for (var i = 0; i < k9; i++) { rows.push(108); orient.push('v'); }
+        var rem = h - 108 * k9;
+        if (rem <= 1e-6) { rows.orient = orient; return rows; }
+        if (rem > 2 * bandMax + 1e-6) continue; // at most two bands, otherwise add a 9' row
+        while (rem > 1e-6) {
+          var b = Math.min(bandMax, Math.ceil(rem / 6 - 1e-9) * 6);
+          rows.push(b); orient.push('h'); rem -= b;
+        }
+        rows.orient = orient; return rows;
+      }
+      return null;
+    }
     var best = null;
     C.STACKS.forEach(function (s) {
       var tot = s.reduce(function (a, b) { return a + b; }, 0);
       if (tot + 1e-6 < h) return;
       if (!best || tot < best.tot || (tot === best.tot && s.length < best.s.length)) best = { s: s, tot: tot };
     });
-    return best ? best.s.slice() : null;
+    if (!best) return null;
+    var r = best.s.slice(); r.orient = r.map(function () { return 'v'; });
+    return r;
+  }
+
+  // Lay a horizontal band of height b along a run: panels on their side (b wide, 9'/6'/4'/3' long),
+  // then upright 3' panels (only when b is 3'-0") and a job-built filler block for what is left.
+  function bandRun(length, b, maxW) {
+    var items = [], rest = Math.round(length * 16) / 16;
+    [108, 72, 48, 36].forEach(function (L) {
+      while (rest + 1e-6 >= L) { items.push({ type: 'hpanel', w: L, b: b }); rest -= L; }
+    });
+    if (b === 36 && rest >= 6) {
+      C.PANEL_WIDTHS.filter(function (w) { return w <= maxW; }).forEach(function (w) {
+        while (rest + 1e-6 >= w) { items.push({ type: 'panel', w: w }); rest -= w; }
+      });
+    }
+    rest = Math.round(rest * 16) / 16;
+    if (rest > 0.01) items.push({ type: 'filler', w: rest });
+    return items;
   }
 
   // Fill a straight run with panels (widest first) and a job-built filler block for the rest.
@@ -124,8 +163,8 @@
 
     // --- per wall layout ---
     W.forEach(function (w) {
-      var stack = chooseStack(w.h);
-      var res = { id: w.id, L: w.L, t: w.t, h: w.h, stack: stack, faces: [], warnings: [] };
+      var stack = chooseStack(w.h, settings.stacking, maxW);
+      var res = { id: w.id, L: w.L, t: w.t, h: w.h, stack: stack, orient: stack ? stack.orient : null, faces: [], warnings: [] };
       out.walls.push(res);
       totalLen += w.L;
       if (!stack) { warn('Wall height ' + C.fmtFI(w.h) + ' is above 27\'-0": not covered by the planner.', w.id); return; }
@@ -162,16 +201,34 @@
         if (icAt[0]) { items.push({ type: 'ic', w: 12, x: 0 }); x = 12; }
         fr.items.forEach(function (it) { it.x = x; x += it.w; items.push(it); });
         if (icAt[1]) { items.push({ type: 'ic', w: 12, x: faceLen - 12 }); }
-        res.faces.push({ side: side, name: side === 1 ? 'A' : 'B', a: a, b: b, len: faceLen, items: items, oc: ocAt, ic: icAt, n: mul(w.n, side) });
+        // rows: upright rows reuse the base layout; horizontal bands get their own
+        var rows = stack.map(function (hh, row) {
+          if (stack.orient[row] !== 'h') return items;
+          var bi = [], bx = 0;
+          if (icAt[0]) { bi.push({ type: 'ic', w: 12, x: 0 }); bx = 12; }
+          bandRun(runLen, hh, maxW).forEach(function (it) { it.x = bx; bx += it.w; bi.push(it); });
+          if (icAt[1]) bi.push({ type: 'ic', w: 12, x: faceLen - 12 });
+          return bi;
+        });
+        res.faces.push({ side: side, name: side === 1 ? 'A' : 'B', a: a, b: b, len: faceLen, items: items, rows: rows, oc: ocAt, ic: icAt, n: mul(w.n, side) });
         totalArea += faceLen * w.h;
 
         // --- BOM for this face ---
         stack.forEach(function (hh, row) {
-          var seq = items; // left to right
+          var seq = rows[row]; // left to right
+          var band = stack.orient[row] === 'h';
+          var ph = band ? 36 : hh; // upright pieces in a band are 3' panels
           seq.forEach(function (it, i) {
-            if (it.type === 'panel') {
-              addB('panel_' + it.w + 'x' + hh, 1); panelCount++;
+            if (it.type === 'hpanel') {
+              // panel laid on its side: catalog size is b (width) x length
+              addB('panel_' + it.b + 'x' + it.w, 1); panelCount++;
+              addB('wedge', C.clampsPerVerticalJoint(it.w)); // long edge onto the row below
+            } else if (it.type === 'panel') {
+              addB('panel_' + it.w + 'x' + ph, 1); panelCount++;
               if (row > 0) addB('wedge', C.clampsPerHorizontalJoint(it.w));
+            } else if (band && it.type === 'filler') {
+              addB(C.fillerBlockKey(it.w, hh), 1);
+              addB('waling125', 1); addB('wedge', 2);
             } else if (it.type === 'filler') {
               // job-built filler block, bridged by Frami universal walings fixed with wedge clamps
               addB(C.fillerBlockKey(it.w, hh), 1);
@@ -180,18 +237,24 @@
               addB('wedge', nWal * 2);
             }
             var nx = seq[i + 1];
-            if (nx && it.type !== 'filler' && nx.type !== 'filler') addB('wedge', C.clampsPerVerticalJoint(hh));
+            if (nx && it.type !== 'filler' && nx.type !== 'filler') addB('wedge', band ? C.clampsPerHorizontalJoint(hh) : C.clampsPerVerticalJoint(hh));
           });
         });
       });
 
       // --- ties (through both faces: count once per wall) ---
       var ttKey = C.taperTieKey(w.t);
-      var panelsMax = Math.max.apply(null, res.faces.map(function (f) {
-        return f.items.filter(function (i) { return i.type !== 'filler'; }).length;
-      }));
       var ties = 0;
-      stack.forEach(function (hh) { ties += (panelsMax + 1) * C.tieLevels(hh); });
+      stack.forEach(function (hh, row) {
+        ties += Math.max.apply(null, res.faces.map(function (f) {
+          var seq = f.rows[row];
+          if (stack.orient[row] !== 'h') return (seq.filter(function (i) { return i.type !== 'filler'; }).length + 1) * C.tieLevels(hh);
+          // horizontal panels: 9'/6' long = 2 ties, 4'/3' long = 1 (2 in the first and last panel), p. 91
+          var n = 0, hp = seq.filter(function (i) { return i.type === 'hpanel'; });
+          hp.forEach(function (i, k) { n += i.w >= 72 ? 2 : (k === 0 || k === hp.length - 1) ? 2 : 1; });
+          return n + seq.filter(function (i) { return i.type === 'panel' || i.type === 'filler'; }).length;
+        }));
+      });
       if (ttKey) addB(ttKey, ties);
       addB('superplate', ties * 2);
       res.ties = ties;
@@ -208,9 +271,10 @@
 
     // --- corners ---
     out.corners.forEach(function (c) {
-      var stack = chooseStack(c.h);
+      var stack = chooseStack(c.h, settings.stacking, maxW);
       if (!stack) return;
       stack.forEach(function (hh, row) {
+        if (stack.orient[row] === 'h') hh = 36; // 3' corners in horizontal bands
         addB('ic_' + hh, 1);
         addB('oc_' + hh, 1);
         var oc = C.outsideCornerClamps(hh, c.t);
@@ -242,5 +306,5 @@
     });
   }
 
-  root.FramiEngine = { compute: compute, chooseStack: chooseStack, fillRun: fillRun, bomRows: bomRows };
+  root.FramiEngine = { compute: compute, chooseStack: chooseStack, bandRun: bandRun, fillRun: fillRun, bomRows: bomRows };
 })(typeof window !== 'undefined' ? window : globalThis);

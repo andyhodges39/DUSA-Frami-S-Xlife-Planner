@@ -63,6 +63,11 @@
       <option value="10">10 psf</option>
       <option value="15">15 psf</option>
     </select>
+    <span class="tg-lbl">WALLS OVER 9'</span>
+    <select id="set-stack" class="sel" title="How panels are stacked on walls taller than 9'-0&quot;">
+      <option value="h">9' upright + horizontal panels on top (3 up, 1 down)</option>
+      <option value="v">Upright panels only</option>
+    </select>
     <span class="tg-lbl">VIEW</span>
     <button class="tbtn on" id="btn-labels">Panel widths</button>
     <span class="muted hint-inline">Click a wall to see its elevation.</span>
@@ -287,6 +292,7 @@
     <h3>Rules used (User Information 01/2026)</h3>
     <ul>
       <li>Panel widths 3'-0", 2'-6", 2'-0", 1'-6", 1'-0", 6". Heights 3', 4', 6', 9', stacked up to 27'.</li>
+      <li>Walls over 9'-0" use the 6" grid: upright 9' panels with panels laid horizontally on top, for example 12' = 3 upright 3'x9' under one 3'x9' laid on its side. Bands are 6" to 3'-0" high (up to two bands), so 10'-6" is 9' + a 1'-6"x9' band. Short ends of a 3' band use upright 3' panels, and anything left over is a timber filler block. You can switch to upright panels only in the Formwork tab.</li>
       <li>Concrete pressure: 1200 psf allows widths up to 2'-6", and 1500 psf allows up to 2'-0".</li>
       <li>Closures under 6" use a job-built timber filler block cut to width, bridged with Frami universal walings and wedge clamps (one waling per clamp level).</li>
       <li>90° corners use a Frami S Xlife inside corner (1'-0" legs) and a Frami S outside corner.</li>
