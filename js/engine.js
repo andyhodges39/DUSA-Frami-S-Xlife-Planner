@@ -216,6 +216,7 @@
         res.faces.push({ side: side, name: side === 1 ? 'A' : 'B', a: a, b: b, len: faceLen, items: items, rows: rows, oc: ocAt, ic: icAt, n: mul(w.n, side) });
         totalArea += faceLen * w.h;
 
+        var special = [0, 1].map(function (k) { return w.ends[k].type === 'corner' || w.ends[k].type === 'free'; });
         // --- BOM for this face ---
         stack.forEach(function (hh, row) {
           var seq = rows[row]; // left to right
@@ -243,7 +244,12 @@
               addB('wedge', nWal * 2);
             }
             var nx = seq[i + 1];
-            if (nx && it.type !== 'filler' && nx.type !== 'filler') addB('wedge', band ? C.clampsPerHorizontalJoint(hh) : C.clampsPerVerticalJoint(hh));
+            if (nx && it.type !== 'filler' && nx.type !== 'filler') {
+              var xj = it.x + it.w;
+              // Standards sheet A010: vertical joints within 6'-0" of a corner or bulkhead get one extra clamp on 6' and 9' panels
+              var near = (special[0] && xj <= 72 + 0.01) || (special[1] && faceLen - xj <= 72 + 0.01);
+              addB('wedge', band ? C.clampsPerHorizontalJoint(hh) : C.clampsPerVerticalJoint(hh) + (near && hh >= 72 ? 1 : 0));
+            }
           });
         });
       });

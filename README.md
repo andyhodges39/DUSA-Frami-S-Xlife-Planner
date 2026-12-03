@@ -21,6 +21,7 @@ Open `index.html` in a browser. There's no build step and no server.
 ## Source data
 
 All panel sizes, rules and article numbers come from *User Information Framed formwork Frami S Xlife*, 999803214 – 01/2026 (en-US), which is included in this repository.
+The PE-stamped *Frami S Xlife System Standards* (sheets A000–A024) are also in the repository as a reference. The extra clamps near corners and bulkheads come from sheet A010.
 The rules live in `js/catalog.js`. The layout and material logic is in `js/engine.js`.
 
 ## Not yet covered
