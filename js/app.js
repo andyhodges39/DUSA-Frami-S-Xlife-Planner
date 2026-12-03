@@ -436,6 +436,7 @@
           var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'hpanel' ? WIDTH_COLORS[it.b] : it.type === 'filler' ? FILLER_COLOR : IC_COLOR;
           // upright pieces inside a band are 3' panels; corners in a band are 3' corners
           var ph = band && it.type !== 'hpanel' && it.type !== 'filler' ? Math.max(hh, 36) : hh;
+          if (band && it.type === 'filler' && it.cont) { el('rect', { x: x0, y: y0, width: Math.max(wpx, 1), height: hh * sc + 1, fill: col, stroke: 'none' }, es); return; }
           el('rect', { x: x0, y: y - ph * sc, width: Math.max(wpx, 1), height: ph * sc, fill: col, stroke: '#0a1020', 'stroke-width': 1 }, es);
           if (it.type === 'hpanel') el('line', { x1: x0 + 4, y1: (y + y0) / 2 + 7, x2: x0 + wpx - 4, y2: (y + y0) / 2 + 7, stroke: 'rgba(10,16,32,.45)', 'stroke-width': 1 }, es);
           if (wpx > 22 && hh * sc > 9) {

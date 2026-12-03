@@ -47,21 +47,24 @@
     return r;
   }
 
-  // Lay a horizontal band of height b along a run: panels on their side (b wide, 9'/6'/4'/3' long),
-  // then upright 3' panels (only when b is 3'-0") and a job-built filler block for what is left.
-  function bandRun(length, b, maxW) {
-    var items = [], rest = Math.round(length * 16) / 16;
-    [108, 72, 48, 36].forEach(function (L) {
-      while (rest + 1e-6 >= L) { items.push({ type: 'hpanel', w: L, b: b }); rest -= L; }
-    });
-    if (b === 36 && rest >= 6) {
-      C.PANEL_WIDTHS.filter(function (w) { return w <= maxW; }).forEach(function (w) {
-        while (rest + 1e-6 >= w) { items.push({ type: 'panel', w: w }); rest -= w; }
-      });
+  // Lay a horizontal band of height b over the base row (items = base row pieces, no corners).
+  // Panels laid on their side (b wide, 9'/6'/4'/3' long) go where their ends line up with joints
+  // below ("3 up, 1 down"). Where no laid panel fits, upright 3' panels of the same width are
+  // stacked on the panel below. A filler column below simply continues up (no extra filler here).
+  function bandRun(baseItems, b) {
+    var out = [], i = 0;
+    while (i < baseItems.length) {
+      var it = baseItems[i];
+      if (it.type === 'filler') { out.push({ type: 'filler', w: it.w, cont: true }); i++; continue; }
+      var placed = false;
+      for (var li = 0; li < 4 && !placed; li++) {
+        var L = [108, 72, 48, 36][li], sum = 0, j = i;
+        while (j < baseItems.length && baseItems[j].type === 'panel' && sum < L - 1e-6) { sum += baseItems[j].w; j++; }
+        if (Math.abs(sum - L) < 1e-6) { out.push({ type: 'hpanel', w: L, b: b }); i = j; placed = true; }
+      }
+      if (!placed) { out.push({ type: 'panel', w: it.w, up: true }); i++; }
     }
-    rest = Math.round(rest * 16) / 16;
-    if (rest > 0.01) items.push({ type: 'filler', w: rest });
-    return items;
+    return out;
   }
 
   // Fill a straight run with panels (widest first) and a job-built filler block for the rest.
@@ -206,7 +209,7 @@
           if (stack.orient[row] !== 'h') return items;
           var bi = [], bx = 0;
           if (icAt[0]) { bi.push({ type: 'ic', w: 12, x: 0 }); bx = 12; }
-          bandRun(runLen, hh, maxW).forEach(function (it) { it.x = bx; bx += it.w; bi.push(it); });
+          bandRun(items.filter(function (it) { return it.type !== 'ic'; }), hh).forEach(function (it) { it.x = bx; bx += it.w; bi.push(it); });
           if (icAt[1]) bi.push({ type: 'ic', w: 12, x: faceLen - 12 });
           return bi;
         });
@@ -227,11 +230,14 @@
               addB('panel_' + it.w + 'x' + ph, 1); panelCount++;
               if (row > 0) addB('wedge', C.clampsPerHorizontalJoint(it.w));
             } else if (band && it.type === 'filler') {
-              addB(C.fillerBlockKey(it.w, hh), 1);
+              // filler column continues up from the row below: walings only
               addB('waling125', 1); addB('wedge', 2);
             } else if (it.type === 'filler') {
-              // job-built filler block, bridged by Frami universal walings fixed with wedge clamps
-              addB(C.fillerBlockKey(it.w, hh), 1);
+              // job-built filler block, bridged by Frami universal walings fixed with wedge clamps.
+              // One block per column: it runs up through any horizontal bands above.
+              var colH = hh;
+              for (var rr = row + 1; rr < stack.length && stack.orient[rr] === 'h'; rr++) colH += stack[rr];
+              addB(C.fillerBlockKey(it.w, colH), 1);
               var nWal = C.clampsPerVerticalJoint(hh);
               addB('waling125', nWal);
               addB('wedge', nWal * 2);
