@@ -381,8 +381,45 @@
     });
   }
 
+  // plumbing geometry for drawing (A005 details 4-5A): struts at about 60°, attached at about 2/3 of the form height,
+  // pipe braces near the top; the horizontal reach is what shows in plan
+  function braceGeom(rw) {
+    var H = rw.stack.reduce(function (a, b) { return a + b; }, 0);
+    var sAt = rw.bracing && rw.bracing.single ? Math.min(H, Math.max(24, H * 0.85)) : Math.min(H - 12, Math.max(36, H * 0.6));
+    var pAt = Math.max(sAt, H - 18);
+    return { H: H, sAt: sAt, sReach: Math.max(30, sAt * 0.577), pAt: pAt, pReach: pAt * 0.577 };
+  }
+  function renderPlumbingPlan(rw) {
+    var D = 4.5;
+    var drawOn = function (f, x, reach, col) {
+      var dd = { x: (f.b.x - f.a.x) / f.len, y: (f.b.y - f.a.y) / f.len };
+      var p0 = { x: f.a.x + dd.x * x + f.n.x * D, y: f.a.y + dd.y * x + f.n.y * D };
+      var p1 = { x: p0.x + f.n.x * reach, y: p0.y + f.n.y * reach };
+      var a = W2S(p0), b = W2S(p1);
+      el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: col, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'pointer-events': 'none' }, gWalls);
+      var sz = Math.max(3, 4 * U.view.s);
+      el('rect', { x: b.x - sz / 2, y: b.y - sz / 2, width: sz, height: sz, fill: col, stroke: '#0a1020', 'stroke-width': 0.6, 'pointer-events': 'none' }, gWalls);
+    };
+    if (rw.walkway) rw.walkway.faces.forEach(function (wf) {
+      var f = rw.faces[wf.face]; if (!f) return;
+      var dd = { x: (f.b.x - f.a.x) / f.len, y: (f.b.y - f.a.y) / f.len };
+      // platform 2'-0" wide outside the panels, with a bracket 60 at each position
+      poly(gWalls, rectPts(f.a, dd, f.n, 0, f.len, D, D + 24), { fill: 'rgba(139,195,74,.18)', stroke: '#8bc34a', 'stroke-width': 1, 'stroke-dasharray': '4 3', 'pointer-events': 'none' });
+      wf.pos.forEach(function (x) {
+        poly(gWalls, rectPts(f.a, dd, f.n, x - 1.5, x + 1.5, D, D + 24), { fill: '#8bc34a', stroke: '#0a1020', 'stroke-width': 0.5, 'pointer-events': 'none' });
+      });
+    });
+    if (rw.bracing && rw.bracing.struts) {
+      var f = rw.faces[rw.bracing.face]; if (!f) return;
+      var g = braceGeom(rw);
+      rw.bracing.struts.forEach(function (x) { drawOn(f, x, g.sReach, '#ff8a3d'); });
+      (rw.bracing.pipePos || []).forEach(function (x) { drawOn(f, Math.min(f.len, x + 8), g.pReach, '#ce93d8'); });
+    }
+  }
+
   function renderFaces(rw) {
     var D = 4.5; // panel depth drawn (in)
+    renderPlumbingPlan(rw);
     (rw.bulkheads || []).forEach(function (bk) {
       // bulkhead panel across the open end, just outside it
       var c0 = { x: bk.p.x - bk.n.x * bk.w / 2, y: bk.p.y - bk.n.y * bk.w / 2 }, c1 = { x: bk.p.x + bk.n.x * bk.w / 2, y: bk.p.y + bk.n.y * bk.w / 2 };
@@ -494,7 +531,7 @@
       var ok = w <= st.maxPanelWidth;
       lg.insertAdjacentHTML('beforeend', '<div class="lg"' + (ok ? '' : ' style="opacity:.35"') + '><i style="background:' + WIDTH_COLORS[w] + '"></i>' + fmt(w) + (ok ? '' : ' (not allowed at this pressure)') + '</div>');
     });
-    lg.insertAdjacentHTML('beforeend', '<div class="lg"><i style="background:' + FILLER_COLOR + '"></i>Filler block (timber)</div><div class="lg"><i style="background:' + IC_COLOR + '"></i>Inside corner</div><div class="lg"><i style="background:' + OC_COLOR + '"></i>Outside corner</div>');
+    lg.insertAdjacentHTML('beforeend', '<div class="lg"><i style="background:' + FILLER_COLOR + '"></i>Filler block (timber)</div><div class="lg"><i style="background:' + IC_COLOR + '"></i>Inside corner</div><div class="lg"><i style="background:' + OC_COLOR + '"></i>Outside corner</div><div class="lg"><i style="background:#ff8a3d;height:3px"></i>Strut (S), shoe at the end</div><div class="lg"><i style="background:#ce93d8;height:3px"></i>Pipe brace (P)</div><div class="lg"><i style="background:#8bc34a"></i>Walkway bracket 60 + 2\'-0" platform</div>');
     // selection
     var w = U.sel && wallById(U.sel);
     $('card-sel').classList.toggle('hidden', !w);
@@ -623,7 +660,8 @@
     var wsrc = wallById(rw.id), pils = (wsrc && wsrc.pilasters) || [];
     var pilOn = function (fi) { var side = rw.faces[fi].side; return pils.filter(function (pl) { return (pl.side === -1 ? -1 : 1) === side; }); };
     var slots = Math.max.apply(null, rw.faces.map(function (f, fi) { return pilOn(fi).length + (fi === 0 ? bks.length : 0); }).concat([0]));
-    var sc = Math.min((Wd - left - 20 - slots * (BW + BG)) / maxLen, (Ht - 2 * gap - 24) / (2 * stackH));
+    var hasSec = !!((rw.bracing && rw.bracing.struts) || rw.walkway), secIn = hasSec ? stackH * 0.62 + rw.t + 60 : 0;
+    var sc = Math.min((Wd - left - 20 - slots * (BW + BG) - (hasSec ? 60 : 0)) / (maxLen + secIn), (Ht - 2 * gap - 24) / (2 * stackH));
     // pilaster rows: same stack as the wall, one 3' pilaster panel for the horizontal bands
     var pilRows = [];
     rw.stack.forEach(function (hh, row) { if (rw.orient[row] === 'h') { if (row > 0 && rw.orient[row - 1] === 'h') return; hh = 36; } pilRows.push(hh); });
@@ -674,6 +712,7 @@
         el('line', { x1: left, y1: yt - 3, x2: left + f.len * sc, y2: yt - 3, stroke: '#8bc34a', 'stroke-width': 2 }, es);
         wf.pos.forEach(function (px) { var xx = left + px * sc; el('rect', { x: xx - 2, y: yt - 7, width: 4, height: 8, fill: '#8bc34a', stroke: '#0a1020', 'stroke-width': 0.5 }, es); });
       });
+      if (fi === 0 && hasSec) renderSection(es, rw, left + maxLen * sc + BG / 2 + slots * (BW + BG) + 40, top, base, sc);
       // pilasters on this face (A013): front view of the front panel between the two pilaster panels
       pilOn(fi).forEach(function (pl, pi) {
         var PW = BW + 16, bx = left + maxLen * sc + BG / 2 + (pi + (fi === 0 ? bks.length : 0)) * (BW + BG), by = base;
@@ -720,6 +759,38 @@
         txt(es, bx + BW / 2, base + 12, bk.method === 'walings' ? nw + ' walings (A016)' : nt + ' stop-end ties', { fill: '#9aa6bf', 'font-size': 9 });
       });
     });
+  }
+
+  // wall section through the braced face: form, strut, pipe brace and walkway bracket (A004, A005)
+  function renderSection(es, rw, x0, top, base, sc) {
+    var g = braceGeom(rw), H = g.H, bf = rw.bracing ? rw.bracing.face : (rw.walkway ? rw.walkway.faces[0].face : 0);
+    var wx = x0, fx = wx + rw.t * sc; // concrete, then the form face
+    txt(es, x0 - 20, base + 16, 'Section · Face ' + (rw.faces[bf] ? rw.faces[bf].name : 'A'), { 'text-anchor': 'start', fill: '#F5C000', 'font-size': 11, 'font-weight': 700 });
+    el('line', { x1: x0 - 20, y1: base, x2: fx + (g.pReach + 40) * sc, y2: base, stroke: '#6b7a99', 'stroke-width': 1.5 }, es);
+    el('rect', { x: wx, y: base - rw.h * sc, width: rw.t * sc, height: rw.h * sc, fill: '#3a4a6a', stroke: '#8fa3c7', 'stroke-width': 0.8 }, es);
+    var single = rw.formed && rw.formed !== 'both';
+    if (!single) el('rect', { x: wx - 4.5 * sc, y: base - H * sc, width: 4.5 * sc, height: H * sc, fill: '#F5C000', stroke: '#0a1020', 'stroke-width': 0.6 }, es);
+    el('rect', { x: fx, y: base - H * sc, width: 4.5 * sc, height: H * sc, fill: '#F5C000', stroke: '#0a1020', 'stroke-width': 0.6 }, es);
+    var px = fx + 4.5 * sc;
+    var brace = function (at, reach, col, lab, row) {
+      var y = base - at * sc, xe = px + reach * sc;
+      el('line', { x1: px, y1: y, x2: xe, y2: base, stroke: col, 'stroke-width': 2.5, 'stroke-linecap': 'round' }, es);
+      el('rect', { x: xe - 3, y: base - 4, width: 6, height: 4, fill: col, stroke: '#0a1020', 'stroke-width': 0.5 }, es);
+      txt(es, px + Math.max(g.sReach, rw.bracing.pipes ? g.pReach : 0) * sc + 8, base - 4 - row * 11, lab, { 'text-anchor': 'start', fill: col, 'font-size': 9, 'font-weight': 700 });
+    };
+    if (rw.bracing && rw.bracing.struts) {
+      brace(g.sAt, g.sReach, '#ff8a3d', rw.bracing.label.split(' + ')[0].replace(/ \(A0\d\d.*$/, ''), 0);
+      if (rw.bracing.pipes) brace(g.pAt, g.pReach, '#ce93d8', 'Pipe brace 22\'-40\'', 1);
+      el('rect', { x: px, y: base - 3, width: 4, height: 3, fill: '#e3e8f2' }, es); // bracing clip at the foot
+    }
+    if (rw.walkway && rw.walkway.faces.some(function (w) { return w.face === bf; })) {
+      var yt = base - H * sc, arm = 24 * sc, post = 43 * sc;
+      el('line', { x1: px, y1: yt + 30 * sc, x2: px + arm, y2: yt + 4 * sc, stroke: '#8bc34a', 'stroke-width': 1.5 }, es); // bracket diagonal
+      el('rect', { x: px, y: yt + 2 * sc, width: arm, height: 3 * sc, fill: '#c8a165', stroke: '#0a1020', 'stroke-width': 0.4 }, es); // planks
+      el('line', { x1: px + arm, y1: yt + 4 * sc, x2: px + arm, y2: yt - post, stroke: '#8bc34a', 'stroke-width': 1.5 }, es); // post
+      [post, post / 2].forEach(function (hh) { el('line', { x1: px, y1: yt - hh, x2: px + arm, y2: yt - hh, stroke: '#c8a165', 'stroke-width': 1.5 }, es); });
+      txt(es, px + arm + 6, yt + 2, 'Bracket 60 · 2\'-0" platform', { 'text-anchor': 'start', fill: '#8bc34a', 'font-size': 9, 'font-weight': 700 });
+    }
   }
 
   // column elevation (A020): the X side and the Y side, row by row
