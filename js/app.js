@@ -1000,8 +1000,8 @@
           var op = sub[q];
           if (op === O.moveTo) { cur = start = ap(co[j], co[j + 1]); j += 2; ring = null; addPt(cur); }
           else if (op === O.lineTo) { var p = ap(co[j], co[j + 1]); j += 2; push(cur, p); cur = p; addPt(p); }
-          else if (op === O.curveTo) { cur = ap(co[j + 4], co[j + 5]); j += 6; addPt(cur); }
-          else if (op === O.curveTo2 || op === O.curveTo3) { cur = ap(co[j + 2], co[j + 3]); j += 4; addPt(cur); }
+          else if (op === O.curveTo) { cur = ap(co[j + 4], co[j + 5]); j += 6; addPt(cur); ring.curved = true; }
+          else if (op === O.curveTo2 || op === O.curveTo3) { cur = ap(co[j + 2], co[j + 3]); j += 4; addPt(cur); ring.curved = true; }
           else if (op === O.rectangle) {
             var x = co[j], y = co[j + 1], w = co[j + 2], h = co[j + 3]; j += 4;
             var r0 = ap(x, y), r1 = ap(x + w, y), r2 = ap(x + w, y + h), r3 = ap(x, y + h);
@@ -1012,10 +1012,10 @@
       }
     }
     // grey fills only: not white, not black, not coloured
-    P.fills = fills.filter(function (f) {
-      var r = f.rgb[0], g = f.rgb[1], b = f.rgb[2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
-      return mx - mn <= 16 && mx >= 110 && mx <= 240;
-    });
+    // walls read only the lighter concrete grey; isolated columns may be drawn a shade darker
+    var grey = function (f, lo) { var mx = Math.max(f.rgb[0], f.rgb[1], f.rgb[2]), mn = Math.min(f.rgb[0], f.rgb[1], f.rgb[2]); return mx - mn <= 16 && mx >= lo && mx <= 240; };
+    P.fills = fills.filter(function (f) { return grey(f, 110); });
+    P.colFills = fills.filter(function (f) { return grey(f, 70); });
     return out;
   }
 
@@ -1096,11 +1096,25 @@
     if (!P.segs.length) { pdfStatus('This page has no vector lines to detect walls from.', true); return; }
     var tMin = parseLen($('pdf-tmin').value, 'in'), tMax = parseLen($('pdf-tmax').value, 'in'), h = parseLen($('pdf-h').value, 'ft');
     if (!(tMin > 0 && tMax > tMin && h > 0)) { pdfStatus('Check thickness range and height', true); return; }
-    var useFill = $('pdf-fill').checked && P.fills && P.fills.length, found;
+    var useFill = $('pdf-fill').checked && P.fills && P.fills.length, found, cols = [];
     if (useFill) {
       // walls = the grey-filled areas only (A wall is formed where the drawing shows concrete poché)
-      var polys = P.fills.map(function (f) { return { eo: f.eo, rings: f.rings.map(function (r) { return r.map(function (q) { return pdfToWorld(q[0], q[1]); }); }) }; });
+      var toWorld = function (f) { return { eo: f.eo, rings: f.rings.map(function (r) { var w = r.map(function (q) { return pdfToWorld(q[0], q[1]); }); w.curved = !!r.curved; return w; }) }; };
+      var polys = P.fills.map(toWorld);
+      cols = window.FramiDetect.detectFilledColumns((P.colFills || P.fills).map(toWorld), { cMax: Math.max(60, tMax) });
       found = window.FramiDetect.detectFilledWalls(polys, { tMin: tMin, tMax: tMax });
+      // a short "wall" that is really one of the columns: keep it as a column
+      var inCol = function (c, x, y) { return Math.abs(x - c.x) <= c.a / 2 + 1 && Math.abs(y - c.y) <= c.b / 2 + 1; };
+      found = found.filter(function (f) { var mx = (f.x1 + f.x2) / 2, my = (f.y1 + f.y2) / 2; return !cols.some(function (c) { return inCol(c, mx, my); }); });
+      // drop columns already in the plan or lying inside a wall
+      var inWall = function (c, w) {
+        var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); if (L < 1) return false;
+        var ux = (w.x2 - w.x1) / L, uy = (w.y2 - w.y1) / L, s = (c.x - w.x1) * ux + (c.y - w.y1) * uy, d = Math.abs((c.x - w.x1) * -uy + (c.y - w.y1) * ux);
+        return s > -1 && s < L + 1 && d < w.t / 2 + 1;
+      };
+      cols = cols.filter(function (c) {
+        return !(S.columns || []).some(function (o) { return Math.hypot(o.x - c.x, o.y - c.y) < 3; }) && !found.concat(S.walls).some(function (w) { return inWall(c, w); });
+      });
     } else {
       var segs = P.segs.map(function (sg) { var a = pdfToWorld(sg[0], sg[1]), b = pdfToWorld(sg[2], sg[3]); return { x1: a.x, y1: a.y, x2: b.x, y2: b.y }; });
       found = window.FramiDetect.detectWalls(segs, { tMin: tMin, tMax: tMax });
@@ -1110,15 +1124,20 @@
         return (Math.hypot(w.x1 - f.x1, w.y1 - f.y1) < 1 && Math.hypot(w.x2 - f.x2, w.y2 - f.y2) < 1) || (Math.hypot(w.x1 - f.x2, w.y1 - f.y2) < 1 && Math.hypot(w.x2 - f.x1, w.y2 - f.y1) < 1);
       });
     });
-    if (!fresh.length) { pdfStatus(found.length ? 'No new walls: all detected walls are already in the plan.' : 'No walls found' + (useFill ? ' in the grey-filled areas' : '') + '. Check the scale and the thickness range.', !found.length); return; }
+    if (!fresh.length && !cols.length) { pdfStatus(found.length ? 'No new walls: all detected walls are already in the plan.' : 'No walls found' + (useFill ? ' in the grey-filled areas' : '') + '. Check the scale and the thickness range.', !found.length); return; }
     pushUndo();
     fresh.forEach(function (f) { newWall({ x: f.x1, y: f.y1 }, { x: f.x2, y: f.y2 }, f.t, h); });
+    if (cols.length && !S.columns) S.columns = [];
+    cols.forEach(function (c) { S.columns.push({ id: 'C' + (S.nextId++), x: c.x, y: c.y, a: c.a, b: c.b, h: h, chamfer: false }); });
     changed();
-    pdfStatus(fresh.length + ' wall' + (fresh.length > 1 ? 's' : '') + ' added' + (useFill ? ' from the grey-filled concrete' : ' from line pairs') + '. Review them: Select a wall to edit or delete it, Undo removes them all.');
+    var parts = [];
+    if (fresh.length) parts.push(fresh.length + ' wall' + (fresh.length > 1 ? 's' : ''));
+    if (cols.length) parts.push(cols.length + ' column' + (cols.length > 1 ? 's' : ''));
+    pdfStatus(parts.join(' and ') + ' added' + (useFill ? ' from the grey-filled concrete' : ' from line pairs') + '. Review them: Select one to edit or delete it, Undo removes them all.');
   }
   function removePdf() {
     if (P.img) URL.revokeObjectURL(P.img);
-    P.doc = null; P.img = null; P.segs = []; P.fills = []; P.hash = null; setCalib(false);
+    P.doc = null; P.img = null; P.segs = []; P.fills = []; P.colFills = []; P.hash = null; setCalib(false);
     $('pdf-ctrls').classList.add('hidden'); $('pdf-name').textContent = 'No drawing loaded. Works best with PDFs exported from CAD (vector line work).';
     pdfStatus(''); renderAll();
   }

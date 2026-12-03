@@ -203,5 +203,48 @@
     return detectWalls(segs, { tMin: opts.tMin, tMax: opts.tMax, minLen: opts.minLen || 12, noBetween: true, accept: accept });
   }
 
-  root.FramiDetect = { detectWalls: detectWalls, detectFilledWalls: detectFilledWalls };
+  // Isolated columns: a grey-filled ring that is a rectangle (straight edges, fills >= 88% of its own
+  // oriented box), 8" to cMax on a side and no longer than 2.5 x its width. Curved rings (circles of
+  // pile caps / piers) are skipped. Returns [{x, y, a, b, rot}] in world inches, a along the ring's long edge direction.
+  function detectFilledColumns(polys, opts) {
+    opts = opts || {};
+    var cMin = opts.cMin || 8, cMax = opts.cMax || 60, out = [];
+    polys.forEach(function (pl) {
+      pl.rings.forEach(function (r) {
+        if (r.curved) return;
+        var pts = [];
+        r.forEach(function (p) { var l = pts[pts.length - 1]; if (!l || Math.hypot(p.x - l.x, p.y - l.y) > 0.05) pts.push(p); });
+        if (pts.length > 4 && Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y) <= 0.05) pts.pop();
+        if (pts.length < 4 || pts.length > 12) return;
+        var area = 0, cx = 0, cy = 0, best = null;
+        for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length]; area += a.x * b.y - b.x * a.y; }
+        area = Math.abs(area) / 2;
+        // orientation from the longest edge
+        for (i = 0; i < pts.length; i++) {
+          var p = pts[i], q = pts[(i + 1) % pts.length], L = Math.hypot(q.x - p.x, q.y - p.y);
+          if (!best || L > best.L) best = { L: L, ux: (q.x - p.x) / L, uy: (q.y - p.y) / L };
+        }
+        var u = { x: best.ux, y: best.uy }, n = { x: -u.y, y: u.x }, s0 = 1e9, s1 = -1e9, t0 = 1e9, t1 = -1e9;
+        pts.forEach(function (p) {
+          var s = p.x * u.x + p.y * u.y, t = p.x * n.x + p.y * n.y;
+          s0 = Math.min(s0, s); s1 = Math.max(s1, s); t0 = Math.min(t0, t); t1 = Math.max(t1, t);
+        });
+        var w = s1 - s0, h = t1 - t0;
+        if (!(w > 0 && h > 0) || area < 0.88 * w * h) return;
+        if (Math.min(w, h) < cMin || Math.max(w, h) > cMax || Math.max(w, h) > 2.5 * Math.min(w, h)) return;
+        var sm = (s0 + s1) / 2, tm = (t0 + t1) / 2;
+        cx = u.x * sm + n.x * tm; cy = u.y * sm + n.y * tm;
+        var rot = Math.atan2(u.y, u.x) * 180 / Math.PI;
+        rot = ((rot % 180) + 180) % 180;
+        // snap to the axes: a = size along x, b = size along y
+        var a2 = w, b2 = h;
+        if (Math.abs(rot - 90) < 45) { a2 = h; b2 = w; rot -= 90; } else if (rot > 135) rot -= 180;
+        var c = { x: cx, y: cy, a: Math.round(a2 * 2) / 2, b: Math.round(b2 * 2) / 2, rot: Math.round(rot * 10) / 10 };
+        if (!out.some(function (o) { return Math.hypot(o.x - c.x, o.y - c.y) < 2 && Math.abs(o.a - c.a) < 2 && Math.abs(o.b - c.b) < 2; })) out.push(c);
+      });
+    });
+    return out;
+  }
+
+  root.FramiDetect = { detectWalls: detectWalls, detectFilledWalls: detectFilledWalls, detectFilledColumns: detectFilledColumns };
 })(typeof window !== 'undefined' ? window : globalThis);
