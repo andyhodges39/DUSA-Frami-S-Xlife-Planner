@@ -173,6 +173,7 @@
       [{ x: w.x1, y: w.y1 }, { x: w.x2, y: w.y2 }].forEach(function (p) { var d = dist(p, raw); if (d < bd) { bd = d; best = p; } });
     });
     if (U.chain) U.chain.points.forEach(function (p) { var d = dist(p, raw); if (d < bd) { bd = d; best = p; } });
+    if (!best && P.doc && P.show) { var pp = pdfSnap(raw, px); if (pp) best = pp; }
     var p;
     var g = U.view.s > 6 ? 1 : U.view.s > 1.5 ? 3 : 6;
     if (best) p = { x: best.x, y: best.y, snap: true };
@@ -209,14 +210,14 @@
   }
   function readableAngle(d) { var a = Math.atan2(-d.y, d.x) * 180 / Math.PI; if (a > 90) a -= 180; if (a < -90) a += 180; return a; }
 
-  var gGrid, gWalls, gOver;
+  var gGrid, gPdf, gWalls, gOver;
   function ensureGroups() {
     if (gGrid) return;
-    gGrid = el('g', {}, svg); gWalls = el('g', {}, svg); gOver = el('g', {}, svg);
+    gGrid = el('g', {}, svg); gPdf = el('g', {}, svg); gWalls = el('g', {}, svg); gOver = el('g', {}, svg);
   }
 
   // ---------- rendering ----------
-  function renderAll() { ensureGroups(); renderGrid(); renderWalls(); renderOverlay(); renderSide(); if (U.tab === 'material') renderMaterial(); renderElev(); }
+  function renderAll() { ensureGroups(); renderGrid(); renderPdf(); renderWalls(); renderOverlay(); renderSide(); if (U.tab === 'material') renderMaterial(); renderElev(); }
 
   function renderGrid() {
     gGrid.innerHTML = '';
@@ -332,6 +333,17 @@
       } else {
         $('hint').textContent = 'Click to start a wall (or enter X/Y in the panel)';
       }
+    } else if (U.tool === 'pdf') {
+      if (P.calib) {
+        var cp = P.calibPts.slice(); if (cp.length === 1 && c) cp.push(c);
+        cp.forEach(function (q) { var sq = W2S(q); el('circle', { cx: sq.x, cy: sq.y, r: 5, fill: 'none', stroke: '#4fc3f7', 'stroke-width': 2 }, gOver); });
+        if (cp.length === 2) {
+          var s1 = W2S(cp[0]), s2 = W2S(cp[1]);
+          el('line', { x1: s1.x, y1: s1.y, x2: s2.x, y2: s2.y, stroke: '#4fc3f7', 'stroke-width': 2 }, gOver);
+          txt(gOver, (s1.x + s2.x) / 2, (s1.y + s2.y) / 2 - 14, fmt(dist(cp[0], cp[1])), { fill: '#4fc3f7', 'font-size': 13, 'font-weight': 700, stroke: '#0a1020', 'stroke-width': 3, 'paint-order': 'stroke' });
+        }
+        $('hint').textContent = P.calibPts.length < 2 ? 'Calibrate: click ' + (P.calibPts.length ? 'the second' : 'the first') + ' point of a known distance (snaps to line ends)' : 'Enter the real distance in the panel and press Apply';
+      } else $('hint').textContent = P.doc ? 'Check the scale, then press Detect walls · drag to pan · wheel to zoom' : 'Load a PDF drawing to use as underlay';
     } else if (U.tool === 'rect') {
       if (U.rectFirst && c) {
         var a = W2S(U.rectFirst), b = W2S(c);
@@ -342,7 +354,7 @@
     } else {
       $('hint').textContent = U.sel ? 'Edit the wall on the right · Del deletes it' : 'Click a wall to select it · drag to pan · wheel to zoom';
     }
-    if (c && U.tool !== 'select') {
+    if (c && (U.tool === 'wall' || U.tool === 'rect')) {
       var p = W2S(c);
       el('circle', { cx: p.x, cy: p.y, r: c.snap ? 6 : 3, fill: 'none', stroke: c.snap ? '#4caf50' : '#F5C000', 'stroke-width': 2 }, gOver);
     }
@@ -501,6 +513,208 @@
     renderAll();
   }
 
+  // ---------- PDF import ----------
+  var P = { doc: null, name: '', page: 1, R: 48, vw: 0, vh: 0, img: null, segs: [], show: true, op: 0.5, hash: null, calib: false, calibPts: [] };
+  function loadScript(src) {
+    return new Promise(function (res, rej) { var sc = document.createElement('script'); sc.src = src; sc.onload = res; sc.onerror = function () { rej(new Error('Could not load ' + src)); }; document.head.appendChild(sc); });
+  }
+  var pdfLibReady = null;
+  function pdfLib() {
+    if (!pdfLibReady) {
+      // the worker script runs on the main thread, so no Web Worker is needed (works from file:// too)
+      pdfLibReady = loadScript('lib/pdf.worker.min.js').then(function () { return loadScript('lib/pdf.min.js'); }).then(function () {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js';
+        return window.pdfjsLib;
+      });
+    }
+    return pdfLibReady;
+  }
+  function pdfK() { return P.R / 72; } // world inches per PDF point
+  function pdfToWorld(x, y) { var k = pdfK(); return { x: x * k, y: (P.vh - y) * k }; }
+  function pdfStatus(msg, err) { var e = $('pdf-status'); e.textContent = msg || ''; e.className = 'small' + (err ? ' err' : ''); }
+
+  function loadPdfFile(file) {
+    pdfStatus('Loading…');
+    var rd = new FileReader();
+    rd.onload = function () {
+      pdfLib().then(function (lib) {
+        return lib.getDocument({ data: new Uint8Array(rd.result), isEvalSupported: false }).promise;
+      }).then(function (doc) {
+        P.doc = doc; P.name = file.name;
+        var sel = $('pdf-page'); sel.innerHTML = '';
+        for (var i = 1; i <= doc.numPages; i++) sel.insertAdjacentHTML('beforeend', '<option value="' + i + '">' + i + ' of ' + doc.numPages + '</option>');
+        $('pdf-name').textContent = file.name;
+        $('pdf-ctrls').classList.remove('hidden');
+        return loadPdfPage(1);
+      }).catch(function (e) { pdfStatus('Could not open this PDF: ' + e.message, true); });
+    };
+    rd.readAsArrayBuffer(file);
+  }
+
+  function loadPdfPage(n) {
+    P.page = n; P.scaleNote = '';
+    pdfStatus('Reading page ' + n + '…');
+    var lib = window.pdfjsLib;
+    return P.doc.getPage(n).then(function (page) {
+      var vp = page.getViewport({ scale: 1 });
+      P.vw = vp.width; P.vh = vp.height;
+      var rs = Math.min(4, 4096 / Math.max(vp.width, vp.height));
+      var rvp = page.getViewport({ scale: rs });
+      var cv = document.createElement('canvas'); cv.width = Math.round(rvp.width); cv.height = Math.round(rvp.height);
+      var ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+      var render = page.render({ canvasContext: ctx, viewport: rvp }).promise.then(function () {
+        return new Promise(function (res) { cv.toBlob(function (b) { if (P.img) URL.revokeObjectURL(P.img); P.img = URL.createObjectURL(b); res(); }); });
+      });
+      var lines = page.getOperatorList().then(function (ol) { P.segs = extractSegments(lib, ol, vp); });
+      var text = page.getTextContent().then(function (tc) { detectScaleText(tc.items.map(function (i) { return i.str; }).join(' ')); }).catch(function () {});
+      return Promise.all([render, lines, text]);
+    }).then(function () {
+      rebuildPdfHash();
+      pdfStatus(P.segs.length ? P.segs.length.toLocaleString('en-US') + ' line segments found on this page.' + (P.scaleNote ? ' ' + P.scaleNote : ' Check the scale.') : 'No vector lines on this page (scanned drawing?). You can still trace walls over it.', !P.segs.length);
+      fitPdf();
+    });
+  }
+
+  function extractSegments(lib, ol, vp) {
+    var O = lib.OPS, Ut = lib.Util, ctm = [1, 0, 0, 1, 0, 0], stack = [], out = [];
+    for (var i = 0; i < ol.fnArray.length; i++) {
+      var fn = ol.fnArray[i], args = ol.argsArray[i];
+      if (fn === O.save) stack.push(ctm.slice());
+      else if (fn === O.restore) ctm = stack.pop() || ctm;
+      else if (fn === O.transform) ctm = Ut.transform(ctm, args);
+      else if (fn === O.paintFormXObjectBegin) { stack.push(ctm.slice()); if (args && args[0]) ctm = Ut.transform(ctm, args[0]); }
+      else if (fn === O.paintFormXObjectEnd) ctm = stack.pop() || ctm;
+      else if (fn === O.constructPath) {
+        var M = Ut.transform(vp.transform, ctm), sub = args[0], co = args[1], j = 0, cur = null, start = null;
+        var ap = function (x, y) { return Ut.applyTransform([x, y], M); };
+        var push = function (a, b) { if (a && b && (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) > 0.05)) out.push([a[0], a[1], b[0], b[1]]); };
+        for (var q = 0; q < sub.length; q++) {
+          var op = sub[q];
+          if (op === O.moveTo) { cur = start = ap(co[j], co[j + 1]); j += 2; }
+          else if (op === O.lineTo) { var p = ap(co[j], co[j + 1]); j += 2; push(cur, p); cur = p; }
+          else if (op === O.curveTo) { cur = ap(co[j + 4], co[j + 5]); j += 6; }
+          else if (op === O.curveTo2 || op === O.curveTo3) { cur = ap(co[j + 2], co[j + 3]); j += 4; }
+          else if (op === O.rectangle) {
+            var x = co[j], y = co[j + 1], w = co[j + 2], h = co[j + 3]; j += 4;
+            var r0 = ap(x, y), r1 = ap(x + w, y), r2 = ap(x + w, y + h), r3 = ap(x, y + h);
+            push(r0, r1); push(r1, r2); push(r2, r3); push(r3, r0); cur = start = r0;
+          } else if (op === O.closePath) { push(cur, start); cur = start; }
+        }
+      }
+    }
+    return out;
+  }
+
+  function detectScaleText(str) {
+    var m = str.replace(/[’′]/g, "'").replace(/[”″]/g, '"').match(/(\d+\s*\d*\/\d+|\d+)\s*"?\s*=\s*1\s*'\s*-?\s*0?\s*"?/);
+    if (!m) return;
+    var paper = parseInchPart(m[1].replace(/\s+/, ' '));
+    if (!(paper > 0)) return;
+    setPdfScale(12 / paper, true);
+    P.scaleNote = 'Scale ' + m[0].trim() + ' read from the drawing.';
+  }
+  function setPdfScale(R, fromText) {
+    P.R = R;
+    var sel = $('pdf-scale'), match = Array.prototype.filter.call(sel.options, function (o) { return Math.abs(+o.value - R) < 0.01; })[0];
+    sel.value = match ? match.value : 'custom';
+    rebuildPdfHash();
+    if (!fromText) renderAll();
+  }
+  function rebuildPdfHash() {
+    var cell = 24, h = {};
+    P.segs.forEach(function (sg) {
+      [[sg[0], sg[1]], [sg[2], sg[3]]].forEach(function (q) {
+        var w = pdfToWorld(q[0], q[1]), key = Math.floor(w.x / cell) + ',' + Math.floor(w.y / cell);
+        (h[key] = h[key] || []).push(w);
+      });
+    });
+    P.hash = { cell: cell, map: h };
+  }
+  function pdfSnap(raw, rad) {
+    if (!P.hash) return null;
+    var c = P.hash.cell, cx = Math.floor(raw.x / c), cy = Math.floor(raw.y / c), r = Math.ceil(rad / c), best = null, bd = rad;
+    for (var i = cx - r; i <= cx + r; i++) for (var j = cy - r; j <= cy + r; j++) {
+      (P.hash.map[i + ',' + j] || []).forEach(function (p) { var d = dist(p, raw); if (d < bd) { bd = d; best = p; } });
+    }
+    return best ? { x: Math.round(best.x * 16) / 16, y: Math.round(best.y * 16) / 16, snap: true } : null;
+  }
+  function renderPdf() {
+    gPdf.innerHTML = '';
+    if (!P.doc || !P.img || !P.show) return;
+    var k = pdfK(), tl = W2S({ x: 0, y: P.vh * k });
+    el('image', { href: P.img, x: tl.x, y: tl.y, width: P.vw * k * U.view.s, height: P.vh * k * U.view.s, preserveAspectRatio: 'none',
+      style: 'filter:invert(1) hue-rotate(180deg);opacity:' + P.op, 'pointer-events': 'none' }, gPdf);
+  }
+  function fitPdf() {
+    var r = svg.getBoundingClientRect(), k = pdfK();
+    var w = P.vw * k, h = P.vh * k;
+    U.view.s = Math.min((r.width - 40) / w, (r.height - 40) / h);
+    U.view.ox = r.width / 2 - w / 2 * U.view.s; U.view.oy = r.height / 2 + h / 2 * U.view.s;
+    renderAll();
+  }
+  function setCalib(on) {
+    P.calib = on; P.calibPts = [];
+    $('pdf-calib').classList.toggle('on', on);
+    $('pdf-calib').textContent = on ? '✕ Cancel calibration' : '📏 Calibrate: click 2 points';
+    $('pdf-calib-row').classList.add('hidden'); $('pdf-calib-apply-row').classList.add('hidden');
+    svg.classList.toggle('select', U.tab === 'structure' && U.tool === 'pdf' && !on);
+    renderOverlay();
+  }
+  function calibClick(p) {
+    if (P.calibPts.length >= 2) P.calibPts = [];
+    P.calibPts.push({ x: p.x, y: p.y });
+    if (P.calibPts.length === 2) {
+      $('pdf-calib-meas').value = fmt(dist(P.calibPts[0], P.calibPts[1]));
+      $('pdf-calib-row').classList.remove('hidden'); $('pdf-calib-apply-row').classList.remove('hidden');
+      setTimeout(function () { $('pdf-calib-real').focus(); }, 0);
+    }
+    renderOverlay();
+  }
+  function applyCalib() {
+    var real = parseLen($('pdf-calib-real').value, 'ft');
+    var meas = P.calibPts.length === 2 ? dist(P.calibPts[0], P.calibPts[1]) : 0;
+    if (!(real > 0) || !(meas > 0)) { pdfStatus('Enter the real distance', true); return; }
+    setPdfScale(P.R * real / meas);
+    pdfStatus('Scale calibrated: 1" on paper = ' + fmt(P.R) + '.');
+    setCalib(false); fitPdf();
+  }
+  function detectFromPdf() {
+    if (!P.segs.length) { pdfStatus('This page has no vector lines to detect walls from.', true); return; }
+    var tMin = parseLen($('pdf-tmin').value, 'in'), tMax = parseLen($('pdf-tmax').value, 'in'), h = parseLen($('pdf-h').value, 'ft');
+    if (!(tMin > 0 && tMax > tMin && h > 0)) { pdfStatus('Check thickness range and height', true); return; }
+    var segs = P.segs.map(function (sg) { var a = pdfToWorld(sg[0], sg[1]), b = pdfToWorld(sg[2], sg[3]); return { x1: a.x, y1: a.y, x2: b.x, y2: b.y }; });
+    var found = window.FramiDetect.detectWalls(segs, { tMin: tMin, tMax: tMax });
+    var fresh = found.filter(function (f) {
+      return !S.walls.some(function (w) {
+        return (Math.hypot(w.x1 - f.x1, w.y1 - f.y1) < 1 && Math.hypot(w.x2 - f.x2, w.y2 - f.y2) < 1) || (Math.hypot(w.x1 - f.x2, w.y1 - f.y2) < 1 && Math.hypot(w.x2 - f.x1, w.y2 - f.y1) < 1);
+      });
+    });
+    if (!fresh.length) { pdfStatus(found.length ? 'No new walls: all detected walls are already in the plan.' : 'No walls found. Check the scale and the thickness range.', !found.length); return; }
+    pushUndo();
+    fresh.forEach(function (f) { newWall({ x: f.x1, y: f.y1 }, { x: f.x2, y: f.y2 }, f.t, h); });
+    changed();
+    pdfStatus(fresh.length + ' wall' + (fresh.length > 1 ? 's' : '') + ' added. Review them: Select a wall to edit or delete it, Undo removes them all.');
+  }
+  function removePdf() {
+    if (P.img) URL.revokeObjectURL(P.img);
+    P.doc = null; P.img = null; P.segs = []; P.hash = null; setCalib(false);
+    $('pdf-ctrls').classList.add('hidden'); $('pdf-name').textContent = 'No drawing loaded. Works best with PDFs exported from CAD (vector line work).';
+    pdfStatus(''); renderAll();
+  }
+  function bindPdf() {
+    $('pdf-load').onclick = function () { $('pdf-file').click(); };
+    $('pdf-file').onchange = function () { var f = this.files[0]; if (f) loadPdfFile(f); this.value = ''; };
+    $('pdf-page').onchange = function () { loadPdfPage(+this.value); };
+    $('pdf-scale').onchange = function () { if (this.value !== 'custom') { setPdfScale(+this.value); fitPdf(); } };
+    $('pdf-calib').onclick = function () { setCalib(!P.calib); };
+    $('pdf-calib-apply').onclick = applyCalib;
+    $('pdf-calib-real').onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); applyCalib(); } };
+    $('pdf-show').onchange = function () { P.show = this.checked; renderAll(); };
+    $('pdf-op').oninput = function () { P.op = +this.value; renderPdf(); };
+    $('pdf-detect').onclick = detectFromPdf;
+    $('pdf-remove').onclick = removePdf;
+  }
+
   // ---------- UI wiring ----------
   function flash(msg) { var h = $('hint'); h.textContent = msg; }
   function setTab(t) {
@@ -524,7 +738,9 @@
     var st = U.tab === 'structure';
     $('panel-wall').classList.toggle('hidden', !(st && U.tool === 'wall'));
     $('panel-rect').classList.toggle('hidden', !(st && U.tool === 'rect'));
-    svg.classList.toggle('select', !st || U.tool === 'select');
+    $('panel-pdf').classList.toggle('hidden', !(st && U.tool === 'pdf'));
+    if (U.tool !== 'pdf') setCalib(false);
+    svg.classList.toggle('select', !st || U.tool === 'select' || (U.tool === 'pdf' && !P.calib));
     updateWallPanel();
   }
   function updateWallPanel() {
@@ -587,6 +803,7 @@
   }
 
   function bind() {
+    bindPdf();
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.onclick = function () { setTab(b.dataset.tab); }; });
     document.querySelectorAll('[data-tool]').forEach(function (b) { b.onclick = function () { setTool(b.dataset.tool); }; });
     $('btn-ortho').onclick = function () { U.ortho = !U.ortho; this.classList.toggle('on', U.ortho); };
@@ -669,18 +886,20 @@
       }
       U.shift = e.shiftKey; $('btn-ortho').classList.toggle('tmp', U.shift);
       U.cursor = S2W(sx, sy);
-      U.snapped = U.tab === 'structure' && U.tool !== 'select' ? snapPoint(U.cursor, U.tool === 'wall' && orthoActive()) : null;
+      var wantSnap = U.tab === 'structure' && (U.tool === 'wall' || U.tool === 'rect' || (U.tool === 'pdf' && P.calib));
+      U.snapped = wantSnap ? snapPoint(U.cursor, U.tool === 'wall' && orthoActive()) : null;
       var cp = U.snapped || U.cursor;
       $('cursor-pos').textContent = 'X ' + fmt(cp.x) + '   Y ' + fmt(cp.y);
       renderOverlay();
     });
     svg.addEventListener('mousedown', function (e) {
       var r = svg.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
-      if (e.button === 1 || (e.button === 0 && (U.tab !== 'structure' || U.tool === 'select'))) {
+      if (e.button === 1 || (e.button === 0 && (U.tab !== 'structure' || U.tool === 'select' || (U.tool === 'pdf' && !P.calib)))) {
         U.pan = { x: e.clientX, y: e.clientY, ox: U.view.ox, oy: U.view.oy, moved: false, sx: sx, sy: sy };
         svg.classList.add('pan'); e.preventDefault(); return;
       }
       if (e.button !== 0) return;
+      if (U.tool === 'pdf' && P.calib) { calibClick(U.snapped || U.cursor); return; }
       if (U.tool === 'wall') { if (U.snapped) chainAdd({ x: U.snapped.x, y: U.snapped.y }); }
       else if (U.tool === 'rect') {
         if (!U.rectFirst) U.rectFirst = U.snapped;
@@ -706,7 +925,7 @@
       var inInput = /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
       if (e.key === 'Escape') {
         if (document.querySelector('.overlay.show')) { closeOverlays(); return; }
-        endChain(); U.rectFirst = null; U.sel = null; renderAll(); return;
+        endChain(); U.rectFirst = null; U.sel = null; if (P.calib) setCalib(false); renderAll(); return;
       }
       if (e.key === 'Shift' && !U.shift) { U.shift = true; $('btn-ortho').classList.add('tmp'); }
       if (inInput) return;
@@ -736,5 +955,5 @@
   }
   init();
   // exposed for testing
-  window.FramiApp = { parseLen: parseLen, state: function () { return S; }, ui: U, example: example, setTab: setTab, setTool: setTool };
+  window.FramiApp = { pdf: P, parseLen: parseLen, state: function () { return S; }, ui: U, example: example, setTab: setTab, setTool: setTool };
 })();

@@ -8,6 +8,7 @@ Open `index.html` in a browser. There's no build step and no server.
 ## What it does (v1)
 
 - **Structure:** draw walls on a plan with a foot grid. Click points or type exact lengths (`24'6`, `24.5`, `294"`). Ortho is on by default and Shift toggles it. There's a rectangle tool for outside, centerline or inside dimensions. You can set thickness and pour height per wall, and undo/redo.
+- **PDF Import:** load a CAD-exported PDF floor plan as an underlay. The scale is read from the drawing when it can be found, or picked from a list or calibrated by clicking two points. **Detect walls** finds pairs of parallel lines 6" to 30" apart and adds them as walls (joined at corners) for you to review. The Wall tool snaps to the drawing's line ends for tracing. Scanned PDFs have no line data, so they can only be traced.
 - **Formwork:** lays out Frami S Xlife panels automatically on both faces of every wall:
   - panel widths 3'-0" … 6", limited by the permitted concrete pressure (1000 / 1200 / 1500 psf)
   - vertical stacking of 3', 4', 6' and 9' panels up to 27'
@@ -33,4 +34,6 @@ Tie quantities are simplified estimates. Check every plan against the User Infor
 - `css/style.css`: styling
 - `js/catalog.js`: Frami S Xlife article list and rules
 - `js/engine.js`: corner detection, panel layout and material list
-- `js/app.js`: drawing, views and export
+- `js/detect.js`: wall detection from PDF line work
+- `js/app.js`: drawing, views, PDF import and export
+- `lib/`: pdf.js 3.11.174 (Apache-2.0), used to read PDF drawings in the browser

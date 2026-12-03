@@ -39,6 +39,8 @@
     <span class="units-note">Imperial · ft-in · lbs · psf</span>
   </div>
   <div class="tab-row tools" id="tools-structure">
+    <span class="tg-lbl">PLAN IMPORT</span>
+    <button class="tbtn" data-tool="pdf" title="Import a PDF drawing as underlay and detect walls">📄 PDF Import</button>
     <span class="tg-lbl">HELPERS</span>
     <button class="tbtn on orthoBtn" id="btn-ortho" title="Ortho: draw at right angles. Hold Shift to toggle temporarily.">Ortho <small>⇧ Shift</small></button>
     <span class="tg-lbl">WALLS</span>
@@ -128,6 +130,56 @@
         </div>
       </div>
 
+
+      <div class="fpanel hidden" id="panel-pdf">
+        <div class="fp-hdr">PDF IMPORT</div>
+        <div class="fp-body">
+          <button class="btn-yel" id="pdf-load">📄 Load PDF drawing…</button>
+          <input type="file" id="pdf-file" accept="application/pdf,.pdf" hidden>
+          <div class="muted small" id="pdf-name">No drawing loaded. Works best with PDFs exported from CAD (vector line work).</div>
+          <div id="pdf-ctrls" class="hidden">
+            <div class="row2">
+              <label>Page<select id="pdf-page" class="sel"></select></label>
+              <label>Scale<select id="pdf-scale" class="sel">
+                <option value="96">1/8" = 1'-0"</option>
+                <option value="64">3/16" = 1'-0"</option>
+                <option value="48" selected>1/4" = 1'-0"</option>
+                <option value="32">3/8" = 1'-0"</option>
+                <option value="24">1/2" = 1'-0"</option>
+                <option value="16">3/4" = 1'-0"</option>
+                <option value="12">1" = 1'-0"</option>
+                <option value="8">1 1/2" = 1'-0"</option>
+                <option value="custom">Calibrated</option>
+              </select></label>
+            </div>
+            <div class="fp-actions">
+              <button class="btn-dark" id="pdf-calib" style="flex:1">📏 Calibrate: click 2 points</button>
+            </div>
+            <div class="row2 hidden" id="pdf-calib-row">
+              <label>Measured<span class="inp"><input id="pdf-calib-meas" readonly><i>ft-in</i></span></label>
+              <label>Real distance<span class="inp"><input id="pdf-calib-real" placeholder="e.g. 40'"><i>ft-in</i></span></label>
+            </div>
+            <div class="fp-actions hidden" id="pdf-calib-apply-row"><button class="btn-yel" id="pdf-calib-apply">✓ Apply scale</button></div>
+            <div class="row2">
+              <label class="chk"><input type="checkbox" id="pdf-show" checked> Show underlay</label>
+              <label>Opacity<input type="range" id="pdf-op" min="0.1" max="1" step="0.05" value="0.5"></label>
+            </div>
+            <div class="fp-sub">DETECT WALLS</div>
+            <div class="row2">
+              <label>Min thickness<span class="inp"><input id="pdf-tmin" value="6"><i>in</i></span></label>
+              <label>Max thickness<span class="inp"><input id="pdf-tmax" value="30"><i>in</i></span></label>
+            </div>
+            <div class="row1">
+              <label>Pour height for new walls<span class="inp"><input id="pdf-h" value="9'-0&quot;"><i>ft-in</i></span></label>
+            </div>
+            <div class="fp-actions">
+              <button class="btn-yel" id="pdf-detect">⚡ Detect walls</button>
+              <button class="btn-x" id="pdf-remove" title="Remove the drawing">✕</button>
+            </div>
+            <div class="small" id="pdf-status"></div>
+          </div>
+        </div>
+      </div>
       <div id="hint"></div>
       <div id="cursor-pos" class="muted"></div>
     </div>
@@ -225,6 +277,7 @@
     <h2>How to use</h2>
     <ol>
       <li><b>Structure:</b> pick <b>Wall</b>, set thickness and height, then click points on the plan. Type a length (for example <code>24'6</code>, <code>24.5</code> or <code>294"</code>) and press Enter to place a wall exactly. Plain numbers are feet. Esc, double-click or right-click ends the chain.</li>
+      <li><b>PDF Import:</b> load a CAD-exported floor plan, check the scale (it's read from the title block when it can be found, or click two points of a known distance to calibrate), then press <b>Detect walls</b>. Walls are found as pairs of parallel lines 6" to 30" apart. Review them, delete what isn't formed, and trace anything missed with the Wall tool, which snaps to the drawing's line ends.</li>
       <li><b>Ortho</b> keeps walls at right angles. Hold Shift to switch it temporarily.</li>
       <li><b>Rectangle</b> places four walls from outside, centerline or inside dimensions.</li>
       <li><b>Select</b> a wall to change its length, thickness or height. Drag on empty space to pan, and use the mouse wheel to zoom.</li>
@@ -247,6 +300,7 @@
 
 <script src="js/catalog.js"></script>
 <script src="js/engine.js"></script>
+<script src="js/detect.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

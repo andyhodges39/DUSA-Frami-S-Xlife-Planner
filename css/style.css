@@ -55,6 +55,10 @@ label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#b7c2d6;}
 .inp input{flex:1;min-width:0;background:transparent;border:none;color:var(--yel);font-size:15px;padding:7px 0;font-family:inherit;outline:none;}
 .inp i{font-style:normal;color:var(--muted);font-size:11px;}
 .seg{display:flex;gap:4px;}
+label.chk{flex-direction:row;align-items:center;gap:6px;}
+.fpanel .sel{width:100%;}
+#pdf-status{color:#9ccc65;}
+#pdf-status.err{color:#ff8a80;}
 .seg button{flex:1;padding:7px 4px;background:#1a2540;border:1px solid #2a3550;color:#ccd;font-weight:700;font-size:11px;border-radius:3px;cursor:pointer;font-family:inherit;}
 .seg button.act{background:var(--yel);color:#000;border-color:var(--yel);}
 .fp-actions{display:flex;gap:6px;}
