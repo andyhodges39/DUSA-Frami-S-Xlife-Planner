@@ -76,7 +76,7 @@
           return m !== c.i && m !== c.j && m.o > c.i.o + 0.15 && m.o < c.j.o - 0.15 &&
             Math.min(m.s1, c.s1) - Math.max(m.s0, c.s0) > span * 0.5;
         });
-        if (between) return;
+        if (between && !opts.noBetween) return;
         // keep only the stretches not already taken by a nearer partner
         var free = [[c.s0, c.s1]];
         c.i.used.concat(c.j.used).forEach(function (u) {
@@ -91,6 +91,7 @@
         var o = (c.i.o + c.j.o) / 2;
         free.forEach(function (f) {
           if (f[1] - f[0] < minLen) return;
+          if (opts.accept && !opts.accept(u, n, c.i.o, c.j.o, f[0], f[1])) return;
           c.i.used.push(f); c.j.used.push(f);
           walls.push({ u: u, n: n, o: o, s0: f[0], s1: f[1], t: Math.round(c.d * 4) / 4, key: g.key });
         });
@@ -154,5 +155,53 @@
       .map(function (w) { return { x1: r16(w.a.x), y1: r16(w.a.y), x2: r16(w.b.x), y2: r16(w.b.y), t: w.t }; });
   }
 
-  root.FramiDetect = { detectWalls: detectWalls };
+  // Walls from filled areas (concrete poché): polys = [{eo, rings: [[{x,y}...]...]}] in world inches.
+  // Pairs of parallel fill edges a wall thickness apart count only where the strip between them is filled
+  // and the far side of each edge is not, so lines elsewhere on the drawing are ignored.
+  function detectFilledWalls(polys, opts) {
+    opts = opts || {};
+    var segs = [];
+    polys.forEach(function (pl) {
+      var xs = [], ys = [];
+      pl.rings.forEach(function (r) {
+        r.forEach(function (p) { xs.push(p.x); ys.push(p.y); });
+        for (var i = 0; i < r.length; i++) {
+          var a = r[i], b = r[(i + 1) % r.length];
+          if (Math.hypot(b.x - a.x, b.y - a.y) > 0.05) segs.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y });
+        }
+      });
+      pl.box = [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)];
+    });
+    function inPoly(pl, x, y) {
+      var b = pl.box;
+      if (x < b[0] || x > b[2] || y < b[1] || y > b[3]) return false;
+      var wind = 0, cross = 0;
+      pl.rings.forEach(function (r) {
+        for (var i = 0, j = r.length - 1; i < r.length; j = i++) {
+          var a = r[j], c = r[i];
+          if ((a.y > y) !== (c.y > y)) {
+            var xi = a.x + (y - a.y) * (c.x - a.x) / (c.y - a.y);
+            if (xi > x) { cross++; wind += c.y > a.y ? 1 : -1; }
+          }
+        }
+      });
+      return pl.eo ? (cross % 2 === 1) : wind !== 0;
+    }
+    function filled(x, y) { for (var i = 0; i < polys.length; i++) if (inPoly(polys[i], x, y)) return true; return false; }
+    var accept = function (u, n, oi, oj, s0, s1) {
+      var k = Math.max(4, Math.min(40, Math.floor((s1 - s0) / 12))), inMid = 0, outI = 0, outJ = 0, om = (oi + oj) / 2;
+      for (var q = 0; q < k; q++) {
+        var sv = s0 + (s1 - s0) * (q + 0.5) / k;
+        var P = function (o) { return { x: u.x * sv + n.x * o, y: u.y * sv + n.y * o }; };
+        var m = P(om), a = P(oi - 1.5), b = P(oj + 1.5);
+        if (filled(m.x, m.y)) inMid++;
+        if (filled(a.x, a.y)) outI++;
+        if (filled(b.x, b.y)) outJ++;
+      }
+      return inMid >= 0.85 * k && outI <= 0.35 * k && outJ <= 0.35 * k;
+    };
+    return detectWalls(segs, { tMin: opts.tMin, tMax: opts.tMax, minLen: opts.minLen || 12, noBetween: true, accept: accept });
+  }
+
+  root.FramiDetect = { detectWalls: detectWalls, detectFilledWalls: detectFilledWalls };
 })(typeof window !== 'undefined' ? window : globalThis);

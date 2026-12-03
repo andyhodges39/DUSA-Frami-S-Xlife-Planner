@@ -959,38 +959,63 @@
       return Promise.all([render, lines, text]);
     }).then(function () {
       rebuildPdfHash();
-      pdfStatus(P.segs.length ? P.segs.length.toLocaleString('en-US') + ' line segments found on this page.' + (P.scaleNote ? ' ' + P.scaleNote : ' Check the scale.') : 'No vector lines on this page (scanned drawing?). You can still trace walls over it.', !P.segs.length);
+      $('pdf-fill').checked = !!(P.fills && P.fills.length);
+      $('pdf-fill-row').classList.toggle('dis', !(P.fills && P.fills.length));
+      pdfStatus(P.segs.length ? P.segs.length.toLocaleString('en-US') + ' line segments' + (P.fills && P.fills.length ? ' and ' + P.fills.length.toLocaleString('en-US') + ' grey-filled areas' : '') + ' found on this page.' + (P.scaleNote ? ' ' + P.scaleNote : ' Check the scale.') : 'No vector lines on this page (scanned drawing?). You can still trace walls over it.', !P.segs.length);
       fitPdf();
     });
   }
 
   function extractSegments(lib, ol, vp) {
     var O = lib.OPS, Ut = lib.Util, ctm = [1, 0, 0, 1, 0, 0], stack = [], out = [];
+    // filled areas (CAD poché): each fill keeps its rings and its fill colour, so walls can be read from the grey fill
+    var fills = [], rings = [], fillRGB = [0, 0, 0], cstack = [];
+    var toRGB = function (a) {
+      if (!a) return null;
+      if (typeof a[0] === 'string') { var h = a[0].replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+      return [a[0], a[1], a[2]];
+    };
+    var FILLS = [O.fill, O.eoFill, O.fillStroke, O.eoFillStroke, O.closeFillStroke, O.closeEOFillStroke];
     for (var i = 0; i < ol.fnArray.length; i++) {
       var fn = ol.fnArray[i], args = ol.argsArray[i];
-      if (fn === O.save) stack.push(ctm.slice());
-      else if (fn === O.restore) ctm = stack.pop() || ctm;
+      if (fn === O.setFillRGBColor) fillRGB = toRGB(args) || fillRGB;
+      else if (fn === O.setFillGray) fillRGB = [args[0] * 255, args[0] * 255, args[0] * 255];
+      else if (fn === O.setFillCMYKColor) fillRGB = [255 * (1 - args[0]) * (1 - args[3]), 255 * (1 - args[1]) * (1 - args[3]), 255 * (1 - args[2]) * (1 - args[3])];
+      else if (FILLS.indexOf(fn) >= 0) {
+        if (rings.length) fills.push({ rgb: fillRGB.slice(), rings: rings, eo: fn === O.eoFill || fn === O.eoFillStroke || fn === O.closeEOFillStroke });
+        rings = [];
+      } else if (fn === O.stroke || fn === O.closeStroke || fn === O.endPath) rings = [];
+      if (fn === O.save) { stack.push(ctm.slice()); cstack.push(fillRGB.slice()); }
+      else if (fn === O.restore) { ctm = stack.pop() || ctm; fillRGB = cstack.pop() || fillRGB; }
       else if (fn === O.transform) ctm = Ut.transform(ctm, args);
       else if (fn === O.paintFormXObjectBegin) { stack.push(ctm.slice()); if (args && args[0]) ctm = Ut.transform(ctm, args[0]); }
       else if (fn === O.paintFormXObjectEnd) ctm = stack.pop() || ctm;
       else if (fn === O.constructPath) {
-        var M = Ut.transform(vp.transform, ctm), sub = args[0], co = args[1], j = 0, cur = null, start = null;
+        var M = Ut.transform(vp.transform, ctm), sub = args[0], co = args[1], j = 0, cur = null, start = null, ring = null;
+        rings = [];
+        var addPt = function (p) { if (!ring) { ring = []; rings.push(ring); } ring.push(p); };
         var ap = function (x, y) { return Ut.applyTransform([x, y], M); };
         var push = function (a, b) { if (a && b && (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) > 0.05)) out.push([a[0], a[1], b[0], b[1]]); };
         for (var q = 0; q < sub.length; q++) {
           var op = sub[q];
-          if (op === O.moveTo) { cur = start = ap(co[j], co[j + 1]); j += 2; }
-          else if (op === O.lineTo) { var p = ap(co[j], co[j + 1]); j += 2; push(cur, p); cur = p; }
-          else if (op === O.curveTo) { cur = ap(co[j + 4], co[j + 5]); j += 6; }
-          else if (op === O.curveTo2 || op === O.curveTo3) { cur = ap(co[j + 2], co[j + 3]); j += 4; }
+          if (op === O.moveTo) { cur = start = ap(co[j], co[j + 1]); j += 2; ring = null; addPt(cur); }
+          else if (op === O.lineTo) { var p = ap(co[j], co[j + 1]); j += 2; push(cur, p); cur = p; addPt(p); }
+          else if (op === O.curveTo) { cur = ap(co[j + 4], co[j + 5]); j += 6; addPt(cur); }
+          else if (op === O.curveTo2 || op === O.curveTo3) { cur = ap(co[j + 2], co[j + 3]); j += 4; addPt(cur); }
           else if (op === O.rectangle) {
             var x = co[j], y = co[j + 1], w = co[j + 2], h = co[j + 3]; j += 4;
             var r0 = ap(x, y), r1 = ap(x + w, y), r2 = ap(x + w, y + h), r3 = ap(x, y + h);
             push(r0, r1); push(r1, r2); push(r2, r3); push(r3, r0); cur = start = r0;
-          } else if (op === O.closePath) { push(cur, start); cur = start; }
+            rings.push([r0, r1, r2, r3]); ring = null;
+          } else if (op === O.closePath) { push(cur, start); cur = start; ring = null; }
         }
       }
     }
+    // grey fills only: not white, not black, not coloured
+    P.fills = fills.filter(function (f) {
+      var r = f.rgb[0], g = f.rgb[1], b = f.rgb[2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      return mx - mn <= 16 && mx >= 110 && mx <= 240;
+    });
     return out;
   }
 
@@ -1071,22 +1096,29 @@
     if (!P.segs.length) { pdfStatus('This page has no vector lines to detect walls from.', true); return; }
     var tMin = parseLen($('pdf-tmin').value, 'in'), tMax = parseLen($('pdf-tmax').value, 'in'), h = parseLen($('pdf-h').value, 'ft');
     if (!(tMin > 0 && tMax > tMin && h > 0)) { pdfStatus('Check thickness range and height', true); return; }
-    var segs = P.segs.map(function (sg) { var a = pdfToWorld(sg[0], sg[1]), b = pdfToWorld(sg[2], sg[3]); return { x1: a.x, y1: a.y, x2: b.x, y2: b.y }; });
-    var found = window.FramiDetect.detectWalls(segs, { tMin: tMin, tMax: tMax });
+    var useFill = $('pdf-fill').checked && P.fills && P.fills.length, found;
+    if (useFill) {
+      // walls = the grey-filled areas only (A wall is formed where the drawing shows concrete poché)
+      var polys = P.fills.map(function (f) { return { eo: f.eo, rings: f.rings.map(function (r) { return r.map(function (q) { return pdfToWorld(q[0], q[1]); }); }) }; });
+      found = window.FramiDetect.detectFilledWalls(polys, { tMin: tMin, tMax: tMax });
+    } else {
+      var segs = P.segs.map(function (sg) { var a = pdfToWorld(sg[0], sg[1]), b = pdfToWorld(sg[2], sg[3]); return { x1: a.x, y1: a.y, x2: b.x, y2: b.y }; });
+      found = window.FramiDetect.detectWalls(segs, { tMin: tMin, tMax: tMax });
+    }
     var fresh = found.filter(function (f) {
       return !S.walls.some(function (w) {
         return (Math.hypot(w.x1 - f.x1, w.y1 - f.y1) < 1 && Math.hypot(w.x2 - f.x2, w.y2 - f.y2) < 1) || (Math.hypot(w.x1 - f.x2, w.y1 - f.y2) < 1 && Math.hypot(w.x2 - f.x1, w.y2 - f.y1) < 1);
       });
     });
-    if (!fresh.length) { pdfStatus(found.length ? 'No new walls: all detected walls are already in the plan.' : 'No walls found. Check the scale and the thickness range.', !found.length); return; }
+    if (!fresh.length) { pdfStatus(found.length ? 'No new walls: all detected walls are already in the plan.' : 'No walls found' + (useFill ? ' in the grey-filled areas' : '') + '. Check the scale and the thickness range.', !found.length); return; }
     pushUndo();
     fresh.forEach(function (f) { newWall({ x: f.x1, y: f.y1 }, { x: f.x2, y: f.y2 }, f.t, h); });
     changed();
-    pdfStatus(fresh.length + ' wall' + (fresh.length > 1 ? 's' : '') + ' added. Review them: Select a wall to edit or delete it, Undo removes them all.');
+    pdfStatus(fresh.length + ' wall' + (fresh.length > 1 ? 's' : '') + ' added' + (useFill ? ' from the grey-filled concrete' : ' from line pairs') + '. Review them: Select a wall to edit or delete it, Undo removes them all.');
   }
   function removePdf() {
     if (P.img) URL.revokeObjectURL(P.img);
-    P.doc = null; P.img = null; P.segs = []; P.hash = null; setCalib(false);
+    P.doc = null; P.img = null; P.segs = []; P.fills = []; P.hash = null; setCalib(false);
     $('pdf-ctrls').classList.add('hidden'); $('pdf-name').textContent = 'No drawing loaded. Works best with PDFs exported from CAD (vector line work).';
     pdfStatus(''); renderAll();
   }
