@@ -608,7 +608,7 @@
       rd.onload = function () { try { load(JSON.parse(rd.result)); closeOverlays(); } catch (e) { flash('Could not read that file'); } };
       rd.readAsText(f); this.value = '';
     };
-    $('btn-new').onclick = function () { if (S.walls.length && !confirmNew()) return; newProject(); };
+    $('btn-new').onclick = function () { newProject(); if (undoStack.length) flash('New project started · Undo (Ctrl+Z) brings the old drawing back'); };
     $('btn-help').onclick = function () { $('help').classList.add('show'); };
     $('help-close').onclick = closeOverlays;
     $('w-new').onclick = function () { newProject(); closeOverlays(); };
@@ -717,10 +717,10 @@
     });
     document.addEventListener('keyup', function (e) { if (e.key === 'Shift') { U.shift = false; $('btn-ortho').classList.remove('tmp'); } });
   }
-  function confirmNew() { return window.confirm('Start a new project? The current drawing will be cleared (download it with Save first if you want to keep it).'); }
   function newProject() {
-    S = { name: 'New project', walls: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10 }, nextId: 1 };
-    $('proj-name').value = S.name; undoStack = []; redoStack = []; U.sel = null; U.chain = null;
+    if (S.walls.length) pushUndo();
+    S = { name: 'New project', walls: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10 }, nextId: S.nextId || 1 };
+    $('proj-name').value = S.name; U.sel = null; U.chain = null;
     changed(); fitView(); setTab('structure'); setTool('wall');
   }
   function closeOverlays() { document.querySelectorAll('.overlay').forEach(function (o) { o.classList.remove('show'); }); }
