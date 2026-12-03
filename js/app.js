@@ -964,7 +964,12 @@
   }
 
   // ---------- UI wiring ----------
-  function flash(msg) { var h = $('hint'); h.textContent = msg; }
+  var toastT = null;
+  function flash(msg) {
+    var t = $('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
   function setTab(t) {
     U.tab = t;
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.classList.toggle('act', b.dataset.tab === t); });
@@ -1066,7 +1071,10 @@
     newWall({ x: 52 * 12, y: 6 }, { x: 52 * 12 + 32 * 12 + 6, y: 6 }, 12, 12 * 12);
     S.walls[0].pilasters = [{ pos: 20 * 12, side: 1, w: 24, d: 12 }];
     S.columns = [{ id: 'C' + (S.nextId++), x: 20 * 12, y: 14 * 12, a: 18, b: 18, h: 108 }];
+    U.sel = null; closeOverlays();
+    setTab('formwork');
     changed(); fitView();
+    flash('Example loaded: 5 walls, a pilaster and a column. Click a wall to see its elevation.');
   }
 
   function bind() {
@@ -1076,7 +1084,7 @@
     $('btn-ortho').onclick = function () { U.ortho = !U.ortho; this.classList.toggle('on', U.ortho); };
     $('btn-labels').onclick = function () { U.labels = !U.labels; this.classList.toggle('on', U.labels); renderAll(); };
     $('btn-del').onclick = deleteSel; $('sel-del').onclick = deleteSel;
-    $('btn-example').onclick = example;
+    $('btn-example').onclick = example; $('btn-example2').onclick = example;
     $('zoom-in').onclick = function () { zoomAt(1.25); };
     $('zoom-out').onclick = function () { zoomAt(0.8); };
     $('zoom-fit').onclick = fitView;
