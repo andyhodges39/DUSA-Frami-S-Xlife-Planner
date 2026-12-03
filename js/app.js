@@ -424,7 +424,8 @@
     var stackH = rw.stack.reduce(function (a, b) { return a + b; }, 0);
     var maxLen = Math.max.apply(null, rw.faces.map(function (f) { return f.len; }));
     var gap = 34, left = 70;
-    var sc = Math.min((Wd - left - 20) / maxLen, (Ht - 2 * gap - 10) / (2 * stackH));
+    var bks = rw.bulkheads || [], BW = 44, BG = 70; // bulkheads drawn at a fixed width, beside face A
+    var sc = Math.min((Wd - left - 20 - bks.length * (BW + BG)) / maxLen, (Ht - 2 * gap - 10) / (2 * stackH));
     $('elev-title').textContent = 'ELEVATION · ' + rw.id;
     $('elev-info').textContent = 'Length ' + fmt(rw.L) + ' · thickness ' + fmt(rw.t) + ' · pour height ' + fmt(rw.h) + ' · stack ' + stackLabel(rw);
     rw.faces.forEach(function (f, fi) {
@@ -458,6 +459,24 @@
           el('rect', { x: xx, y: y0, width: 4, height: hh * sc, fill: OC_COLOR, stroke: '#0a1020' }, es);
         });
         y = y0;
+      });
+      if (fi !== 0) return;
+      // bulkheads (stop ends): panel across the wall end with its stop-end waler ties
+      bks.forEach(function (bk, bi) {
+        var bx = left + maxLen * sc + BG / 2 + bi * (BW + BG), by = base;
+        txt(es, bx + BW / 2, top - 12, 'Bulkhead · ' + (bk.end === 0 ? 'start' : 'end'), { fill: '#F5C000', 'font-size': 11, 'font-weight': 700 });
+        bk.rows.forEach(function (r) {
+          var y0 = by - r.h * sc;
+          el('rect', { x: bx, y: y0, width: BW, height: r.h * sc, fill: WIDTH_COLORS[bk.w], stroke: '#0a1020', 'stroke-width': 1 }, es);
+          if (r.h * sc > 20) txt(es, bx + BW / 2, y0 + 10, fmt(bk.w), { fill: '#0a1020', 'font-size': 9, 'font-weight': 700 });
+          for (var i = 0; i < r.ties; i++) {
+            var ty = y0 + r.h * sc * (i + 1) / (r.ties + 1);
+            el('rect', { x: bx - 7, y: ty - 2, width: BW + 14, height: 4, fill: '#e3e8f2', stroke: '#0a1020', 'stroke-width': 0.6 }, es);
+          }
+          by = y0;
+        });
+        var nt = bk.rows.reduce(function (a, r) { return a + r.ties; }, 0);
+        txt(es, bx + BW / 2, base + 12, nt ? nt + ' stop-end ties' : 'no stop-end ties', { fill: '#9aa6bf', 'font-size': 9 });
       });
     });
   }
@@ -779,6 +798,14 @@
       var L2 = Math.pow(dist(a, b), 2), t = Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / L2));
       var d = dist(p, { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) }) - w.t / 2;
       if (d < bd) { bd = d; best = w; }
+    });
+    // bulkheads sit just past the wall end: clicking one selects its wall
+    if (U.result) U.result.walls.forEach(function (rw) {
+      (rw.bulkheads || []).forEach(function (bk) {
+        var c = { x: bk.p.x + bk.d.x * 3, y: bk.p.y + bk.d.y * 3 };
+        var d = dist(p, c) - bk.w / 2;
+        if (d < bd) { bd = d; best = wallById(rw.id); }
+      });
     });
     U.sel = best && bd < 14 / U.view.s ? best.id : null;
     renderAll();

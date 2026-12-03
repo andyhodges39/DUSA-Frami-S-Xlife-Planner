@@ -256,14 +256,17 @@
         if (!wb) { warn('Open end: wall is too thick for a bulkhead panel; form the bulkhead by other means.', w.id); return; }
         var tieOk = w.t >= 6 - 0.01 && w.t <= 18 + 0.01;
         if (!tieOk) warn('Open end: stop-end waler ties 15-45cm cover walls 6" to 18" thick. Use universal walings or an outside-corner bulkhead here (not yet in the planner).', w.id);
+        var bRows = [];
         stack.forEach(function (hh, row) {
           var ph = stack.orient[row] === 'h' ? 36 : hh;
           if (stack.orient[row] === 'h' && row > 0 && stack.orient[row - 1] === 'h') return; // one 3' panel covers stacked bands
           addB('panel_' + wb + 'x' + ph, 1); panelCount++;
           if (row > 0) addB('wedge', C.clampsPerHorizontalJoint(wb));
-          if (tieOk) addB('stopend', stack.length === 1 && ph === 36 ? 2 : C.stopEndTies(ph));
+          var nt = tieOk ? (stack.length === 1 && ph === 36 ? 2 : C.stopEndTies(ph)) : 0;
+          addB('stopend', nt);
+          bRows.push({ h: ph, ties: nt });
         });
-        res.bulkheads.push({ end: k, w: wb, p: k === 0 ? w.p1 : w.p2, d: k === 0 ? mul(w.d, -1) : w.d, n: w.n, t: w.t });
+        res.bulkheads.push({ end: k, w: wb, p: k === 0 ? w.p1 : w.p2, d: k === 0 ? mul(w.d, -1) : w.d, n: w.n, t: w.t, rows: bRows });
       });
 
       // --- ties (through both faces: count once per wall) ---
