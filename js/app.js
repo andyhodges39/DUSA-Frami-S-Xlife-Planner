@@ -1141,6 +1141,29 @@
     $('pdf-ctrls').classList.add('hidden'); $('pdf-name').textContent = 'No drawing loaded. Works best with PDFs exported from CAD (vector line work).';
     pdfStatus(''); renderAll();
   }
+  // collapse / expand buttons on the floating tool boxes, remembered per box
+  function bindCollapse() {
+    var store = {};
+    try { store = JSON.parse(localStorage.getItem('frami-collapsed') || '{}'); } catch (e) { store = {}; }
+    Array.prototype.forEach.call(document.querySelectorAll('.fpanel'), function (fp) {
+      var hdr = fp.querySelector('.fp-hdr'); if (!hdr || hdr.querySelector('.fp-tog')) return;
+      var btn = document.createElement('button');
+      btn.className = 'fp-tog'; btn.type = 'button';
+      var set = function (c) {
+        fp.classList.toggle('collapsed', c);
+        btn.textContent = c ? '▾' : '▴';
+        btn.title = c ? 'Expand this box' : 'Collapse this box';
+      };
+      hdr.appendChild(btn);
+      set(!!store[fp.id]);
+      hdr.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var c = !fp.classList.contains('collapsed'); set(c);
+        store[fp.id] = c;
+        try { localStorage.setItem('frami-collapsed', JSON.stringify(store)); } catch (err) { /* storage blocked */ }
+      });
+    });
+  }
   function bindPdf() {
     $('pdf-load').onclick = function () { $('pdf-file').click(); };
     $('pdf-file').onchange = function () { var f = this.files[0]; if (f) loadPdfFile(f); this.value = ''; };
@@ -1279,6 +1302,7 @@
 
   function bind() {
     bindPdf();
+    bindCollapse();
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.onclick = function () { setTab(b.dataset.tab); }; });
     document.querySelectorAll('[data-tool]').forEach(function (b) { b.onclick = function () { setTool(b.dataset.tool); }; });
     $('btn-ortho').onclick = function () { U.ortho = !U.ortho; this.classList.toggle('on', U.ortho); };
