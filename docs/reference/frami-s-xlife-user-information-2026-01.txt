@@ -1,0 +1,4673 @@
+-
+© by Doka GmbH, A-3300 Amstetten
+999803214 01/2026
+en-US
+Framed formwork Frami S Xlife
+User Information
+Instructions for assembly and use
+© by Doka GmbH, A-3300 Amstetten
+98032-200-01
+
+2 999803214 - 01/2026
+User Information Framed formwork Frami S Xlife
+
+User Information Framed formwork Frami S Xlife
+999803214 - 01/20263
+Contents 4 Introduction 4 Basic safety warnings 7 Intended use 8 Wall formwork 9 Instructions for assembly and use
+15 The Frami panel in detail
+17 Permissible fresh-concrete pressure
+18 System grid
+20 Adaptability
+21 Joining gangs
+23 Form-tie system
+26 Length adjustment using fillers
+33 90 degree corners
+39 Shaft formwork
+44 Acute and obtuse-angled corners
+46 Bulkhead formwork
+50 Wall junctions
+52 Inter-panel connections for increased tensile 
+loads
+54 Vertical stacking of panels
+60 Plumbing accessories
+68 Pouring-platforms with single brackets
+70 Opposing guard-rail
+72 Lifting by crane
+74 Transporting, stacking and storing
+82 Column formwork
+83 Design of column formwork
+88 Pouring platform with Frami bracket 60
+89 Lifting by crane
+90 Footing and grade beam formwork
+91 Tying horizontal Xlife panels
+94 Tying upright Xlife panels
+97 Tying horizontal Xlife universal panels
+98 Plumbing accessories
+99 Frost walls
+100 General remarks
+100 Frami combined with . . .
+101 Cleaning and care of your equipment
+103 Article list
+
+4 999803214 - 01/2026
+Introduction User Information Framed formwork Frami S Xlife
+Introduction
+Basic safety warnings
+User target groups
+▪ This booklet is aimed at all persons who will be working with the Doka product or system that it describes. 
+It contains information on the standard design for 
+setting up this system, and on correct, compliant utilization of the system.
+▪ All persons working with the product described 
+herein must be familiar with the contents of this 
+booklet and with all the safety instructions it contains.
+▪ Persons who are incapable of reading and understanding this booklet, or who can do so only with difficulty, must be instructed and trained by the customer.
+▪ The customer is to insure that the information materials provided by Doka (e.g. User Information booklets, Method Statements, Operating Instruction manuals, plans etc.) are up to date and available to all 
+users, and that users have been made aware of 
+them and have easy access to them at the usage 
+location.
+▪ In the relevant technical documentation and formwork utilization plans, Doka shows the workplace 
+safety precautions that are necessary in order to use 
+the Doka products safely in the usage situations 
+shown. 
+In all cases, users must ensure compliance with the 
+national applicable laws, standards and rules 
+throughout the entire project and to take appropriate 
+additional or alternative workplace safety precautions where necessary.
+Hazard assessment
+▪ The customer is responsible for drawing up, documenting, implementing and continually updating a 
+hazard assessment at every job-site.
+This booklet serves as the basis for the site-specific 
+hazard assessment, and for the instructions given to 
+users on how to prepare and utilize the system. It 
+does not substitute for these, however.
+Remarks on this booklet
+▪ This document can be used as general Instructions 
+for Assembly and Use (Method Statement) or be 
+incorporated into site-specific Instructions for 
+Assembly and Use (Method Statement).
+▪ The graphics, animations and videos in this document or app sometimes depict partially assembled assemblies and may require additional 
+safety equipment and/or measures to comply 
+with safety regulations.
+The customer must ensure all applicable regulations 
+are complied with, even if they are not shown or 
+implied in the graphics, animations and videos provided.
+▪ Individual sections contain further safety 
+instructions and/or special warnings as applicable.
+Planning
+▪ Provide safe workplaces for those using the formwork (e.g. for when it is being erected/dismantled, 
+modified or repositioned etc). It must be possible to 
+get to and from these workplaces via safe access 
+routes!
+▪ If you are considering any deviation from the 
+details and instructions given in this booklet, or 
+any application which goes beyond those 
+described in the booklet, then revised static calculations must be produced for checking, as well 
+as supplementary assembly instructions.
+Regulations; occupational health & 
+safety
+▪ All laws, Standards, industrial safety regulations and 
+other safety rules applying to the application and utilization of our products in the country and/or region 
+in which you are operating must be observed at all 
+times.
+▪ If a person or object falls against, or into, the sideguard component and/or any of its accessories, the 
+component affected may only continue in use after it 
+has been inspected and passed by an expert.
+
+User Information Framed formwork Frami S Xlife Introduction
+999803214 - 01/2026 5
+Rules applying during all phases of 
+the assignment:
+▪ The customer shall ensure that this product is 
+erected and dismantled, repositioned and generally 
+used for its intended purpose in accordance with the 
+applicable laws, standards and rules, under the 
+direction and supervision of suitably skilled persons.
+These persons' mental and physical capacity shall 
+not in any way be impaired by alcohol, medicines or 
+drugs.
+▪ Doka products are technical working appliances 
+which are intended for industrial / commercial use 
+only, always in accordance with the respective Doka 
+User Information booklets or other technical documentation authored by Doka. 
+▪ The stability and load-bearing capacity of all components and units must be ensured during all phases of 
+the construction work!
+▪ Do not step on or apply strain to cantilevers, closures, etc. until suitable measures to ensure their 
+stability have been correctly implemented (e.g. by 
+tie-backs).
+▪ The functional / technical instructions, safety warnings and loading data shall all be strictly observed 
+and complied with. Non-compliance can cause accidents and severe injury (risk of fatality) and serious 
+damage to property.
+▪ Sources of fire in the vicinity of the formwork are prohibited. Heaters are permissible only when used correctly and situated a correspondingly safe distance 
+from the formwork.
+▪ Customer must give due consideration to any and all 
+effects of the weather on the equipment and regards 
+both its use and storage (e.g. slippery surfaces, risk 
+of slipping, effects of the wind, etc.) and implement 
+appropriate precautionary measures to secure the 
+equipment and surrounding areas and to protect 
+workers.
+▪ All connections must be checked at regular intervals 
+to ensure that they are secure and in full working 
+order.
+In particular threaded connections and wedged connections have to be checked and retightened as necessary in accordance with activity on the jobsite and 
+especially after out-of-the-ordinary occurrences (e.g. 
+after a storm).
+▪ It is strictly prohibited to weld or heat Doka products, 
+particularly parts for anchoring, suspension or connecting, and also cast parts, etc.
+Welding radically changes the micro-structure of the 
+materials of which these components are made. This 
+leads to a drastic reduction in failure load, constituting a serious safety risk.
+It is permissible to cut individual tie rods to length 
+with metal cutting discs (introduction of heat at the 
+end of the rod only), but it is important to ensure that 
+flying sparks do not heat and thus damage other tie 
+rods.
+Welding work can be done only on the articles 
+expressly mentioned in the Doka documents as 
+being suitable for work of this nature.
+Assembly
+▪ The equipment/system must be inspected by the 
+customer before use, to ensure that it is in suitable 
+condition. Steps must be taken to rule out the use of 
+components that are damaged, deformed, or weakened due to wear, corrosion or rot (e.g. fungal 
+decay).
+▪ The use of our safety systems and formwork systems in combination with those of other manufacturers could be dangerous, risking injury to health and 
+damage to property, and therefore requires separate 
+verification by the user.
+▪ The equipment/system must be assembled and 
+erected in accordance with the applicable laws, standards and rules by suitably skilled personnel of the 
+customer's, having regard to any and all required 
+safety inspections.
+▪ It is not permitted to modify Doka products; any such 
+modifications constitute a safety risk.
+Erecting the formwork
+▪ Doka products and systems must be set up in such 
+a way that all loads acting upon them are safely 
+transferred!
+Pouring
+▪ Do not exceed the permitted fresh-concrete pressures. Excessively high pouring rates lead to formwork overload, cause greater deflection and risk 
+causing breakage.
+Stripping the formwork
+▪ Do not strip the formwork until the concrete has 
+reached sufficient strength and the person in charge 
+has given the order for the formwork to be stripped!
+▪ When stripping the formwork, never use the crane to 
+break concrete cohesion. Use suitable tools such as 
+timber wedges, special pry-bars or system features 
+such as Framax S bias-cut corners.
+▪ When stripping the formwork, do not endanger the 
+stability of any part of the structure, or of any scaffolding, platforms or formwork that is still in place!
+
+6 999803214 - 01/2026
+Introduction User Information Framed formwork Frami S Xlife
+Transporting, stacking and storing
+▪ Observe all country-specific regulations applying to 
+the handling of formwork and scaffolding. For system 
+formwork the Doka slinging means stated in this 
+booklet must be used – this is a mandatory requirement.
+If the type of sling is not specified in this booklet, the 
+customer must use slinging means that are suitable 
+for the application envisaged and that comply with 
+the regulations.
+▪ When lifting, always make sure that the unit to be 
+lifted and its individual parts can absorb the forces 
+that occur.
+▪ Remove loose parts or secure them so that they cannot slip out of position and drop.
+▪ When lifting formwork or formwork accessories with 
+a crane, no persons must be carried along, e.g. on 
+working platforms or in multi-trip packaging.
+▪ All components must be stored safely, following all 
+the special Doka instructions given in the relevant 
+sections of this document!
+Maintenance
+▪ Only original Doka components may be used as 
+spare parts. Repairs may only be carried out by the 
+manufacturer or authorized facilities.
+Miscellaneous
+The weights are averages on the basis of new material. 
+Actual weights can vary due to material tolerances. 
+Weights can also differ on account of dirtying, moisture 
+absorption, etc.
+We reserve the right to make alterations in the interests 
+of technical progress.
+Symbols
+The following symbols are used in this document:
+DANGER
+This is a notifier drawing attention to an 
+extremely dangerous situation in which noncompliance with this notifier will lead to death 
+or severe, irreversible injury.
+WARNING
+This is a notifier drawing attention to a dangerous situation in which non-compliance 
+with this notifier can lead to death or severe, 
+irreversible injury.
+CAUTION
+This is a notifier drawing attention to a dangerous situation in which non-compliance 
+with this notifier can lead to slight, reversible 
+injury.
+NOTE
+This is a notifier drawing attention to a situation in which non-compliance with this notifier can lead to malfunctions or damage to 
+property.
+Instruction 
+Indicates that actions have to be performed 
+by the user.
+Visual inspection
+Indicates that actions performed must be 
+checked by means of a visual inspection.
+Tip
+Draws attention to a useful tip for best-practice usage.
+Reference
+Cross-references other documents.
+
+User Information Framed formwork Frami S Xlife Introduction
+999803214 - 01/2026 7
+Intended use
+The Framed formwork Frami S Xlife is a formwork system for forming walls, footings, shafts and columns in a 
+cast-in-place concrete construction. The Framed formwork Frami S Xlife is designed for manual forming and 
+for large-area crane-assisted gang-forming.
+Boundary conditions of use:
+▪ Max. formwork height: 8.23 m (27'-0")
+▪ Max. wall thickness: 76 cm (30")
+Boundary conditions may vary depending on the particular application. Refer to the relevant information in the 
+Doka technical documentation.
+Other use or use not in conformity with that stated 
+above is non-intended use and requires the prior written approval of the Doka company!
+Areas of use
+Wall formwork
+Column formwork
+Footing and grade beam formwork
+98032-353-01
+98032-201-02
+98032-352-01
+
+8 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Wall formwork
+A The Frami panel in detail
+B Joining gangs
+C Form-tie system
+D Length adjustment using fillers
+E 90 degree corners
+F Acute and obtuse-angled corners
+G Bulkhead formwork
+H Vertical stacking of panels
+I Plumbing accessories
+J Pouring-platforms with single brackets
+K Lifting by crane
+98032-354-01
+A
+K
+B
+C
+D
+E
+F
+G
+H
+I
+J
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 9
+Instructions for assembly and use
+Using Frami as a manhandled 
+formwork
+The sequence shown here is based on a straight wall. 
+As a rule, formwork set-up should start in a corner, 
+working outward.
+Transporting / handling the panels
+➤For offloading panels from a truck, or lifting them a 
+stack at a time on site with Frami transport hooks 
+and Doka 4-part chain 3.20m (see Transporting, stacking and storing).
+Erecting the formwork
+➤Spray the formwork sheet with release agent (see 
+Cleaning and care of your equipment).
+➤Fix the first panel with a panel strut and two bracing 
+clips (see Plumbing accessories).
+This stabilizes the panel so that it cannot fall over.
+➤Continue lining up panels in this way, clamp them 
+together (see Joining gangs) and fix them with panel 
+struts and bracing clips.
+The gang can now be exactly plumbed and aligned.
+Erecting the opposing formwork
+Once the reinforcement has been placed, the formwork can be closed.
+➤Spray the formwork sheet of the opposing formwork 
+with release-agent.
+➤Place the first panel of the opposing formwork.
+➤Insert the form ties (see Form-tie system), so that the 
+opposing formwork is also secured against falling 
+over.
+WARNING
+➤The Frami panels must be securely braced 
+in every phase of the construction work!
+98032-212-02
+CAUTION
+Never use a sledge hammer to align the panels!
+This would damage the profiles of the panels.
+➤Use only proper aligning tools (e.g. a special 
+pry-bar) that cannot cause any damage.
+98032-217-01
+98032-216-01
+
+10 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+➤In the same way, carry on lining up panels, clamping 
+them together and fitting form ties.
+➤Mount the pouring platform and attach end-of-platform sideguard where necessary (see Pouring-platforms with single brackets).
+Pouring
+➤Pour the concrete.
+➤Make only moderate use of vibrators, carefully coordinating the times and locations of vibrator use.
+Stripping the formwork
+➤Remove the pouring platform.
+➤Starting with the unbraced formwork side - strip the 
+panels one at a time and undo the connectors to the 
+adjacent panels.
+➤Lift the panel away and clean concrete residue off 
+the formwork sheet (see Cleaning and care of your 
+equipment).
+98032-215-01
+98032 3 -21 -01
+NOTICE
+Do not exceed the maximum permissible rate 
+of placing.
+Framed formwork Frami S Xlife:
+Permitted fresh-concrete pressure: See Permissible 
+fresh-concrete pressure.
+Observe the following standards:
+ACI 301 Specifications for Structural Concrete 
+ACI 309 Guide for Consolidation of Concrete 
+ACI 347 Guide to Formwork for Concrete 
+SP4 Formwork for Concrete 
+CAN/CSA S269.3 Concrete Formwork
+Follow the directions in the Calculation Guide 
+'Doka formwork engineering (USA and Canada)' or contact Doka.
+NOTICE
+➤Observe the stipulated stripping times.
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 11
+Using Frami as a crane-handled 
+formwork
+The sequence shown here is based on a straight wall. 
+As a rule, formwork set-up should start in a corner, 
+working outward.
+Transporting / handling the panels
+➤For offloading panels from a truck, or lifting them a 
+stack at a time on site with Frami transport hooks 
+and Doka 4-part chain 3.20m (see Transporting, stacking and storing).
+Pre-assembly
+➤Pre-assemble gang-forms face-down on a prepared 
+flat area (see Joining gangs).
+➤Mount the pouring platform and attach end-of-platform sideguard where necessary (see Pouring-platforms with single brackets).
+➤With the gang-form still flat, mount panel struts to it 
+(see Plumbing accessories).
+Erecting the formwork
+➤Attach the gang-form to the crane using Frami lifting 
+hooks (see Lifting by crane and 'Frami lifting hooks' 
+operating instructions).
+β ... max. 30°
+➤Pick up the gang-form by crane.
+➤Spray the formwork sheet with release agent (see 
+Cleaning and care of your equipment).
+➤Fly the gang-form to its new location.
+98032-212-02
+98032-211-01
+Permitted load-bearing capacity:
+▪ Sling angle β to 30°:
+1100 lbs (500 kg) per Frami lifting hook
+Practical area of formwork that can be lifted using 2 
+lifting hooks: approx. 270 sq. ft. (25 m2)
+▪ Sling angle β to 7.5°:
+1650 lbs (750 kg) per Frami lifting hook 
+Practical area of formwork that can be lifted using 2 
+lifting hooks: approx. 400 sq. ft. (37.5 m2)
+Frami lifting hooks with a 1100 lb (500 kg) rated loadbearing capacity also meet the requirements for a load 
+bearing capacity of 1650 lbs (750 kg) at a sling angle 
+β≤ 7.5°.
+WARNING
+➤Do not allow people to ride on the formwork 
+or platform.
+NOTICE
+➤Make sure the tag-lines are long enough to 
+enable the holders to stay outside the danger zone at all times.
+98032-209-01
+
+
+12 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+➤Fix the panel struts to the ground (see Plumbing 
+accessories).
+➤Secure the gang-form to the ground with bracing 
+clips.
+The gang-form is now stable and can be plumbed 
+and aligned exactly, with no need for the crane.
+➤Detach the gang-form from the crane.
+➤Continue lining up gang-forms in this way, clamp 
+them together (see Joining gangs) and fix them with 
+panel struts and bracing clips.
+CAUTION
+Never use a sledge hammer to align the panels!
+This would damage the profiles of the panels.
+➤Use only proper aligning tools (e.g. a special 
+pry-bar) that cannot cause any damage.
+WARNING
+➤The Frami panels must be securely braced 
+in every phase of the construction work!
+98032-206-01
+98032 7 -20 -01
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 13
+Erecting the opposing formwork
+Once the reinforcement has been placed, the formwork can be closed.
+➤Spray the formwork sheet with release agent (see 
+Cleaning and care of your equipment).
+➤Fly the opposing formwork by crane to its next location.
+➤Insert the form ties (see Form-tie system).
+➤Detach the gang-form from the crane (wherever possible, operate the lifting hook from the opposite pouring platform).
+➤Continue lining up gang-forms in this way, and clamp 
+them together (see Joining gangs).
+Pouring
+➤Pour the concrete.
+➤Make only moderate use of vibrators, carefully coordinating the times and locations of vibrator use.
+Before disconnecting from the crane:
+➤If there are no panel struts on the opposing 
+formwork, do not disconnect the gang from 
+the crane until a large enough number of 
+form ties have been installed to keep it safely 
+in the upright.
+98032 4 -20 -01
+NOTICE
+Do not exceed the maximum permissible rate 
+of placing.
+Framed formwork Frami S Xlife:
+Permitted fresh-concrete pressure: See Permissible 
+fresh-concrete pressure.
+Observe the following standards:
+ACI 301 Specifications for Structural Concrete 
+ACI 309 Guide for Consolidation of Concrete 
+ACI 347 Guide to Formwork for Concrete 
+SP4 Formwork for Concrete 
+CAN/CSA S269.3 Concrete Formwork
+Follow the directions in the Calculation Guide 
+'Doka formwork engineering (USA and Canada)' or contact Doka.
+98032 3 -20 -01
+
+14 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Stripping the formwork
+➤Remove any loose items from the formwork and 
+pouring platform, or secure them firmly.
+➤Attach the gang-form of the unbraced formwork side 
+to the crane (wherever possible, operate the lifting 
+hook from the opposite pouring platform).
+➤Take out the form ties and undo the connectors to 
+the adjacent panels.
+➤Pick up the gang-form and fly it to its next location.
+Make sure to provide the gang-form with adequate 
+stability if storing it upright prior to its next use (see 
+Plumbing accessories). 
+Store gang-forms with only one panel strut face 
+down.
+➤Clean concrete residue off the formwork sheet (see 
+Cleaning and care of your equipment).
+➤Where the gang-form has panel struts and a pouring 
+platform attached to it, first attach this gang-form to 
+the crane, and only then detach the floor anchorages 
+of the panel struts.
+NOTICE
+➤Observe the stipulated stripping times.
+To speed up operations when lifting and moving by crane, most of the form ties can be 
+taken out in advance.
+Caution!
+There must be at least as many form ties left in 
+place as are needed to keep the element 
+safely upright.
+WARNING
+The formwork tends to adhere to the concrete. 
+When stripping the formwork, do not try to 
+break concrete cohesion using the crane!
+Risk of injury and damage to property due to 
+crane overload.
+➤Use suitable tools such as timber wedges or 
+an aligning tool to detach the formwork from 
+the concrete.
+98032 2 -20 -01
+98032-205-01
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 15
+The Frami panel in detail
+High load-bearing capacity
+Tie-hole
+▪ Xlife sheet protected around the tie-holes by integrated form-tie protectors
+Clean concrete surfaces with the 
+innovative Xlife sheet
+The Xlife sheet ensures high repeat use, with superb 
+concrete results every time, and reduces the susceptibility to damage.
+▪ High quality concrete finish
+▪ Less touching-up needed
+▪ Less cleaning work – the Xlife sheet can also be 
+cleaned using a high-pressure washer
+Dimensionally stable steel hollowprofile frame
+a ... 3 1/2" (9.2 cm)
+▪ Dimensionally stable hollow profiles
+▪ Hot-dip galvanized for long life
+▪ Strong cross-profiles
+▪ Edge faces are easy to clean - so panels always abut 
+tightly
+▪ All-round hardware slot for fastening clamps at any 
+point required
+▪ Edges of formwork sheet are protected by frame profile
+▪ Cross boreholes for corner configurations and bulkheads
+b ... Diameter 1 1/8" (28 mm)
+A Form-tie protector
+B Xlife sheet
+b
+98032-231-02
+A
+B
+98032-231-01
+A Frame profile
+B Continuous hardware slot for inter-panel connectors
+C Formwork sheet
+D Silicone sealing strip
+a
+98030-237-01
+A
+B
+C
+D
+
+16 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Accessories are easy to fasten in the 
+cross profile
+Nail-holes
+▪ are integrated in the frame profile to make it easier to 
+attach or nail the panel to the ground or sills
+▪ the nail-holes are located all around the frame, so 
+the panels can be arranged either vertically or horizontally
+Safety handles
+Note:
+Do not get onto and climb up the formwork, or use the 
+safety handles, until the panels have been properly 
+braced.
+▪ Used to attach safety harnesses.
+A Frami S Xlife panel
+B Frami wedge clamp
+C Frami universal waling
+98030-238-01
+A
+B
+C
+A Integral safety handle
+WARNING
+Do not use the safety handles as slinging 
+points for crane-handling!
+Danger of formwork dropping from crane!
+➤Use only suitable lifting accessories and 
+slinging points. See Lifting by crane and 
+Transporting, stacking and storing.
+98032-208-01
+A
+98032-800
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 17
+Permissible fresh-concrete pressure
+Vertically stacked formwork Permissible fresh-concrete pressure as a 
+function of the maximum panel width
+This means that for higher pour-pressures of up to 1200 psf 
+(58 kN/m2), it is only allowed to use panels of 2’-6", 2’-0", 1’-6", 1’-0" 
+and 6" in width. 
+For higher pour-pressures of up to 1500 psf (72 kN/m2), it is only 
+allowed to use panels of 2’-0", 1’-6", 1’-0" and 6" in width.
+Note:
+All other Frami accessories can be subjected to 
+increased pour pressures of up to 1500 psf (72 kN/m2) 
+(only when the approved Frami S panels are used as 
+per the above table).
+Not vertically stacked formwork
+Permitted pressure of fresh concrete, vertically 
+stacked formwork:
+σhk = 1000 psf (48 kN/m2)
+98032-218-01 σ
+4’-0’’ 4’-0’’
+98032-220-01 σ
+3’-0’’ 6’-0’’
+98032-221-01 σ
+6’-0’’ 9’-0’’
+Max. width of 
+panel
+Permitted fresh-concrete pressure 
+σhk, max
+1000 psf
+(48 kN/m2)
+1200 psf
+(58 kN/m2)
+1500 psf
+(72 kN/m2)
+Frami S Xlife
+panel
+(all panel heights)
+8'-0" ✓
+3'-0" ✓
+2’-6" ✓✓
+2'-0" ✓✓✓
+1’-6" ✓✓✓
+1'-0" ✓✓✓
+6" ✓✓✓
+Frami S Xlife
+universal panel
+(all panel heights)
+3'-0" ✓
+Frami S Xlife panels of height 9’-0" are hydrostatically 
+loadable up to a pour height of 9’-0" (2.74 m). 
+σhk, max, hydr = 1430 psf (68.5 kN/m2)
+98032-214-01 σ
+9’-0’’
+
+18 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+System grid
+Frami S Xlife panels
+Heights of panels
+Dimensions in inches
+Dimensions in cm
+For pour heights of up to 9’-0" (2.74 m) only 2 form ties 
+are needed in the vertical.
+Widths of panels
+Panel 8'-0"x9'-0"
+Dimensions in inches
+Dimensions in cm
+Consult your Doka technician for more information on 
+the use of this panel.
+For pour heights of up to 9’-0" (2.74 m) only 2 form ties 
+are needed in the vertical.
+98032-267-01
+1’-4 / ” 5
+8 4’-4 / ” 5
+8
+4’-4 / ” 5
+8 3’-0”
+1’-6” 1’-6”
+1’-6”
+3’-0” 6’-0”
+9’-0”
+2’-4 / ” 5
+8 1’-6”
+4’-0”
+42.3 133.8
+133.8 91.4
+45.7 45.7
+45.7
+91.4 182.9
+274.3
+72.8 45.7
+121.9
+98032-267-01
+9 -01 8032-266
+3’-0’’ (91.4 cm)
+2’-6’’ (76.2 cm)
+1’-0’’ (30.5 cm)
+1’-6’’ (45.7 cm)
+2’-0’’ (61.0 cm)
+6’’ (15.2 cm)
+1’-8 / ” 1
+2
+8’-0”
+1’-8 / ” 1
+2 4’-7”
+4’-4 / ” 5
+8 3’-0” 1’-6”
+9’-0”
+9 406-01 8032-
+52.0 139.8 52.0
+243.8
+133.8 91.4
+274.3
+45.7
+9 406-01 8032-
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 19
+Frami Xlife universal panels
+The 3’-0" wide panels are also available as Universal 
+panels with heights of 2’-0", 3’-0", 4’-0", 6’-0" and 9’-0".
+The special hole pattern makes these panels particularly suitable for efficient forming of:
+▪ corners
+▪ wall junctions
+▪ bulkheads
+▪ columns
+Panel width
+Heights of panels
+Dimensions in inch Dimensions in cm
+98032-266-02
+3’-0’’ (91.4 cm)
+98032-210-01
+9” 9” 1’-6”
+3’-0”
+1’-6” 1’-6” 1’-6” 1’-6” 1’-6” 9” 9”
+9’-0”
+9” 6” 9”
+2’-0”
+1’-6” 1’-6” 1’-6” 9” 9”
+6’-0”
+1’-6” 1’-0” 9”
+4’-0”
+9”
+98032-210-01
+22.9 22.9 45.7
+91.4
+45.7 45.7 45.7 45.7 45.7 22.9 22.9
+274.3
+22.9 15.2 22.9
+61.1
+45.7 45.7 45.7 22.9 22.9
+182.9
+45.7 30.5 22.9
+121.9
+22.9
+
+20 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Adaptability
+Possible combinations
+The perfect panel size-grid gives you innumerable possible combinations, in both width and height. You can 
+use the panels either vertical or horizontal, and the 6" 
+(15 cm) increment-grid gives you optimum adaptability of the formwork to the dimensions of the structure, at 
+all times.
+Schematic representation
+Infinite height offset
+The continuous hardware slot around the inside of the 
+Frami panels enables the clamps to be fastened anywhere on the frame. This allows any adjacent panels to 
+be staggered to any height required, i.e. without 
+being confined to any fixed grid. This means that the 
+formwork can easily be accommodated to e.g. steps, 
+slopes and uneven ground, with no extra work.
+Schematic representation
+Continue forming with job-built fillers
+The framed formwork Frami also gives you easy connections when you need to 'make up' with job-built timber formwork. The Frami universal waling and filler 
+angle make it easy for you to join the panels to dimensional lumber and plywood.
+98032-222-01
+98032-223-01
+A Frami universal waling
+B Frami wedge clamp
+C Frami S filler angle 3/4"
+D Frami clip
+E Dimensional lumber
+F Formwork sheeting
+G Frami S Xlife panel
+98032-224-01
+B A
+G C D E F
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 21
+Joining gangs
+Attributes of the gang connectors:
+▪ provide self-aligning, crane-handling-safe connections between the gangs
+▪ no losable small parts
+▪ dirt-resistant and hard-wearing for site use
+▪ easy to fix, with a formwork hammer
+Upright panels:
+Horizontal panels:
+Note:
+▪ For details regarding extra inter-panel connections 
+for outside corners and bulkheads (for increased tensile loads): see Inter-panel connections for increased tensile loads.
+▪ For details on the position of the connector components needed for vertical stacking, see Vertical stacking of panels.
+Simple inter-panel connections
+with the Frami clamp
+The continuous hardware slot running around the 
+inside of the frame profile means that panels can be 
+fastened together anywhere on the frame. This allows 
+adjacent panels to be staggered in height, infinitely.
+NOTICE
+▪ Use a formwork hammer weighing max. 
+32 oz. (800 g).
+▪ Do not oil or grease wedge-clamped joints.
+Panel height N° of clamps
+3'-0" 2
+4'-0" 2
+6'-0" 2
+9'-0" 3
+Panel width N° of clamps
+6" 1
+1'-0" 1
+1'-6" 1
+2'-0" 2
+2'-6" 2
+3'-0" 2 98032-225-01
+Frami clamp:
+Permitted tensile force: 2.245 kip (10.0 kN)
+Permitted shear force: 1.12 kip (5.0 kN)
+Permitted moment: 0.15 kip-ft (0.20 kNm)
+98032-225-02
+98032-225-03
+
+22 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Self-aligning inter-panel connections 
+and fillers
+with the Frami adjustable clamp
+Filler gaps can be closed easily and economically with 
+Frami S steel fillers. With the Frami adjustable clamp, 
+the panels are joined so that they are resistant to tensile 
+forces, and are aligned at the same time. The adjustable clamp is placed directly over the cross profile.
+a ... max. 6" (15 cm)
+In cases where the Frami adjustable clamp would collide with steel fillers, universal walings, etc., it must be 
+located next to the cross profile (instead of directly over 
+it). 
+Formwork height: 9’-0" (2.74 m)
+Formwork height: 6’-0" (1.82 m)
+Formwork height: 4’-0" (1.22 m)
+Formwork height: 3’-0" (0.91 m)
+Frami adjustable clamp:
+Permitted tensile force: 1.685 kip (7.5 kN)
+98032-226-01
+a
+98032-226-02
+98032-227-01 98032-228-01 98032-229-01 98032-230-01
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 23
+Form-tie system
+Tying the Frami panels
+Note:
+Close off unneeded tie-holes with Frami S frame-hole 
+plugs.
+Note:
+Doka also offers economical solutions for creating 
+watertight wall-ties.
+Taper-tie system 3/4" to 1"
+Four different taper tie types are available for forming 
+wall thicknesses in the 6" to 30" (15.2 to 76.2 cm) 
+range.
+Note:
+Always loosen the Super plate on the thinner end of the 
+taper tie first.
+Tying Frami S Xlife panels 9’-0":
+Up to a pour height of 9'-0"(2.74 m) (no vertically 
+stacked panels), only 2 form ties are required in the 
+vertical.
+The basic rule is as follows:
+Place a form tie in every form-tie hole that is not covered by a flat washer (e.g. at a panel joint, only tie one 
+of the two adjoining panels).
+Always tie in the bigger (wider) of the two panels.
+For exceptions, see Length adjustment using fillers
+and Vertical stacking of panels.
+in the panel when panels are vertically 
+stacked
+98032-235-01
+98032-235-02 98032-235-03
+WARNING
+Sensitive rod steel!
+➤Never weld or heat tie-rods.
+➤Tie rods that are damaged or have been 
+weakened by corrosion or wear must be 
+withdrawn from use.
+For more information, see the User Information booklet 'Doka form-ties for special requirements'.
+A Super plate 15.0
+B Taper tie 3/4"-1" & 15.0mm ends
+Wall thickness Tie-rod length
+6" to 12" (15.2 to 30.5 cm) 32"
+12" to 18" (30.5 to 45.7 cm) 38"
+18" to 24" (45.7 to 61.0 cm) 44"
+24" to 30" (61.0 to 76.2 cm) 52"
+Taper tie 3/4"-1" & 15.0mm ends:
+Permitted load-bearing capacity allowing a 2 : 1 factor 
+of safety against failure: 
+18000 lbs (80 kN)
+98032-236-01
+A B
+
+24 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+She-bolt system 15.0 (5/8")
+Tie-rod system 15.0 (5/8")
+The Tie rod system 15.0 makes it possible to tie panels 
+in narrow or confined spaces. For areas of application, 
+see Acute and obtuse-angled corners.
+Note:
+The Plastic tubes 22mm left behind in the concrete are 
+sealed off with Plugs 22mm.
+Sloping ties on height-mismatched 
+panels
+Thanks to the special shape of the Super-plate, the 
+panels can be inclined on one or both sides, and/or 
+height-mismatched.
+Note:
+Secure inclined panels against uplift.
+A Frami S she-bolt 15.0mm x 16" 
+(or Frami S she-bolt 15.0mm 24" for special applications) 
+B Super plate 15.0
+C Euro rod 5/8" or Tie rod 15.0mm
+Length= Wall thickness – 4" (10 cm) 
+She-bolt 15.0 (5/8" system):
+Permitted load-bearing capacity allowing a 2 : 1 factor 
+of safety against failure: 
+18000 lbs (80 kN)
+A Super plate 15.0
+B Tie rod 15.0mm
+C Plastic tube 22mm
+D Universal cone 22/10mm
+Tie-rod wrench 15.0/20.0
+For turning and holding the tie rods.
+Tie rod 15.0mm:
+Permitted load-bearing capacity allowing a 2 : 1 factor 
+of safety against failure: 
+22000 lbs (98 kN)
+98032-237-01
+A B C
+98032-238-01
+B A C D
+Inclined on one 
+side
+Inclined on both 
+sides Height mismatch
+max. 4° max. 2 x 4°
+Form-tie system 15.0: 
+max. 1/2" per 6" wall 
+thickness
+(1.2 cm per 15 cm)
+Taper tie 3/4" to 1" & 
+5/8" [15.0] ends: max. 1/4" per 6" wall thickness
+(0.6 cm per 15 cm)
+98032-239-01
+98032-240-01 98032-241-01 98032-242-01
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 25
+Form-tie situations
+Pour height 
+up to 6’-0" (1.82 m)
+Pour height 
+up to 8’-0" (2.44 m)
+Pour height 
+up to 9’-0" (2.74 m)
+(stacked vertically 
+or horizontally)
+Stack max. 3’-0" on 
+top of one 6’-0" high 
+basic panel!
+98032 4 -2 3-01
+6’-0”
+98032-250-01
+3’-0” 3’-0”
+98032-244-01
+4’-0” 4’-0”
+98032 45 -2 -01
+9’-0”
+6’-0” 3’-0”
+98032-251-01
+6’-0”
+9’-0”
+3’-0”
+98032-251-02
+Pour height 
+up to 10’-0" (3.05 m)
+Pour height 
+up to 12’-0" (3.66 m)
+(stacked vertically 
+or horizontally)
+Pour height 
+up to 15’-0" (4.57 m)
+Pour height 
+up to 18’-0" (5.48 m)
+(stacked vertically) (stacked vertically)
+98032-246-01
+4’-0” 6’-0”
+3’-0” 9’-0”
+98032-252-01
+98032-247-01
+9’-0” 6’-0”
+98032-248-01
+9’-0” 9’-0”
+
+26 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Length adjustment using fillers
+with steel fillers and adjustable 
+clamps
+By combining the steel filler widths of 1", 1 1/2", and 2" 
+in various ways, the closures can be made in 1/2" 
+(13 mm) increments.
+Note:
+Form ties can be placed through the 2" (5 cm) wide 
+Frami S steel filler. The steel filler through which the tie 
+is being placed must be fitted in a central position.
+We also offer several other solutions for filler widths of 2" (5 cm), 3" 
+(7.6 cm), and 6" (15 cm).
+Note:
+Close off unneeded tie-holes with Frami plugs.
+Note:
+Where form ties are inserted through the panel frames, 
+the Universal waling must rest on the cross profile.
+Tying through the panel
+Tying through the filler
+A Frami S steel filler 2" (with through-tie facility)
+B Frami S steel filler 1 1/2"
+C Frami S steel filler 1"
+D Frami clip
+E Frami S Xlife panel
+In order to get a firm link between the filler and 
+the panels, fix the steel fillers in place with 
+Frami clips (D) .
+Up to 3" (7.6 cm) filler Up to 6" (15 cm) filler
+Place form ties in panel, with universal walingPlace form ties in filler, with universal waling 98032-249-01
+C A B
+D
+E
+98032-255-01 98032-256-01
+Frami universal waling
+Permitted moment: 0.96 kip-ft (1.3 kNm)
+ (A) Universal waling in the horizontal
+(over the cross profile)
+ (B) Universal waling at an angle
+(so that it rests on the cross profile)
+Universal waling in the horizontal
+98032-253-01
+A
+B
+98032-253-04 98032-253-03
+98032-254-04 98032-254-03
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 27
+Filler width 1" (2.5 cm)
+Place form-ties in panel, with universal waling
+1 Frami S steel filler 1"
+Filler width 1 1/2" (3.8 cm)
+Place form-ties in panel, with universal waling
+1 Frami S steel filler 11/2"
+Filler width 2" (5.1 cm)
+Place form-ties in panel, with universal waling
+2 Frami S steel fillers 1"
+Filler width 2" (5.1 cm)
+Place form-ties in filler, without universal waling.
+1 Frami S steel filler 2"
+Filler width 2 1/2" (6.4 cm)
+Place form-ties in panel, with universal waling
+1 Frami S steel filler 1"
+1 Frami S steel filler 11/2"
+Filler width 3" (7.6 cm)
+Place form-ties in panel, with universal waling
+2 Frami S steel fillers 11/2"
+98032-257-01
+B
+A D C
+98032-259-01
+B
+A D C
+98032-260-01
+B
+A D C
+98032-258-01
+B
+A D
+98032-253-02
+B
+A D C
+98032-255-01
+B
+A D C
+
+28 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Filler width 3" (7.6 cm)
+Place form-ties in filler, with universal waling
+1 Frami S steel filler 1"
+1 Frami S steel filler 2"
+Filler width 3 1/2" (8.9 cm)
+Place form-ties in filler, with universal waling
+1 Frami S steel filler 11/2"
+1 Frami S steel filler 2"
+Filler width 4" (10.2 cm)
+Place form-ties in filler, with universal waling
+2 Frami S steel fillers 2"
+Filler width 4 1/2" (11.4 cm)
+Place form-ties in filler, with universal waling
+1 Frami S steel filler 1"
+1 Frami S steel filler 11/2"
+1 Frami S steel filler 2"
+Filler width 5" (12.7 cm)
+Place form-ties in filler, with universal waling
+2 Frami S steel fillers 11/2"
+1 Frami S steel filler 2"
+Filler width 5 1/2" (14 cm)
+Place form-ties in filler, with universal waling
+1 Frami S steel filler 11/2"
+2 Frami S steel fillers 2"
+98032-261-01
+B
+A D C
+98032-262-01
+B
+A D C
+98032-263-01
+B
+A D C
+98032-264-01
+B
+A D C
+98032-265-01
+B
+A D C
+98032-254-02
+B
+A D C
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 29
+Filler width: 6" (15.2 cm)
+Place form-ties in filler, with universal waling
+3 Frami S steel fillers 2"
+A combination of three Frami S steel fillers 2" is used if 
+it is necessary to tie through a 6" (15 cm) filler.
+a ... 14" (35.5 cm)
+b ... 12" (30.5 cm)
+with Frami S Xlife panel 6''
+Filler width: 6" (15.2 cm)
+A Frami adjustable clamp
+B Frami S steel filler
+C Frami universal waling
+D Form-tie
+A Frami S Xlife inside corner
+B Frami S outside corner
+C Frami clamp
+D Frami adjustable clamp
+E Frami universal waling
+F Frami S steel filler
+G Frami S Xlife panel 2’-0"
+H Frami S Xlife panel 2’-0"
+98032-256-01
+B
+A D C
+98032-355-01
+a
+b
+A
+B
+C
+D E
+F
+G
+H
+A Frami clamp
+B Frami S Xlife panel 6"x9’-0"
+C Tie-rod
+98032-219-01
+98032-219-02
+A
+B
+C
+
+30 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+using filler angles and plywood
+Required numbers of Frami clips:
+Filler width: 4" - 10" (10.2 - 25.4 cm)
+a ... 4" to 10" (10.2 to 25.4 cm)
+Filler width: > 10" - 20" (> 25.4 - 50.8 cm)
+a ... > 10" to 20" (> 25.4 to 50.8 cm)
+Frami S filler angle 3/4" N° of units
+3'-0'' 2
+4’-0" 2
+6’-0" 3
+NOTICE
+Where tensile loads occur (on corners and 
+bulkheads), suitable tension anchoring must 
+be provided.
+A Frami S filler angle
+B Frami clip
+C Plywood 3/4"
+E Frami universal waling 1.25 m
+F Frami wedge clamp
+G Form-tie
+98032-270-02
+F E
+G
+A B C
+a
+A Frami S filler angle
+B Frami clip
+C Plywood 3/4"
+D Dimensional lumber 2 3/4"
+E Frami universal waling 0.70m and 1.25m
+F Frami wedge clamp
+G Form-tie
+98032-271-02
+A B C
+F E
+D G
+a
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 31
+Possible ways of attaching Universal walings:
+For accessories with an overall height of 2" (5 cm)
+(Frami universal waling (E) ):
+▪ Frami wedge clamps (F) 
+For accessories with an overall height of 2" to 4" 
+(5 cm to 10 cm) (e.g. Framax S universal waling (H) ):
+▪ Frami universal fixing bolt (I) + Super-plate (J) 
+Vertical stacking with fillers
+Due to the space constraints encountered here, the 
+Universal waling is generally positioned on the panel 
+joint at an angle.
+Formwork height: 15’-0" (4.57 m)
+Tying at the panel joint (in the panel)
+98032-272-01
+E
+F
+98032-273-01
+I J
+H
+C Universal waling at an angle
+98032-268-01
+C
+98032-268-02
+
+32 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Formwork height: 12’-0" (3.66 m)
+Tying at the panel joint (in the filler)
+D Universal waling at an angle
+98032-269-01
+D
+98032-269-02
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 33
+90 degree corners
+The corner solutions are based on the strong, torsionally rigid Frami S Xlife inside corner.
+a ... 12" (30.5 cm)
+There are 2 ways to form right-angled outside corners:
+▪ with a Frami S Xlife universal panel
+▪ with a Frami outside corner
+Note:
+For details regarding extra inter-panel connections for 
+outside corners (for increased tensile loads): see Interpanel connections for increased tensile loads.
+with a Frami outside corner
+The Frami outside corner is an easy and problem-free 
+way of forming corners in narrow trench situations or 
+where large wall thicknesses are called for.
+Required numbers of Frami clamps and Frami clip:
+1) Number of Frami clips
+a ... 16" (40.6 cm)
+b ... 12" (30.5 cm)
+98032-356-01
+98032-385-01
+a
+a
+Up to a wall thickness of
+16" (41 cm) 24" (61 cm) 30" (76 cm)
+Outside corner 3’-0" 4 4 4
+Outside corner 4’-0" 6 6 6
+Outside corner 6’-0" 6 8 8 + 41)
+Outside corner 9’-0" 10 12 12 + 41)
+A Frami S Xlife inside corner
+B Frami S outside corner
+C Frami clamp
+D Frami adjustable clamp
+E Frami universal waling
+F Frami S steel filler
+G Frami S Xlife panel 2’-0"
+H Frami S Xlife panel 2’-0"
+98032-357-01
+98032-357-02
+a
+b
+A
+B
+C
+D E
+F
+G
+H
+
+34 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Example with a wall thickness of 28" (71 cm)
+a ... 28" (71 cm)
+Example with a wall thickness of 30" (76 cm)
+a ... 30" (76 cm)
+A Frami S Xlife inside corner
+B Frami S outside corner
+C Frami clamp + Frami clip
+D Frami adjustable clamp
+E Frami universal waling
+F Frami S steel filler
+G Frami S Xlife panel 3’-0"
+H Frami S Xlife panel (max. 2’-0")
+98032-358-01
+a
+a
+A
+C B
+D E
+F
+G
+H
+A Frami S Xlife inside corner
+B Frami S outside corner
+C Frami clamp + Frami clip
+D Frami universal waling
+E Framax S universal waling
+F Frami S Xlife panel 3’-0"
+G Frami S Xlife panel 6"
+H Frami S Xlife panel (max. 2’-0")
+98032-359-01
+a
+a
+A
+D
+E
+B
+C
+G
+F
+H
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 35
+with a Frami S Xlife universal panel
+When a universal panel is used, a wall-thickness grid 
+with 2" (5.1 cm) increments is available.
+a ... 12" (30.5 cm)
+b ... 16" (40.6 cm)
+Note:
+Close off unneeded grid holes in the form-facing of the 
+universal panels with Frami plugs.
+Note:
+When steel fillers are used, it is also possible to handle 
+wall thicknesses of up to 24" (61 cm).
+Achievable wall thicknesses in 2" (5.1 cm) grid:
+Required numbers of Frami universal fixing bolts + 
+Super plates 15.0:
+A Frami S Xlife inside corner
+B Frami S Xlife universal panel
+C Frami universal fixing bolt + Super plate 15.0
+D Frami clamp
+E Frami S Xlife panel 2'-0"
+98032-360-01
+98032-360-02
+a
+b
+D
+B
+A
+E
+C
+Universal panel 3'-0"x3'-0" 2
+Universal panel 3'-0"x4'-0" 3
+Universal panel 3'-0"x6'-0" 4
+Universal panel 3'-0"x9'-0" 6
+98032-360-03
+20" (50.8 cm)
+18" (45.7 cm)
+16" (40.6 cm)
+14" (35.5 cm)
+10" (25.4 cm)
+12" (30.5 cm)
+8" (20.3 cm)
+6" (15.2 cm)
+4" (10.2 cm)
+2" (5.1 cm)
+X =
+X
+
+36 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+T-junction with Frami inside corner Wall thicknesses up to 20" (50.8 cm)
+a ... 12" (30.5 cm)
+Where 4" steel fillers are used on both sides, wall thicknesses of up to 20" (50.8 cm) can be formed.
+Wall thicknesses up to 30" (76.2 cm)
+a ... 30" (76.2 cm)
+98032-361-01
+A Frami S Xlife inside corner
+B Frami clamp
+C Frami S Xlife panel 3’-0"
+A Frami S Xlife inside corner
+B Frami clamp
+C Frami S Xlife panel 3’-0"
+D Frami S Xlife panel 1’-6"
+E Multi-purpose waling WS10 Top50 6'-0"
+F Frami universal waling
+98032-361-02
+a
+A
+B
+C
+a
+98032-362-01
+E
+C D
+F
+A
+B
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 37
+Chamfer edges
+with Frami frontal triangular ledge
+The Frami frontal triangular ledge can be pushed over 
+the end face of the panel (no nails needed). For forming 
+outside corners, it is used with the universal panel (integrated slot grid for universal fixing bolts). It is also possible to form edges using the triangular chamfer, of 
+course.
+a ... 3/4" (20 mm)
+with triangular chamfer
+Where outside corners are formed using the Frami outside corner, the Frami clamps used for the interconnection mean that the triangular chamfer has to be used 
+here.
+Triangular chamfers can also be used on corners 
+formed using the Universal panel.
+Pilasters
+Pilasters can be formed quickly using the Frami S Xlife 
+pilaster panels.
+a ... 24" (61 cm) 
+b ... 6" (15.2 cm)
+The Frami S Xlife pilaster panel permits pilaster depths 
+of up to 20" (51 cm), in 2" (5.1 cm) increments, and of 
+up to 24" (61 cm) when outside corners are used.
+2 positions / functions:
+▪ bolted in place at right-angles –> for pouring
+c ... max. 24" (61 cm)
+d ... 8" - 20" (20.3 - 51 cm)
+▪ folded closed –> for stripping and resetting the formwork
+Required number of connectors per pilaster:
+A Frami S frontal triangular ledge 3/4" or triangular chamfer
+B Frami universal fixing bolt
+C Super-plate 15.0
+D Frami S Xlife universal panel
+E Frami S Xlife panel
+A Frami S outside corner
+B Frami clamp
+C Frami S Xlife panel
+D Triangular chamfer
+E Wire nail
+98032-393-01
+a
+A
+B C
+D
+E
+9754-236-01
+E
+B C
+D
+A A Frami S Xlife pilaster panel
+B Frami universal fixing bolt 5-12cm
+C Super-plate 15.0
+D Frami S Xlife panel
+E Frami S Xlife panel > 6" (without filler)
+Panel height Universal fixing bolts + 
+Super-plates 15.0
+3’-0" 4
+4’-0" 4
+6’-0" 6
+9’-0" 8
+To ensure that the formwork can be lifted 
+safely, bolt the Frami S Xlife pilaster panel in 
+the 'folded closed' position.
+98032-363-01
+a
+b
+98032-364-01
+d
+c
+A
+B
+C
+D
+E
+98032-365-01
+A
+B
+C
+D
+E
+
+38 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+T-junction with Frami S Xlife pilaster panel
+Wall thicknesses from 26" to 28" (66 to 71 cm)
+a ... 26" to 28" (66 to 71 cm)
+Wall thicknesses up to 30" (76.2 cm)
+a ... 30" (76.2 cm)
+A Frami S Xlife pilaster panel
+B Frami S Xlife panel 3’-0"
+C Frami S steel filler
+D Frami adjustable clamp
+E Frami universal waling
+A Frami S Xlife pilaster panel
+B Frami S Xlife panel 3’-0"
+C Frami S Xlife panel 6"
+D Frami clamp
+E Multi-purpose waling WS10 Top50 6'-0"
+a
+98032-366-01
+E
+B C
+A
+D
+98032-367-01
+a
+E
+B C
+A
+D
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 39
+Shaft formwork
+Shaft formwork with Bias-cut corner I
+The Framax bias-cut corner I is used to form rightangled inside corners in the shaft.
+With it, the entire shaft formwork unit is detached from 
+the wall in one piece and then repositioned by crane.
+Product features:
+▪ No negative impression in the concrete.
+▪ Formwork set-up and stripping function integrated in 
+the inside corner (no need for crane – uses stripping 
+spindles).
+▪ Entire shaft formwork unit is lifted and reset in one 
+piece (with lifting hooks and 4-part lifting chain).
+Position of fillers (fitting timbers) in the inside shaft 
+formwork:
+▪ whenever possible, not directly next to the bias-cut 
+corners
+Stripping play:
+a ... 1 1/8" (30 mm)
+b ... 2 1/4" (60 mm) a ... 12" (30 cm)
+A Framax S bias cut corner I
+B Framax stripping spindle I with ratchet
+C Steel form-facing
+D Attachment point (only for repositioning individual bias-cut corners!)
+98032-277-01
+A B
+A
+D
+9777-361-01
+a
+a C
+98032-278-01
+98032-278-02
+b
+a
+
+40 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Joining gangs
+The Framax bias-cut corner I is joined onto the Frami 
+Xlife panels by means of Framax quick-acting 
+clamps RU.
+The difference in thickness between the profiles is 
+bridged here by the Frami profile adapter.
+Number of Framax quick-acting clamps RU 
+needed:
+Tying the panels
+When tying the shaft formwork, the tie-hole positions 
+of the Frami Xlife panels should be used.
+The difference in thickness between the profiles is 
+bridged here by the Frami tie-adapter.
+Vertical stacking of Framax bias-cut 
+corners I
+➤Connect lower bias-cut corner with standard panel.
+➤Pull the coupling bolt out of the upper bias-cut corner.
+➤Remove the two hex bolts from the lower bias-cut 
+corner.
+➤Align and thread the upper bias-cut corner onto the 
+lower bias-cut corner.
+➤Push the coupling bolt back in.
+➤Screw together the bias-cut corners with the just 
+removed two hex bolts and nuts.
+➤Add a standard panel on top and connect to the biascut corner.
+Video: 
+https://player.vimeo.com/video/256373947
+D Frami profile adapter for Bias-cut corner I
+E Framax quick-acting clamp RU
+Height of Bias-cut corner I Panel height Number of clamps
+1.35 m 3’-0" 4
+1.35 m 4’-0" 4
+2.70 m 6’-0" 6
+2.70 m 9’-0" 6
+NOTICE
+In order to obtain the full available strippingplay, make sure that the Framax quick-acting 
+clamps RU are mounted at staggered heights 
+(i.e. not opposite one another).
+F Frami tie-adapter for Bias-cut corner I
+98032-277-03
+D
+E
+98032-277-04
+F
+A Lower bias-cut corner I
+B Upper bias-cut corner I
+C Coupling bolt
+D Hexagon bolt ISO 4019 M16x45 8.8 galv. + 
+Hexagon nut ISO 4032 M16 8 galv.
+D
+C
+B
+A
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 41
+Mounting the Framax stripping 
+spindle I
+1) Pull out the U-bolt from the stripping spindle.
+2) Place the stripping spindle on the centering stud of 
+the bias-cut corner.
+3) Twist the stripping spindle clockwise until fully 
+engaged.
+4) Position the ratchet between the holes in the pushrod.
+5) Fix the stripping spindle with the U-bolt.
+Animation: https://player.vimeo.com/video/256374622
+Operating the Framax stripping 
+spindle I with ratchet
+➤Screw a Tie-rod 15.0mm into the Weldable coupler 
+15.0 of the ratchet.
+➤Setting up: 
+- shift the change-over lever into the 'L' position
+- turn the ratchet clockwise.
+➤Stripping: 
+- shift the change-over lever into the 'R' position
+- turn the ratchet anti-clockwise.
+A Framax stripping spindle I with ratchet
+B U-bolt
+C Centering stud of bias-cut corner
+D Ratchet
+E Push-rod
+Tr750-202-01
+A
+C
+B
+E
+1
+2
+Tr750-203-01
+D
+5
+3
+Tr750-203-02
+A Tie-rod 15.0mm
+B Weldable coupler 15.0
+C Ratchet
+D Change-over lever
+You can also use a formwork hammer to 
+operate the ratchet, instead of a Tie-rod 
+15.0mm.
+B
+Tr706-202-01
+A
+D
+C
+Tr706-203-01
+
+42 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Lifting by crane
+Frami lifting hook
+Follow the additional directions in the Operating Instructions!
+β ... max. 15°
+A Frami lifting hook
+B 4-part lifting chain
+The attachment point on the Bias-cut corner I 
+must not be used for lifting the shaft formwork.
+➤The shaft formwork may only be reset using 
+lifting hooks.
+Permitted weight of the shaft formwork:
+2000 kg (4400 lbs) with 4 Frami lifting hooks
+Use a lifting beam for repositioning large gangforms.
+98032-279-01
+B
+A
+
+9764-000
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 43
+Doka shaft platform
+With its telescopic shaft beams, this platform can 
+accommodate any dimension of structure. The inside 
+formwork can be 'parked' on the platform and repositioned together with the platform.
+The Frami panel shoe provides increased stability on 
+shaft platforms.
+E Frami panel shoe
+Follow the directions in the 'Shaft platform' 
+User Information booklet.
+98032-368-01
+E
+
+44 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Acute and obtuse-angled corners
+Frami also offers hinged corners as the perfect solution 
+for acute and obtuse-angled corners.
+Note:
+The Hinged outside corner A (galvanized) cannot be 
+combined with the Hinged outside corner A (powdercoated).
+N° of universal walings in the outside and inside 
+corners:
+Position of the universal walings: 
+In every support level of the Hinged inside corner I.
+Note:
+For angles of less than 120°, no universal walings are 
+needed in inside corners.
+Number of Frami clamps needed in the whole 
+hinged outside corner (i.e. for both sides):
+Note:
+Acute-angled (pointed) corners are tied using the Tie 
+rod system 15.0 (5/8"ø). This makes it possible to form 
+angles down to 60°.
+135° - 180° angles, with hinged inside 
+corner I only
+Hinged corner I
+a ... 1/4" (0.7 cm)
+b ... 9 5/8" (24.3 cm)
+Hinged outside corner A (galvanized)Hinged outside corner A
+(powder-coated)
+a ... 3/8" (0.85 cm) a ... 1/8" (0.46 cm)
+b ... 1/2" (1.3 cm)
+Panel height N° of universal walings
+3'-0" 4
+4'-0" 4
+6'-0" 4
+9'-0" 8
+NOTICE
+If fillers have been installed, fit extra universal 
+walings as shown in Length adjustment using 
+fillers.
+Panel height Width of panel next to hinged outside corner
+up to 2’-0" up to 3’-0"
+3'-0" 4 4
+4'-0" 4 6
+6'-0" 6 8
+9'-0" 8 12
+9777-261-01
+ab
+a b
+98032-395-01
+a
+a
+9777-262-01
+ba
+b a
+NOTICE
+For details regarding extra inter-panel connections for outside corners (for increased tensile 
+loads): see Inter-panel connections for increased tensile loads.
+A Frami S hinged inside corner I
+B Frami clamp
+C Frami universal waling
+D Frami wedge clamp
+E Form-tie
+F Frami S Xlife panel
+180°
+98032-276-01
+A
+B
+D
+E
+C
+F
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 45
+60° - 125° (140°) angles, with hinged 
+corners I + A
+A Frami S hinged outside corner A
+B Frami S hinged inside corner I
+C Frami S Xlife panel
+D Frami clamp
+E Frami universal waling 1.25m
+F Frami wedge clamp
+G Form tie
+98032-274-01
+60°
+98032-274-02
+A
+B
+E F D
+G
+C
+A Frami S hinged outside corner A
+B Frami S hinged inside corner I
+C Frami S Xlife panel
+D Frami clamp
+E Frami universal waling
+F Frami wedge clamp
+G Form tie
+A 140° angle is also possible if using Frami 
+clips instead of Frami clamps in the outside 
+corner.
+98032-275-01
+
+46 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Bulkhead formwork
+There are 4 possible ways of forming bulkheads:
+▪ with Universal walings
+▪ with stop-end waler ties
+▪ with an Xlife universal panel and an outside corner
+▪ with an Xlife panel and an outside corner
+with Universal walings
+The Universal waling makes it possible to form bulkheads continuously across any thickness of wall. The 
+Universal walings are mounted using Universal fixing 
+bolts 5-12cm and Super plates 15.0.
+Note:
+For details regarding extra inter-panel connections for 
+bulkheads (for increased tensile loads): see Inter-panel 
+connections for increased tensile loads.
+A Frami universal waling or Framax S universal waling
+B Universal fixing bolt 5-12cm
+C Super plate 15.0
+D Frami S Xlife panel > 6"
+E Form tie
+98032-234-01
+98032-234-02
+A
+B
+D
+C
+Frami universal fixing bolt:
+Permitted tensile load:
+2.92 kip (13.0 kN) when used in the Xlife panel
+3.51 kip (15.6 kN), when used in the Xlife universal 
+panel
+Frami universal waling:
+Permitted moment: 0.96 kip-ft (1.3 kNm)
+Framax S universal waling:
+Permitted moment: 3.85 kip-ft (5.2 kNm)
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 47
+Position of the universal walings
+Panel height 9'-0" (2.74 m)
+Panel height 8'-0" (2.44 m) for horizontally 
+positioned panel 8'-0"x9'-0"
+Up to wall thickness 16" (40 cm) Up to wall thickness 24" (61 cm)
+3 Frami universal walings 5 Frami universal walings
+Up to wall thickness 28" (71 cm) Up to wall thickness 30" (76 cm)
+4 Framax S universal walings 5 Framax S universal walings 98032-307-01 98032-308-01 98032-309-01 99032-310-01
+▪ Up to wall thickness 20" 
+(51 cm)
+▪ σhk, max = 1000 psf (48 kN/m2)
+▪ Up to wall thickness 24" 
+(61 cm)
+▪ σhk, max, hydr = 1430 psf 
+(68.5 kN/m2)
+4 Frami universal walings 3 Frami universal walings
+Frami universal fixing bolt:
+Permitted tensile load: 2.245 kip (10.0 kN), when used 
+in the 8'-0"x9'-0" panel.
+
+48 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+with stop-end waler ties
+The Frami stop-end waler tie 15-45cm lets you form 
+bulkheads steplessly, from wall thicknesses of 6" (15 
+cm) to 18" (45 cm).
+a ... 6" (15 cm) to 18" (45 cm)
+b ... ≥ 8" (20 cm)
+Required numbers of 
+Frami stop-end waler ties 15-45cm:
+*) On single panels not forming part of a gang (e.g. when being used 
+as footing and grade-beam formwork), at least 2 stop-end waler ties 
+must be used.
+Positioning the stop-end waler ties:
+A Frami stop-end waler tie 15-45cm
+B Frami S Xlife panel
+Panel height 
+(upright panels) Frami stop-end waler tie 15-45cm
+3’-0" 1*)
+4’-0" 2
+6’-0" 2
+9’-0" 3
+Panel width
+(horizontal panels) Frami stop-end waler tie 15-45cm
+6" to 2’-6" 1*)
+3’-0" 2
+98032-399-01
+98032-399-03
+A
+B
+a
+b
+Example for formwork height 
+9’-0" (2.74 m)
+Example for formwork height 
+11’-6" (3.50 m)
+32-399-02
+98032-400-01
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 49
+with an Xlife universal panel and an 
+outside corner
+The continuous hole grid on the Universal panels 
+makes it possible to form bulkheads in 2" (5.1 cm) 
+increments.
+Required numbers of connectors:
+The values given here apply up to a wall thickness of 24" (61 cm).
+with an Xlife panel and an outside 
+corner
+For walls whose thickness corresponds exactly to the 
+panel width.
+Required numbers of Frami clamps per bulkhead:
+The values given here apply up to a wall thickness of 24" (61 cm).
+A Frami S Xlife universal panel
+B Frami universal fixing bolt 5-12cm
+C Super-plate 15.0
+D Frami S outside corner
+E Frami clamp
+F Frami S Xlife panel
+Panel height Universal fixing bolt + 
+Super-plate Frami clamp
+3’-0" 2 4
+4’-0" 2 4
+6’-0" 3 6
+9’-0" 4 8
+98032-280-01
+98032-280-02
+A
+B
+F
+C
+D
+E A Frami S Xlife panel
+B Frami S outside corner 
+C Frami clamp
+Panel height Frami clamp
+3’-0" 8
+4’-0" 8
+6’-0" 12
+9’-0" 16
+98032-281-01
+98032-281-02
+A
+B
+D
+C
+
+50 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Wall junctions
+Right-angled connections
+with an Xlife universal panel:
+Number of form-ties:
+with Xlife panel and dimensional lumber:
+In-line connections
+with an Xlife universal panel:
+with Xlife panel and dimensional lumber:
+a ... max. 2" (5 cm)
+with Xlife panel 1’-0":
+a ... max. 8" (20 cm)
+A Frami S Xlife universal panel
+B Tie-rod 15.0mm
+C In-place timber brace
+Form-tie position X Xlife universal panel
+3’-0" 4’-0" 6’-0" 9’-0"
+Up to 6" (15 cm) 2 2 3 4
+Up to max. 10" (25 cm) 2 2 4 6
+A Frami S Xlife panel
+B Dimensional lumber, max. 4" (10 cm)
+C Universal waling – not needed if the squared timber is less than 
+2" (5 cm) wide
+D Frami wedge clamp
+E Form-tie
+F In-place timber brace
+98032-282-01
+X
+A
+B
+C
+98032-283-01
+C
+E
+F
+B A
+D
+A Frami S Xlife universal panel
+B Tie-rod 15.0mm
+A Frami S Xlife panel
+B Dimensional lumber
+C Adjustable clamp
+D Form-tie
+A Frami S Xlife panel 1’-0"
+B Frami universal waling 1.25m
+C Frami wedge clamp
+D Form-tie
+98032-284-01
+X
+A
+B
+98032-285-01
+A
+B
+D
+C
+a
+98032-394-01
+a
+A
+B
+D
+C
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 51
+with an Xlife panel from the previous casting section:
+Corner connections
+with Xlife panel and dimensional lumber:
+A Frami S Xlife panel
+B Form-tie
+98032-286-01
+A
+B
+A Frami S Xlife panel
+B Dimensional lumber, max. 4" (10 cm)
+C Frami S Xlife panel 6"
+D Universal walings – not needed if the squared timber is less than 
+2" (5 cm) wide
+E Frami wedge clamp
+F Frami clamp
+G Form-tie
+H In-place timber brace
+A Frami S Xlife panel
+B Dimensional lumber, max. 2" (5 cm)
+C Dimensional lumber
+D Adjustable clamp
+E Form-tie
+F In-place timber brace
+98032-287-01
+D
+G
+H
+B
+A
+E
+C
+F
+98032-288-01
+C
+D
+A
+B
+F
+E
+
+52 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Inter-panel connections for increased tensile loads
+As a basic rule, only 3 clamps are needed per 9’-0" 
+panel height, and 2 clamps per 6’-0", 4’-0" and 3’-0" 
+panel height, as tension links between the panels. 
+However, where increased tensile loads need to be 
+sustained near outside corners and stop-ends, extra 
+clamps are needed.
+Near bulkheads
+for wall thicknesses from 16" to 24" (40 to 
+61 cm)
+a ... 16" to 24" (40 to 61 cm)
+for wall thicknesses of over 24" and up to 30" 
+(61 cm and up to 76 cm)
+a ... up to 30" (76 cm)
+Near outside corners
+for panel widths up to 2’-0"
+e ... up to 2’-0" (panel width)
+Number of clamps
+Panel height
+In zone "X1"
+(panel joints 
+within 6’-0" (1.8 m)
+of a bulkhead)
+9’-0" 3 + 1
+6’-0" 2 + 1
+4’-0" 2
+3’-0" 2
+Number of clamps
+Panel height
+In zone 'X1'
+(panel joints 
+up to 6’-0" (1.8 m)
+away from a bulkhead)
+9’-0" 3 + 2
+6’-0" 2 + 1
+4’-0" 2
+3’-0" 2
+98032-296-01
+X1
+a
+X1
+98032-297-01
+X1
+a
+X1
+Number of clamps
+Panel height
+In zone 'X1'
+(panel joints 
+within 6’-0" (1.8 m)
+of an outside corner)
+9’-0" 3 + 1
+6’-0" 2 + 1
+4’-0" 2
+3’-0" 2
+98032-369-01
+X1
+X1
+e
+e
+98032-323-01
+X1
+e
+e
+X1
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 53
+for panel widths over 2’-0" and up to 3’-0"
+e ... > 2'-0" up to 3'-0" (panel width)
+for panel widths of over 3’-0" and up to 3’-6"
+e ... > 3’-0" up to 3’-6" (panel width)
+Number of clamps
+Panel height
+In zone 'X1'
+(panel joints 
+up to 6’-0" (1.8 m)
+from an outside corner)
+In zone 'X2'
+(panel joints 
+6’-0" to 10’-0" 
+(1.8 to 3.0 m)
+from an outside corner)
+9'-0" 3 + 3 3 +1
+6'-0" 2 + 2 2 + 1
+4’-0" 2 + 1 2
+3'-0" 2 2
+X1
+X1
+X2
+e
+e
+X2
+9 -01 8032-370
+98032-324-01
+X1
+X1
+e
+e
+X2
+X2
+N° of clamps
+Panel 
+height
+In zone 'X1'
+(panel joints 
+up to 6’-0" 
+(1.8 m)
+from an outside 
+corner)
+In zone 'X2'
+(panel joints 
+6’-0" to 9’-0" 
+(1.8 to 2.74 m)
+from an outside 
+corner)
+In zone 'X3'
+(panel joints 
+9’-0" to 12’-0" 
+(2.74 to 3.65 m)
+from an outside 
+corner)
+9'-0" 3 + 3 3 +2 3 + 1
+6'-0" 2 + 2 2 + 1 2 + 1
+4'-0" 2 + 1 22
+3'-0" 2 2 2
+X1 X2
+e
+X2 X1
+e
+9 -01 8032-371
+X3
+X3
+
+54 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Vertical stacking of panels
+Note:
+Follow the directions under Form-tie system.
+Note:
+When panels are vertically stacked, the arrows point 
+upward.
+Formwork height: 
+6’-0" to 8’-0" (183 to 244 cm)
+Formwork height: 
+7’-6" to 9’-0" (228 to 274 cm)
+Formwork height: 
+8’-6" and 9’-0" (259 and 274 cm)
+Formwork height: 
+9’-6" and 10’-0" (289 and 305 cm)
+Positions of the interconnecting and form-tie 
+components and accessories needed for:
+▪ Lifting and setting down
+▪ Crane-handling
+▪ Pouring platform
+▪ Pouring
+Frami clamp:
+Permitted tensile force: 2.245 kip (10.0 kN)
+Permitted shear force: 1.12 kip (5.0 kN)
+Permitted moment: 0.15 kip-ft (0.20 kNm)
+Frami universal waling:
+Permitted moment: 0.96 kip-ft (1.3 kNm)
+A Tie rod + Super plate 15.0
+B Frami clamp
+C Frami wedge clamp
+D Frami universal waling 1.25m
+NOTICE
+Do not oil or grease wedge-clamped joints. 9777-273-01
+A
+B
+C
+D
+98032-292-01
+3’-0” - 4’-0” 3’-0” - 4’-0”
+NOTICE
+Stack max. 3’-0" on top of one 6’-0" high basic 
+panel! 98032-293-01
+6’-0” 1’-6” - 3’-0”
+98032-294-01
+4’-0” 4’-0” 6” -
+1’-0”
+98032-295-01
+9’-0” 6”-
+1’-0”
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 55
+Formwork height: 
+10’-0" (305 cm)
+Formwork height: 
+10’-6" to 12’-0" (320 to 365 cm)
+Formwork height: 
+12’-0" (365 cm)
+Formwork height: 
+12’-0" (365 cm)
+Formwork height: 
+12’-6" and 13’-0" (381 and 396 cm)
+Formwork height: 
+13’-0" (396 cm)
+98032-336-01
+4’-0” 6’-0”
+98032-337-01
+9’-0” 1’-6” -
+3’-0”
+98032-338-01
+9’-0” 3’-0”
+A Framax S universal waling 1.50m
+B Frami profile connector 5-18cm + Super plate 15.0 98032-339-01 6’-0” 6’-0”
+A
+B
+98032-340-01
+3’-0” 9’-0” 6” -
+1’-0”
+98032-341-01
+9’-0” 4’-0”
+
+56 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Formwork height: 
+13’-6" to 15’-0" (411 to 457 cm)
+Formwork height: 
+14’-6" and 15’-0" (442 and 457 cm)
+Formwork height: 
+15’-0" (457 cm)
+Formwork height: 
+15’-6" and 16’-0" (472 and 487 cm)
+98032-342-01
+9’-0” 3’-0” 1’-6” -
+3’-0”
+98032-343-01
+9’-0” 4’-0” 1’-6” -
+2’-0”
+98032-344-01
+9’-0” 6’-0”
+98032-345-01
+9’-0” 3’-0” 3’-0” 6” -
+1’-0”
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 57
+Formwork height: 
+15’-6" and 16’-0" (472 and 487 cm)
+Formwork height: 
+16’-6" to 18’-0" (503 to 548 cm)
+Formwork height: 
+16’-6" to 18’-0" (503 to 548 cm)
+Formwork height: 
+18’-0" (548 cm)
+98032-346-01
+9’-0” 4’-0” 2’-6” -
+3’-0”
+98032-347-01
+9’-0” 3’-0” 3’-0” 1’-6” -
+3’-0”
+98032-348-01
+9’-0” 6’-0” 1’-6” -
+3’-0”
+98032-349-01
+9’-0” 9’-0”
+
+58 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Note:
+When adding narrow gangs, observe the following 
+rules for vertical stacking of panels:
+Other combinations require correspondingly more connector components.
+The illustrations given here show the most economical 
+solutions for each formwork height.
+Formwork height:
+22-’0" (670 cm)
+Note:
+The accessories shown here must also be used for a 
+formwork height of 21’-0" (640 cm)
+98032-350-01
+9’-0” 9’-0”
+98032-351-01
+9’-0” 9’-0”
+98032-397-01
+9’-0” 4’-0” 9’-0”
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 59
+Formwork height:
+24’-0" (731 cm)
+Formwork height:
+27’-0" (823 cm)
+98032-396-01
+9’-0” 6’-0” 9’-0”
+98032-398-01
+9’-0” 9’-0” 9’-0”
+
+60 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Plumbing accessories
+Plumbing accessories brace the formwork against wind 
+loads and make it easier to plumb and align.
+Note:
+Every gang-form must be supported by at least 2 
+plumbing accessories.
+Max. influence widths of the struts or pipe-braces:
+1) or pipe brace 12'-0"-21'-0" 
+2) or Eurex 60 550
+Values apply to all panel struts in conjunction with the Frami S prop 
+head or the Frami S connection profile.
+These values apply up to wind pressures of 10 psf (0.48 kN/m2) or 
+15 psf (0.72 kN/m2) respectively. The greater wind loads encountered at exposed formwork-ends must be constructionally sustained 
+by additional plumbing accessories (e.g. struts or pipe-braces).
+The number of struts must be determined separately for: 
+- wind pressure above 15 psf (0.72 kN/m2)
+- formwork higher than 27’-0" (8.23 m)
+Sample calculation:
+▪ Formwork height: 27’-0" (8.23 m)
+▪ Width of gang-form: 21’-0" (6.40 m)
+▪ Wind pressure: 10 psf (0.48 kN/m2)
+Result:
+▪ 2 Struts 540 
+(or 2 pipe braces 12'-0"-21'-0") 
+and
+▪ 2 pipe braces 22'-0"-40'-0" 
+(or 2 Eurex 60 550)
+WARNING
+Risk of the formwork tipping over!
+➤Formwork panels must be held stable in 
+every phase of construction work!
+➤Comply with all applicable safety regulations!
+➤If high wind speeds are likely, when work is 
+done for the day, and before prolonged work 
+breaks, always take extra precautions to 
+secure the formwork in place.
+Suitable measures:
+- set up the opposing formwork
+- place the formwork against a wall
+- secure the framework to the ground (e.g. 
+using Frami bracing clips)
+➤The safety pin is only used to roughly adjust 
+the plumbing accessories (struts and pipebraces) and must not be removed or 
+detached while under load.
+For more information (wind loads etc.) see the 
+section headed 'Vertical and horizontal loads' 
+in the 'Doka formwork engineering’ Calculation Guide.
+The rule-of-thumb here is:
+The length of the struts or pipe-braces should be the 
+same as the height of the panel to be supported.
+98032-233-01
+Formwork 
+height
+Plumbing strut/ 
+strut / 
+Pipe brace
+Max. influence width 
+assuming wind pressure of
+10 psf
+(0.48 kN/m2)
+15 psf
+(0.72 kN/m2)
+6’-0" (1.83 m) 260 9’-0" (2.75 m) 6’-0" (1.83 m)
+9’-0" (2.75 m) 260 9’-0" (2.75 m) 6’-0" (1.83 m)
+12’-0" (3.66 m) 340 12’-0" (3.65 m) 9’-0" (2.75 m)
+15’-0" (4.57 m) 540 1) 15’-0" (4.55 m) 10’-0" (3.05 m)
+18’-0" (5.48 m) 540 1) 10’-6" (3.20 m) 6’-9" (2.05 m)
+21’-0" (6.40 m) 340 + 12’-0" (3.65 m) 9’-0" (2.75 m)
+22'-0"-40'-0" 2) 12’-0" (3.65 m) 9’-0" (2.75 m)
+22’-0" (6.70 m) 340 + 12’-0" (3.65 m) 9’-0" (2.75 m)
+22'-0"-40'-0" 2) 12’-0" (3.65 m) 9’-0" (2.75 m)
+24’-0" (7.31 m) 340 + 10’-6" (3.20 m) 6’-9" (2.05 m)
+22'-0"-40'-0" 2) 12’-0" (3.65 m) 9’-0" (2.75 m)
+27’-0" (8.23 m) 540 1) + 12’-0" (3.65 m) 9’-0" (2.75 m)
+22'-0"-40'-0" 2) 12’-0" (3.65 m) 9’-0" (2.75 m)
+Max. anchoring load: 3 kip (13.5 kN)
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 61
+Pre-assembly
+➤Install heads on the plumbing accessory.
+➤Fix the plumbing accessory to the formwork and to 
+the ground (see connection options below for 
+details).
+➤Precision adjustment of the plumbing strut with 
+adjusting nut.
+Fixing to the floor
+➤Anchor the plumbing accessories in such a way as to 
+resist tensile and compressive forces!
+Boreholes in the footplates
+a ... 1" diam. (26 mm)
+b ... 11/16" diam. (18 mm) (suitable for Doka express anchor)
+c ... 1 1/16" diam. (27 mm)
+d ... 13/16" diam. (20 mm) (suitable for Doka express anchor)
+Anchoring the footplate
+The Doka express anchor can be re-used many times 
+over.
+➤Use nail-holes to secure the panels to the ground or 
+the plumbing board.
+▪ The safety pin (A) must be fully inserted 
+into the plumbing accessory and secured 
+in this position by the locking spring (B) .
+▪ The function of the locking spring (B) must 
+be ensured. 
+260 / 340 540
+9767-104
+A
+A
+B
+B
+Plumbing strut 260 Struts 340 / 540 Pipe brace
+(pipe brace shoe)
+A Doka express anchor 16x125mm
+B Doka coil 16mm
+Doka express anchor 16x125mm:
+Concrete strength class: min. C20/25
+cylinder compressive strength of the concrete while 
+under load: fck,cylinder,current = min. 3000 psi (20 N/mm2) 
+(corresp. to B25)
+Follow the directions in the 'Doka express 
+anchor 16x125mm' User Information booklet!
+Required safe working load of alternative 
+anchors:
+▪ Rd ≥ 4.5 kip (20.3 kN)
+▪ Rk ≥ 3.0 kip (13.5 kN)
+Follow the manufacturers' applicable fitting instructions.
+9723-288-01
+b b a
+9762-358-01
+d c
+9777-354-01
+A
+B
+
+62 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Plumbing strut 260
+a ... min. 4’-9" - max. 8’-6" (min. 147 - max. 257 cm)
+α ... approx. 60°
+Max. influence widths of Plumbing strut 260:
+The values given here apply to Plumbing struts 260 with a Strut 
+head EB.
+These values apply up to wind-pressures of 10 psf (0.48 kN/m2) or 
+15 psf (0.72 kN/m2) respectively. The greater wind loads encountered at exposed formwork-ends must be constructionally sustained 
+by additional plumbing accessories (e.g. struts or pipe-braces).
+Fixing the struts to the formwork
+➤Fit the Strut head onto the Plumbing strut.
+➤Pin the Strut head into the holes in the cross profiles (frame profiles).
+Strut 340
+a ... min. 6’-4" - max. 11’-2" (min. 191 - max. 342 cm)
+α ... approx. 60°
+A Plumbing strut 260 IB
+B Strut head EB
+Formwork height
+Max. influence width 
+assuming wind pressure of
+10 psf (0.48 kN/m2) 15 psf (0.72 kN/m2)
+6’-0" (1.83 m) 7’-6" (2.30 m) 5’-0" (1.50 m)
+9’-0" (2.75 m) 5’-0" (1.50 m) 3’-6" (1.05 m)
+Max. anchoring load: 1 kip (4.5 kN) 98032-311-01
+a
+
+A
+B
+98030-379-01
+B
+A
+98032-303-01
+A
+B
+A Plumbing strut 340 IB EF
+B Prop shoe EB
+C Frami S bracing head EB or Frami S connection profile EB 98032-312-01
+a
+
+A
+C
+B
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 63
+Strut 540
+a ... min. 10’-2" - max. 18’-0" (min. 310 - max. 549 cm)
+α ... approx. 60°
+Pipe brace 12’-0"-21’-0"
+a ... min. 12’-0" - max. 21’-0" (min. 366 - max. 640 cm)
+α ... approx. 60°
+A Plumbing strut 540 IB EF
+B Prop shoe EB
+C Frami S bracing head EB or Frami S connection profile EB
+a
+98032-313-01
+
+A
+C
+B
+A Pipe brace 12’-0"-21’-0"
+B Speed bolt 3/4"x4"
+C Speed nut 3/4"
+D Pipe brace shoe
+E Frami S bracing head EB or Frami S connection profile EB 98032-314-01
+a
+
+A
+C
+D
+E
+B
+B C
+
+64 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Pipe brace 22’-0"-40’-0"
+a ... min. 22’-0" - max. 40’-0" (min. 670 - max. 1219 cm)
+b ... min. 6’-4" - max. 11’-2" (min. 191 - max. 342 cm) 
+α ... approx. 60°
+A Pipe brace 22’-0"-40’-0"
+B Speed bolt 3/4"x4"
+C Speed nut 3/4"
+D Pipe brace shoe
+E Frami S bracing head EB or Frami S connection profile EB
+98032-401-01
+a
+
+b
+
+A
+C
+D
+E
+B
+B C
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 65
+Fixing the struts to the formwork
+with Frami S bracing head
+The Frami S bracing head allows bracing to be 
+attached to the frame profile.
+Fixing the Frami S bracing head to Struts 340 / 540 
+(A) 
+➤Attach the Frami S bracing head to the strut with the 
+included bolt and spring cotter.
+Fixing the Frami S bracing head to the Pipe brace 
+(B) 
+➤Attach the Frami S bracing head to the pipe brace 
+using a speed bolt and speed nut.
+Attaching the Frami S bracing head to the frame 
+profile
+1) Place the bracing head onto an empty cross profile.
+2) Slide the bracing head until it is flush with the frame 
+profile.
+The stud-pins will slide into the cross boreholes of 
+the frame profiles.
+3) Push the U-bolt to secure the head in place.
+Possible connection points on vertically and 
+horizontally placed panels
+On a vertically placed panel
+On a horizontally placed panel
+A Strut 340 / 540
+B Pipe brace 12’-0"-21’-0"
+C Speed bolt 3/4"x4"
+D Speed nut 3/4"9777-343-01
+A
+9777-344-01
+B
+C D
+98032-315-05
+1
+2
+3
+98032-315-01
+1 2
+3
+4
+98032-315-05
+1
+98032-315-04
+2
+98032-315-03
+3
+98032-315-02
+4
+
+66 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+with Frami S connection profile
+This connection method is used on column formwork, 
+circular formwork and wherever it is not possible to 
+attach the Frami S bracing head to the frame profile.
+The Connection profile is suitable for use on standard 
+Xlife panels and Xlife universal panels.
+➤Use Frami wedge clamps to fasten the Frami S connection profile in the cross boreholes of the crossprofiles or frame profiles.
+On standard Xlife panels
+On Xlife universal panels
+On the panel joint (stacked horizontally)
+Attaching the struts to the Frami S connection profile
+The connection profile has connection points for the 
+Pipe brace and for the Struts 340 / 540.
+➤Guide the Pipe brace to the appropriate connection 
+point and fix it on with a speed bolt and a speed nut.
+➤If using Struts 340 / 540, attach the Frami S connection profile with a bolt and a spring cotter.
+A Frami S connection profile EB
+B Frami wedge clamp 98032-304-01
+A
+B
+98032-305-01
+A
+B
+A
+B
+98032-306-01
+Strut 340 / 540 Pipe brace
+On standard Xlife panels
+On Xlife universal panels
+On the panel joint (stacked horizontally)
+A Frami S connection profile EB
+B Strut 340 / 540
+C Pipe brace 12’-0"-21’-0" or 22’-0"-40’-0" 98032-304-03
+A
+B
+98032-304-02
+A
+C
+98032-305-02
+A
+B
+98032-305-03
+A
+C
+98032-306-02
+A
+B
+98032-306-03
+A
+C
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 67
+
+68 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Pouring-platforms with single brackets
+The Frami brackets 60 enable you to assemble pouring 
+platforms that can easily be mounted by hand.
+Preconditions for use:
+▪ Only fix the pouring platform onto formwork constructions that are sufficiently stable to transfer the 
+expected loads.
+▪ Also brace the formwork in a windproof manner 
+when erecting it and when it is temporarily 'parked' in 
+the standing position.
+▪ Ensure that the formwork gang has sufficient stiffness.
+▪ Observe all applicable safety rules.
+Frami bracket 60
+The Frami bracket 60 is a 'use-anywhere' bracket for 
+making pouring platforms 
+(platform width 2’-0" (60 cm)).
+Note:
+The scaffold planks and guardrail planks shall meet or 
+exceed any local, state, provincial or national regulations.
+Plank thicknesses for support centers of up to 6’-6" 
+(2.00 m):
+▪ 2 OSHA scaffold planks 2x10 (nominal) or 2x9 
+(rough). Additional woodstrip of similar quality to 
+close the gap in between the 2 planks
+▪ Guardrail, nominal 2x4 1500psi (stress grade) construction grade lumber
+▪ Midrail and toe-board, nominal 1x6 1500psi (stress 
+grade) construction grade lumber
+Fastening the scaffold planks:
+with 3 carriage bolts 3/8-16 x 4 3/4 (cup square screws 
+M 10x120) per bracket (not included with product).
+Fastening the guardrail planks: Use nails
+On upright panel (fixed in the cross profile)
+h ... 3’-7" (110 cm)
+Note:
+DO NOT secure the bracket into the circular hole in the 
+middle of the cross profile.
+98032-232-01
+Permitted service load: 25 psf (120 kg/m²)
+Max. influence width: 6’-0" (1.80 m)
+Complies with the following Standards:
+▪ OSHA 1926, Subpart L
+▪ CAN/CSA S269.2 - 'Access Scaffolding for Construction Purposes' (light-duty scaffolds)
+NOTICE
+The brackets must be secured against accidental lift-out
+NOTICE
+Multi-panel gangs without an opposing formwork and with pouring platforms must be fixed 
+on the ground so as to prevent slippage. 
+A Frami bracket 60
+B Upright panel
+C Spring cotter (anti-liftout guard)
+98032-320-01
+A
+B
+h
+98032-320-02
+C
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 69
+On horizontal panel (fixed in the cross profile)
+On upright or horizontal panel (fixed in the 
+frame profile)
+When the platform is fixed in the frame profile, the formwork does not provide any fall protection.
+➤For this reason, mount a counter railing on the 
+opposing formwork.
+Sideguards on exposed platformends
+On pouring platforms that do not completely encircle 
+the structure, suitable sideguards must be placed 
+across exposed end-of-platform zones.
+Handrail clamp S
+Note:
+The walkway boards and guardrail planks shall meet or 
+exceed any local, state, provincial or national regulations.
+The sideguard consists of:
+▪ 2 Handrail clamps S
+▪ 2 guardrail planks min. 1 1/2" x 3 1/2" (4 x 9 cm), siteprovided
+▪ 1 guardrail plank min. 1 1/2" x 5 1/2" (4 x 14 cm), siteprovided
+How to mount:
+➤Fasten the handrail clamps to the walkway boards of 
+the pouring paltform, using the wedge (clamping 
+range 1" - 1’-5" (2 to 43 cm)).
+➤Secure the guardrail planks to the loops on the handrail clamps with one d10 (28x65) nail per loop.
+A Frami bracket 60
+B Horizontal panel
+D Fastening bolt with linchpin (anti-liftout guard)
+A Frami bracket 60
+B Horizontal panel
+C Spring cotter (anti-liftout guard)
+98032-316-01
+A
+B
+98032-316-02
+D
+98032-317-01
+A
+B
+98032-317-02
+C
+A Handrail clamp S
+B Guardrail plank min. 2x4 (1 1/2" x 3 1/2" (4 x 9 cm)), site-provided
+C Guardrail plank min. 2x6 (1 1/2" x 5 1/2" (4 x 14 cm)), site-provided
+D Frami bracket 60
+Follow the directions in the User Information 
+booklet 'Handrail clamp S'!
+98032-232-02
+A
+D
+B
+B
+C
+
+70 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Opposing guard-rail
+If working platforms are only mounted on one side of 
+the formwork, then guard rails must be mounted on the 
+opposing formwork.
+Note:
+Comply with all national regulations that apply to guardrail planks.
+Xsafe edge protection XP
+α ...15°
+a ... 3’-4" (103 cm)
+If necessary (e.g. for more space when pouring), 
+the railing can be pivoted outward 15°.
+➤Press the locking screw upward on the XP adapters 
+until the spring snaps in place (watch for overlapping 
+of the handrail boards).
+➤Pivot railing outward.
+Locking screw drops down automatically and 
+secures the swivel unit.
+Assembly
+The counter railing can be installed on vertical gangforms as well as on gang-forms positioned horizontally 
+on the ground.
+➤Attach Frami adapter XP to Frami S Xlife panel and 
+secure with wedge. 
+*) Installation on a horizontal Frami S Xlife panel 8'-0"x9'-0” is not 
+possible.
+➤Push the handrail posts XP into the post-holding fixtures of the Frami adapter until the locking mechanism engages.
+➤Hook the handrail boards into place.
+A Handrail post XP 1.20m
+B Frami adapter XP
+C Handrail board (min. 1 1/2 x 3 1/2" (4 x 9 cm))
+NOTICE
+DO NOT mount any handrail boards on the 
+upper handrail bracket!
+D Locking screw
+D
+D Locking screw
+Visually inspect the position of the locking 
+screw.
+Vertical panel: Horizontal panel: *):
+B Frami adapter XP
+Make sure that it is seated correctly and is 
+fully supported.
+D
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 71
+➤Use nails to secure the handrail boards to the handrail posts XP.
+Lifting by crane
+In the case of gang-forms with counter railings 
+from the Xsafe edge protection XP, pay attention to 
+the following:
+▪ When lifting or repositioning, the railing must remain 
+vertical.
+▪ Elastic deformation of the railing can occur, since the 
+4-part chain rests against the handrail boards while 
+repositioning.
+▪ DO NOT move the 4-part chain above the handrail 
+board while lifting, moving or repositioning.
+Make sure that the 4-part chain is positioned correctly:
+Structural design
+a ... max. span 4'-11" (150 cm)
+b ... max. cantilever 1'-7" (50 cm)
+A Handrail post XP 1.20m
+C Handrail board
+E Nail d10 (28x65)
+G Doka 4-part chain
+H Frami lifting hook
+▪ Set down with the sheeting side 
+down.
+▪ Lift up from this position
+▪ Set down with the sheeting side 
+up (e.g. to clean the plywood)
+▪ Lift from the cleaning position
+▪ Move the upright gang-form
+A Sheeting side
+
+72 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Lifting by crane
+Safe crane-handling of Frami is made possible by the 
+Doka 4-part chain 3.20m and the Frami lifting hook. The 
+lifting hook locks automatically after being hung into 
+place.
+Doka 4-part chain 3.20m
+➤Attach the Doka 4-part chain 3.20m to the Frami lifting hooks.
+➤Hang the remaining chain-lengths back in place.
+Frami lifting hook
+Securing the lifting hooks against slipping 
+sideways
+Perm. load-bearing capacity (as 2-part chain):
+Up to spread-angle β of 30°: 5,200 lbs (2,400 kg).
+Follow the directions in the Operating Instructions!
+Permitted working load limit:
+▪ Sling angle β to 30°:
+1100 lbs (500 kg) per Frami lifting hook
+Practical area of formwork that can be lifted using 2 
+lifting hooks: approx. 270 sq. ft. (25 m2)
+▪ Sling angle β to 7.5°:
+1650 lbs (750 kg) per Frami lifting hook 
+Practical area of formwork that can be lifted using 2 
+lifting hooks: approx. 400 sq. ft. (37.5 m2)
+Frami lifting hooks with a 1100 lbs (500 kg) rated 
+working load limit also meet the requirements for a 
+working load limit of 1650 lbs (750 kg) at a sling angle 
+β≤ 7.5°.
+Follow the directions in the Operating Instructions!
+NOTICE
+Position the lifting hooks so that they cannot 
+slip sideways.
+▪ over inter-panel joints
+▪ over cross profiles (single panels incorporated in the horizontal)
+▪ in corner-tie pockets (e.g. gangs with only 
+two panels joined together longside vertically)
+▪ or secure with bolts
+Frami S Xlife panel Frami S Xlife universal panel
+A Frami lifting hook
+B Corner-tie pocket
+C Hexagon bolt DIN 933 M18x50 8.8 galv.
+D Hexagon nut DIN 934 M18 8 galv. 9231-207-01
+B
+A
+9231-206-02
+A
+C D
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 73
+Position of the lifting hooks
+Note:
+The positions of the lifting hooks as shown here also 
+apply for gangs incorporating vertically stacked panels.
+Single panel:
+Gang-form - Two panels longside vertical:
+Gang-form - Three (or more) panels longside vertical:
+Gang-form - Panel longside horizontal (vertically 
+stacked):
+Panel width of up to 2'-0" Panel width of over 2'-0"
+B Corner-tie pocket
+Panel 8'-0"x9'-0"
+Variant 1: Variant 2:
+B Corner-tie pocket
+B
+
+B
+β
+B
+ 
+B B
+E Panel joint
+F Cross profile
+E
+
+E
+
+F F
+
+74 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Transporting, stacking and storing
+Bundling the panels
+1) Place sleepers (W x H approx. 4" x 4" (10 x 10 cm)) 
+under the cross profile.
+2) Strap the sleepers (hardwood blocking) and the 
+bottom panel together with metal banding.
+3) Strap the whole stack together tightly with metal 
+banding.
+Transporting the panels
+Dokamatic lifting strap 13.00m
+The Lifting strap 13.00m is a practical tool for offloading and loading trucks, and for lifting and setting 
+down stacks of panels.
+Doka 4-part chain 3.20m
+The Doka 4-part chain 3.20m is a multi-functional slinging means:
+▪ used with the integrated eye-hooks for hoisting 
+formwork, platforms and multi-trip packaging containers
+▪ used in conjunction with Frami transport hook for 
+hoisting stacks of panels and individual panels
+The Doka 4-part chain 3.20m can be adjusted to the 
+center-of-gravity position by shortening the lengths of 
+the individual chains.
+Perm. load:
+CAUTION
+➤Stack max. 10 panels on top of one another 
+(results in a stack height, incl. sleepers, of 
+approx. 3’-4" (100 cm)).
+With closely stacked bundels of panels:
+➤lever up the bundle (e.g. with a piece of 
+dimensional lumber (D) ), to make a space 
+for threading in the lifting equipment.
+Caution!
+When doing this, always make sure that the 
+bundle of panels remains stable!
+98032-318-01
+98032-319-01
+WARNING
+➤The Lifting straps 13.00 m may only be used 
+as shown here if there is no risk of the straps 
+sliding towards one another, or of the load 
+being displaced.
+Perm. load: 
+4,400 lbs (2,000 kg) / Dokamatic lifting strap 13.00m
+Follow the directions in the Operating Instructions!
+Spread-angle β
+0° 0°-30° 30°-45° 45°-60°
+Using 1 chain 3,000 lbs
+(1,400 kg) ---
+Using 2 chains - 5,200 lbs
+(2,400 kg)
+4,400 lbs
+(2,000 kg)
+3,000 lbs
+(1,400 kg)
+Using all 4 chains - 7,900 lbs
+(3,600 kg)
+6,600 lbs
+(3,000 kg)
+4,600 lbs
+(2,120 kg)
+Follow the directions in the Operating Instructions!
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 75
+Frami transport hook with Doka 4-part chain 
+3.20m
+Close-up of Frami transport hook
+The Frami transport hook plus Doka 4-part chain 3.20m 
+are used for:
+▪ Hoisting bundled stacks of panels
+▪ Lifting panels off the stack
+▪ Handling horizontal (flat) multi-panel gangs
+A Frami transport hook
+B Doka 4-part chain 3.20m
+C Stacking tape
+D Strapping tape
+Permitted working load limit:
+1000 lbs (450 kg) per Frami transport hook
+Frami transport hooks manufactured until 2015, with a 
+rated working load limit of 550 lbs (250 kg), are also 
+capable of carrying 1000 lbs (450 kg).
+Follow the directions in the Operating Instructions!
+Hoisting bundled stacks of panels Lifting panels off the stack
+92819-203-01
+A
+B
+D
+B
+A
+C
+98032-321-01 98032-322-01
+B
+D
+A
+Handling horizontal (flat) multi-panel gangs
+Dimension 'b' 
+(Width of gang-form)
+Max. number of panels 
+across the width 
+of the gang-form
+up to 6’-0" no restriction
+more than 6’-0" max. 3 panels
+98032-290-01
+b
+
+76 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Lifting panels upright / turning panels 
+over
+➤Use Frami transport hooks to lay the framed panel 
+flat on squared timbers 8" x 8" (20 x 20 cm).
+➤Position the Frami lifting hooks. Lift the framed panel 
+upright with Frami lifting hooks and, if applicable, 
+lay it flat with the sheeting side down.
+A Frami transport hook
+B Doka 4-part chain 3.20m
+C Squared timber 8" x 8" (20 x 20 cm)
+WARNING
+Using Frami transport hooks to lift framed panels upright or turn them over is prohibited!
+➤Use Frami lifting hooks!
+B Doka 4-part chain 3.20m
+C Squared timber 8" x 8" (20 x 20 cm)
+D Frami lifting hook
+Follow the directions in the Operating Instructions!
+98032-404-01
+C
+A
+B
+9 -2 -01 8030 85
+B
+A
+98032-405-01
+B
+D
+C
+B
+D
+98030-421-01
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 77
+Doka skeleton transport box 
+1.70x0.80m
+Storage and transport devices for small items.
+To make the Doka skeleton transport box easier to load 
+and unload, one of its sidewalls can be opened.
+Using Doka skeleton transport boxes 
+1.70x0.80m as storage units
+Max. n° of units on top of one another
+Using Doka skeleton transport boxes 
+1.70x0.80m as transport devices
+Lifting by crane
+Shifting boxes with the forklift or pallet stacking 
+truck
+The forks can be inserted under either the broadside or 
+the narrowside of the containers.
+Doka multi-trip transport box
+Storage and transport device for small items.
+Doka multi-trip transport box 1.20x0.80m
+Permitted load-bearing capacity: 700 kg (1540 lbs)
+Permitted imposed stacking load: 3150 kg (6950 lbs)
+Outdoors (on the site) Indoors
+Floor gradient up to 3 % Floor gradient up to 1 %
+25
+It is not allowed to stack empty 
+pallets 
+on top of one another!
+NOTICE
+Stacked multi-trip boxes or pallets must have 
+the heaviest boxes at the bottom and the lightest at the top.
+NOTICE
+▪ Multi-trip packaging items may only be lifted 
+one at a time.
+▪ Only lift the boxes when their sidewalls are 
+closed!
+▪ Use a suitable lifting tackle.
+- e.g. Doka 4-part chain 3.20m
+- Do not exceed the safe working load 
+limit of the lifting tackle
+▪ Sling angle β max. 30°!
+Permitted load-bearing capacity: 1500 kg (3300 lbs)
+Permitted imposed stacking load: 7850 kg (17300 lbs)
+9234-203-01
+
+78 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Different items in the Doka multi-trip transport box can 
+be kept separate with the Multi-trip transport box partitions 1.20m or 0.80m.
+Possible ways of dividing the box
+Doka multi-trip transport box 
+1.20x0.80mx0.41m
+Using Doka multi-trip transport boxes as 
+storage units
+Max. n° of units on top of one another
+Using Doka multi-trip transport boxes as 
+transport devices
+Lifting by crane
+Shifting boxes with the forklift or pallet stacking 
+truck
+The forks can be inserted under either the broadside or 
+the narrowside of the containers.
+A Slide-bolt for fixing the partition
+Multi-trip transport 
+box partition
+in the longitudinal 
+direction
+in the transverse 
+direction
+1.20m max. 3 partitions -
+0.80m - max. 3 partitions
+Permitted load-bearing capacity: 750 kg (1650 lbs)
+Permitted imposed stacking load: 7200 kg (15870 lbs)
+Outdoors (on the site) Indoors
+Floor gradient up to 3 % Floor gradient up to 1 %
+Doka multi-trip transport box Doka multi-trip transport box
+1.20x0.80m 1.20x0.80x0.41m 1.20x0.80m 1.20x0.80x0.41m
+3 5 6 10
+It is not allowed to stack empty 
+pallets on top of one another!
+NOTICE
+Stacked multi-trip boxes or pallets must have 
+the heaviest boxes at the bottom and the lightest at the top. 9206-204-01
+A
+9206-204-02 9206-204-03
+NOTICE
+▪ Multi-trip packaging items may only be lifted 
+one at a time.
+▪ Use a suitable lifting tackle.
+- e.g. Doka 4-part chain 3.20m
+- Do not exceed the safe working load 
+limit of the lifting tackle
+▪ Sling angle β max. 30°!
+9206-202-01
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 79
+Doka stacking pallet 1.55x0.85m and 
+1.20x0.80m
+Storage and transport devices for long items.
+Using Doka stacking pallets as storage units
+Max. number of units on top of one another
+Using Doka stacking pallets as transport 
+devices
+Lifting by crane
+Shifting boxes with the forklift or pallet stacking 
+truck
+Permitted load-bearing capacity: 1100 kg (2420 lbs)
+Permitted imposed stacking load: 5900 kg (13000 lbs)
+Outdoors (on the site) Indoors
+Floor gradient up to 3% Floor gradient up to 1%
+26
+Do not stack empty pallets on top 
+of one another!
+NOTICE
+▪ The heaviest multi-trip boxes or pallets in 
+the stack must be at the bottom and the 
+lightest at the top.
+▪ Do not attach caster wheels to the multi-trip 
+box or pallet at the very bottom of the stack.
+▪ For multi-trip boxes or pallets with caster 
+wheels, use the fixing brake to prevent 
+movement.
+NOTICE
+▪ Multi-trip packaging items may only be lifted 
+one at a time.
+▪ Use suitable lifting chains:
+- e.g. Doka 4-part chain 3.20m
+- Do not exceed the permitted working 
+load limit of the lifting chains.
+▪ Load the items centrically.
+▪ Fasten the load to the stacking pallet so that 
+it cannot slide or tip out (e.g. with strapping 
+tape or lashing strap).
+▪ Sling angle β max. 30°!
+a
+Doka stacking pallet 1.55x0.85m max. 4.5 m
+Doka stacking pallet 1.20x0.80m max. 3.0 m
+NOTICE
+▪ Load the items centrically.
+▪ Fasten the load to the stacking pallet so that 
+it cannot slide or tip out (e.g. with strapping 
+tape or lashing strap).
+92815-2 -01 24
+a
+==
+
+80 999803214 - 01/2026
+Wall formwork User Information Framed formwork Frami S Xlife
+Doka accessory box
+Storage and transport devices for small items.
+Using Doka accessory boxes as storage units
+Max. n° of units on top of one another
+Using Doka accessory boxes as transport 
+devices
+Lifting by crane
+Shifting boxes with the forklift or pallet stacking 
+truck
+The forks can be inserted under either the broadside or 
+the narrowside of the containers.
+Permitted load-bearing capacity: 1000 kg (2200 lbs)
+Permitted imposed stacking load: 5530 kg (12190 lbs)
+Outdoors (on the site) Indoors
+Floor gradient up to 3% Floor gradient up to 1%
+36
+Do not stack empty pallets on top 
+of one another!
+NOTICE
+▪ The heaviest multi-trip boxes or pallets in 
+the stack must be at the bottom and the 
+lightest at the top.
+▪ Do not attach caster wheels to the multi-trip 
+box or pallet at the very bottom of the stack.
+▪ For multi-trip boxes or pallets with caster 
+wheels, use the fixing brake to prevent 
+movement.
+NOTICE
+▪ Multi-trip packaging items may only be lifted 
+one at a time.
+▪ Use a suitable lifting tackle.
+- e.g. Doka 4-part chain 3.20m
+- Do not exceed the safe working load 
+limit of the lifting tackle
+▪ When lifting stacking pallets to which Bolton castor sets B have been attached, you 
+must also follow the directions in the ‘Bolton castor set B’ User Information booklet!
+▪ Sling angle β max. 30°!
+92816-206-01
+
+User Information Framed formwork Frami S Xlife Wall formwork
+999803214 - 01/2026 81
+Universal caster wheel for transport 
+pallet
+Universal caster wheels for transport pallet turn the 
+multi-trip transport box into a fast and maneuverable 
+transport trolley.
+▪ Four casters are required per multi-trip transport box.
+▪ Compatible multi-trip transport box:
+- Doka stacking pallets (all sizes)
+- Doka multi-trip transport box 1.20x0.80m
+- Doka skeleton transport box 1.70x0.80m
+- DokaXdek panel pallets (all sizes)
+- Superdek beam pallet 1.22x1.10m
+Bolt-on caster set B
+The Bolt-on castor set B turns the multi-trip packaging 
+unit into a fast and maneuverable transport trolley.
+▪ Suitable for drive-through access openings > 90 cm.
+▪ Compatible multi-trip transport box:
+- Doka accessory box
+- Doka stacking pallets (all sizes)
+- Protective fence Z pallets
+Refer to the 'Universal Caster Wheel for 
+Transport Pallet' user information.
+Follow the directions in the 'Bolt-on castor 
+set B' User Information booklet!
+
+82 999803214 - 01/2026
+Column formwork User Information Framed formwork Frami S Xlife
+Column formwork
+There are several different ways of using Frami framed 
+formwork to make column formworks:
+▪ With Xlife universal panels
+- Flexibly adapts to column cross-sections of up to 
+32" x 32" (81 x 81 cm) in 2" (5.1 cm) increments
+▪ Combination of Xlife universal panels and Xlife 
+standard panels
+- Highly economical solution for certain column 
+cross-sections
+▪ With Xlife panels and outside corners
+- for dimensions of 6" (15.2 cm), 12" (30.5 cm), 
+18" (45.7 cm) and 24" (61 cm)
+Permitted fresh-concrete pressure: 1650 psf (80 
+kN/m2)
+NOTICE
+Fillers are generally not allowed in the column 
+formwork.
+98032-201-02
+
+User Information Framed formwork Frami S Xlife Column formwork
+999803214 - 01/2026 83
+Design of column formwork
+with Xlife universal panels
+The practical 2" (5.1 cm) hole-grid is ideal for forming 
+columns. Cross-sections of up to 32" x 32" (81 x 
+81 cm). By combining panels with heights of 9’-0", 6’-
+0", 4’-0", 3’-0" and 2’-0", an incremental height grid of 
+1’-0" (30.5 cm) can be achieved.
+Possible cross-sections in a 2" (5.1 cm) incrementgrid
+Example: 16" x 30" (40.6 x 76.2 cm) column
+Note:
+Close off unneeded grid holes in the form-facing of the 
+universal panels with Frami plugs.
+NOTICE
+▪ To achieve exact plumbing & aligning of the 
+column formwork, the best arrangement of 
+the panel struts is as illustrated here.
+▪ Always attach panel struts to free-standing 
+formwork halves to prevent them from falling over.
+▪ To obtain the highest possible dimensional 
+accuracy, the panels must be pushed apart 
+(i.e. towards the outside) while being 
+assembled.
+98032-325-01
+A Frami S Xlife universal panel
+B Frami universal fixing bolt 5-12cm
+C Super-plate 15.0
+D Frami S frontal triangular ledge 3/4"
+Frami universal fixing bolt:
+Permitted tensile load:
+3.51 kip (15.6 kN), when used in the Xlife universal 
+panel
+98032-326-01
+A B
+C
+D
+
+84 999803214 - 01/2026
+Column formwork User Information Framed formwork Frami S Xlife
+Materials schedule:
+Table gives number of items needed
+A 2'-0" high Xlife universal panel as the topmost panel requires only 
+one Universal fixing bolt 5-12cm + Super-plate at each corner of the 
+column.Formwork height
+(H) 
+Xlife universal panels (A) 
+Frami clamps (B) 
+Universal fixing 
+bolts (C) 
+Super-plates 15.0
+(D) 
+9’-0" 6’-0" 4’-0" 3’-0" 2’-0"
+9’-0" (2.74 m) 4 24 24
+10’-0" (3.05 m) 4 4 8 28 28
+11’-0" (3.35 m) 4 4 8 28 28
+12’-0" (3.65 m) 4 4 8 32 32
+13’-0" (3.96 m) 4 4 8 36 36
+14’-0" (4.26 m) 4 4 4 16 36 36
+15’-0" (4.57 m) 4 4 8 40 40
+16’-0" (4.87 m) 4 4 4 16 44 44
+17’-0" (5.18 m) 4 4 4 16 44 44
+18’-0" (5.48 m) 8 8 48 48 98032-327-01
+H
+A
+B
+C D
+
+User Information Framed formwork Frami S Xlife Column formwork
+999803214 - 01/2026 85
+with Xlife universal panels and Xlife 
+standard panels
+Certain cross-sections of column can be formed highly 
+economically by combining Xlife universal panels and 
+standard Xlife panels.
+Possible cross-sections:
+a ... up to 28" (71 cm), in 2" (5.1 cm) increments
+Example: 16" x 24" (40.6 x 61 cm) column
+Materials schedule:
+Table gives number of items needed
+A Frami S Xlife universal panel
+B Frami S Xlife panel (max. 2’-0")
+C Frami universal fixing bolt 5-12cm
+D Super-plate 15.0
+98032-298-01
+B
+A
+D
+C
+a
+98032-299-01
+H
+B
+A
+C
+D E
+Formwork height
+(H) 
+Xlife universal panels
+(A) Xlife panels (B) 
+9’-0" 6’-0" 4’-0" 3’-0" 9’-0" 6’-0" 4’-0" 3’-0"
+3’-0" (0.91 m) 2 2
+4’-0" (1.22 m) 2 2
+6’-0" (1.83 m) 2 2
+7’-0" (2.13 m) 2 2 2 2
+8’-0" (2.44 m) 4 4
+9’-0" (2.74 m) 2 2
+10’-0" (3.05 m) 2 2 2 2
+11’-0" (3.35 m) 4 2 4 2
+12’-0" (3.65 m) 2 2 2 2
+13’-0" (3.96 m) 2 2 2 2
+14’-0" (4.26 m) 2 4 2 4
+15’-0" (4.57 m) 2 2 2 2
+16’-0" (4.87 m) 2 2 2 2 2 2
+17’-0" (5.18 m) 2 4 2 4
+18’-0" (5.48 m) 4 4
+Formwork height (H) 
+Frami 
+clamp
+(C) 
+Frami universal fixing bolt 
+5-12cm (D) 
+Super-plate 
+15.0 (E) 
+3’-0" (0.91 m) 8 8
+4’-0" (1.22 m) 12 12
+6’-0" (1.83 m) 16 16
+7’-0" (2.13 m) 8 20 20
+8’-0" (2.44 m) 8 24 24
+9’-0" (2.74 m) 24 24
+10’-0" (3.05 m) 8 28 28
+11’-0" (3.35 m) 16 32 32
+12’-0" (3.65 m) 8 32 32
+13’-0" (3.96 m) 8 36 36
+14’-0" (4.26 m) 16 40 40
+15’-0" (4.57 m) 8 40 40
+16’-0" (4.87 m) 16 44 44
+17’-0" (5.18 m) 16 48 48
+18’-0" (5.48 m) 8 48 48
+
+86 999803214 - 01/2026
+Column formwork User Information Framed formwork Frami S Xlife
+with outside corners and Xlife panels
+Column dimensions of 6" (15.2 cm), 12" (30.5 cm), 
+18" (45.7 cm) and 24" (61 cm) can also be formed with 
+outside corners and Xlife panels.
+Example: 18" x 18" (45.7 x 45.7 cm) column
+Materials schedule:
+Table shows number of items needed
+1) For the 24" (61 cm) version, Frami clips are also required in the 
+Frami outside corner.
+with outside corners and Xlife 
+universal panels
+Column dimensions of 36" (91.5 cm) can also be 
+formed with outside corners and Xlife universal panels.
+Materials schedule:
+Example: Outside corners 9’-0" with Xlife universal panels 3’-0"x9’-0"
+Table gives number of items needed
+A Frami S Xlife panel (max. 2’-0")
+B Frami S outside corner
+C Frami clamp
+D Frami S frontal triangular ledge 3/4"
+up to 18" (45.7 cm) 24" (61 cm)
+Example: Outside corners 9'-0" 
+with Xlife panel 1'-6"x9'-0"
+Example: Outside corners 9'-0" 
+with Xlife panel 2'-0"x9'-0" 
+and extra Frami clips 1)
+Panel height (H) 
+Xlife panel (A) Outside corners (B) 
+Frami clamp (C) Frami clip 1)
+9'-0" 6'-0" 4'-0" 3'-0" 9'-0" 6'-0" 4'-0" 3'-0"
+3'-0" 4 4 16 8
+4'-0" 4 4 24 8
+6'-0" 4 4 32 16
+9'-0" 4 4 48 16
+98032-300-01
+A
+B
+C
+D
+98032-300-02
+H
+98032-301-01
+H
+A Frami S Xlife universal panel
+B Frami S outside corner
+C Frami clamp
+D Frami clip
+E Frami S frontal triangular ledge 3/4" Panel height (H) 
+Xlife universal panels
+(A) Outside corners (B) 
+Frami clamps (C) 
+Frami clips (D) 
+9’-0" 6’-0" 4’-0" 3’-0" 9’-0" 6’-0" 4’-0" 3’-0"
+3’-0" 4 4 16 16
+4’-0" 4 4 24 16
+6’-0" 4 4 32 24
+9’-0" 4 4 48 32
+98032-302-01
+A
+B
+C
+E
+D
+98032-302-02
+H
+
+User Information Framed formwork Frami S Xlife Column formwork
+999803214 - 01/2026 87
+with column hinge and Xlife panels
+The Frami S column hinge makes for easy opening 
+and closing of the column formwork. This does away 
+with time-consuming assembly and dismantling work.
+In conjunction with Xlife panels and outside corners, 
+the column hinges make it possible to form column 
+dimensions of 6" (15.2 cm), 12" (30.5 cm), 18" 
+(45.7 cm) and 24" (61 cm).
+Example: 18" x 18" (45.7 x 45.7 cm) column
+Materials schedule:
+Table gives number of items needed
+A Frami S Xlife panel (max. 2’-0")
+B Frami S outside corner
+C Frami clamp
+D Frami S column hinge
+E Hexagon bolt DIN 933 M18x50 8.8 galv.+ 
+Hexagon nut DIN 934 M18 8 galv.
+98032-328-01
+D
+E
+A
+B
+C
+Example with
+Xlife panel 1’-6"x9’-0"
+Example with
+Xlife panel 2’-0"x9’-0"
+NOTICE
+▪ For 24" (61 cm) wide columns, 4 Frami clips 
+for every 9’-0" (2.74 m) of column height are 
+also required in the Frami outside corner. 
+▪ For 24" (61 cm) wide columns, 4 extra 
+screws are also required in the Frami S column hinge for every 9’-0" (2.74 m) of column height. 
+Panel 
+height
+(H) 
+Xlife panels (A) Outside corners (B) 
+9’-0" 6’-0" 4’-0" 3’-0" 9’-0" 6’-0" 4’-0" 3’-0"
+3’-0" 4 3
+4’-0" 4 3
+6’-0" 4 3
+9’-0" 4 3
+Panel 
+height (H) 
+Column hinge (D) Hexagon bolt + 
+hexagon nut (E) 
+Frami clamp
+6’-0" 4’-0" 3’-0" (C) 
+3’-0" 1 6 12
+4’-0" 1 8 18
+6’-0" 1 12 24
+9’-0" 1 1 18 36 98032-329-01
+H
+H
+98032-330-01
+
+88 999803214 - 01/2026
+Column formwork User Information Framed formwork Frami S Xlife
+Pouring platform with Frami bracket 60
+Note:
+Where the two floor planking units meet, a board must 
+be screwed onto the underside.
+For more information on constructing pouring platforms, see Pouring-platforms with single brackets.
+A Frami bracket 60 (walkway boards and guardrail planks provided 
+at site)
+B Handrail clamp S (guardrail planks provided at site)
+C Board for screwing the floor planking onto 98032-201-01
+A
+B
+C
+
+User Information Framed formwork Frami S Xlife Column formwork
+999803214 - 01/2026 89
+Lifting by crane
+Frami lifting hook
+Position of the lifting hooks
+Before repositioning the formwork, take into account 
+the centre-of-gravity position of the formwork half.
+▪ Choose a suitable position for the lifting hooks.
+▪ Adjust the lifting chain by shortening one of the 
+lengths of chain.
+Securing the lifting hooks against 
+slipping sideways
+Use bolts to secure the lifting hooks so that they 
+cannot slide from side to side:
+1) Insert hexagon bolts M18 into the cross boreholes 
+of the frame profile and secure them with hexagon 
+nuts M18.
+a ... 152 mm (6")
+The position of the pairs of bolts depends on the 
+center-of-gravity position.
+2) Place the lifting hooks on the frame profile, between 
+the two bolts.
+β ... max. 15°
+Follow the additional directions in the Operating Instructions!
+C Hexagon bolt DIN 933 M18x50 8.8 galv.
+D Hexagon nut DIN 934 M18 8 galv.
+C Hexagon bolt DIN 933 M18x50 8.8 galv.
+D Hexagon nut DIN 934 M18 8 galv. 9231-204-03
+C
+D
+C
+9231-204-02
+D
+a
+a
+C D
+9231-204-01
+
+C D
+
+90 999803214 - 01/2026
+Footing and grade beam formwork User Information Framed formwork Frami S Xlife
+Footing and grade beam formwork
+The Frami panels can also be used for footings and 
+grade beams.
+This is particularly advantageous where it is intended to 
+continue forming (i.e. the walls) using the same panels. 
+Footings and grade beams can quickly be formed with 
+any of the Frami panels, with the panels either upright 
+or horizontal. Frami clamps, and a blow with the hammer, are all it takes to join the panels. Length adjustments and corners are solved just as simply as in 'normal" walls. A range of practical accessories makes the 
+work very much easier.
+98032-352-01
+
+User Information Framed formwork Frami S Xlife Footing and grade beam formwork
+999803214 - 01/2026 91
+Tying horizontal Xlife panels
+Top tie
+with Frami S top yokes and Frami clips
+▪ Tie rod is held above panel (not in the concrete)
+Number of ties needed:
+*) Two ties are needed in both the first and last panel. 
+Possible wall thicknesses:
+*) join these top yokes with 2 Frami clips.
+Special cases for wall thicknesses of 33" and 34":
+A Frami S top yoke 4"-32"
+B Frami clip
+Frami S top yoke 4"-32":
+Permitted load-bearing capacity: 1.12 kip (5.0 kN)
+Frami clip:
+Permitted tensile force: 2.245 kip (10.0 kN)
+Permitted shear force: 1.12 kip (5.0 kN)
+Permitted moment: 0.15 kip-ft (0.20 kNm)
+Xlife panel (horizontal) Number of ties
+3'-0" 1 *)
+4'-0" 1 *)
+6'-0" 2
+9'-0" 2
+Wall thicknesses Increments
+Number of Frami S 
+top yokes
+4"- 32" (10 - 81 cm) 2" (5.1 cm) 1 per tie
+33"- 47" (83.5 - 119 cm) 1" (2.5 cm) 2 per tie *)
+47 1/2" - 64 1/2" (120.2 - 163.2 cm) 1" (2.5 cm) 2 per tie *)
+98032-372-01 98032-372-02
+A
+B
+Wall thickness How to fix the top yokes
+33" Bolt to both sides
+34" 1 bolt, 1 Frami clip
+A Frami S top yoke 4"-32"
+C Speed bolt 5/8 x 1 3/4" (M16x45) 98032-392-02
+98032-392-01
+A
+C
+
+92 999803214 - 01/2026
+Footing and grade beam formwork User Information Framed formwork Frami S Xlife
+Bottom tie
+with Doka perforated tape and Frami 
+foundation clamps
+▪ Tie is held beneath the panel
+▪ Wall thicknesses: in 2" (5 cm) increments
+Required numbers of Doka perforated tapes:
+*) Two pieces of Doka perforated tape are needed in the first and in 
+the last panel. 
+Doka perforated tape 50x2.0 mm 25 m
+a ... 11/16" (18 mm) 
+b ... 2" (5 cm)
+Z ... Length of tape cut off roll: Wall thickness + 15 3/4" (40 cm)
+with Frami bracing clips and Doka Express 
+anchors 16x125mm
+▪ The form tie is not in the concrete
+C Frami foundation clamp
+D Doka perforated tape (lost anchoring component)
+Frami foundation clamp:
+Permitted load-bearing capacity: 1.795 kip (8.0 kN) Formwork height Xlife panel (horizontal) N° of items Doka perforated 
+Position
+up to 2’-6" 
+(76 cm)
+3'-0" 1 *) Right next to the panel joint 
+(1', 30 cm) 4'-0"
+6'-0" 2
+9'-0" 2 Each 2'-0" (61 cm) from the 
+panel joint
+up to 3’-0" 
+(91 cm)
+3'-0" 1 *)
+Right next to the panel joint 
+(1', 30 cm)) 4'-0" 2 6'-0"
+9'-0" 3
+2 pieces of tape right next to the panel 
+joint and 1 tape 4’-0" (122 cm) from the 
+panel joint
+98032-372-01 98032-372-03
+C
+D
+NOTICE
+Use Frami bracing clips only on foundation 
+slabs and concrete floor-slabs.
+E Frami bracing clip
+F Doka express anchor 16x125mm + Doka coil 16mm
+Frami bracing clip with express anchor
+Concrete strength class: min. C20/25
+Permitted load-bearing capacity for cylinder compressive strength fck,cylinder,current of the cement during loading:
+▪ 1200 psi (8 N/mm2): 3.6 kip (16 kN)
+▪ 2400 psi (16 N/mm2): 4.6 kip (20 kN)
+Required concrete thickness: min. 8" (20 cm)
+Required distance from edge: min. 6" (15 cm)
+9731-224-01
+ab
+b
+Z
+98032-373-01 98032-373-02
+C
+D
+
+User Information Framed formwork Frami S Xlife Footing and grade beam formwork
+999803214 - 01/2026 93
+Required numbers of Frami bracing clips:
+*) Two Frami bracing clips are needed in the first panel, and two in the 
+last panel. 
+Practical example
+Xlife panel 3’-0"x3’-0"
+Xlife panel 2’-0"x9’-0"
+Xlife panel 3’-0"x9’-0"
+with Frami bracing clips and Doka Express 
+anchors 16x125mm
+Xlife panel 3’-0"x9’-0"
+Cylinder compressive strength fck,cylinder,current of the foundation plate during 
+loading 
+Formwork heightXlife panel (horizontal)N° of items Frami bracing clip
+Position
+min. 1200 psi 
+(8 N/mm2)
+to 
+2’-6" 
+(76 cm)
+3'-0" 1 *) Right next to the panel 
+joint 4'-0"
+6'-0" 2
+9'-0" 2
+Each 2'-0" (61 cm) from 
+the 
+panel joint
+up to 3’-
+0" 
+(91 cm)
+3'-0" 1 *) Right next to the panel 
+joint 4'-0"
+6'-0" 2
+9'-0" 3
+2 of them each 15 3/4" 
+(40 cm) from the panel 
+joint, 1 of them in the 
+middle
+min. 2400 psi 
+(16 N/mm2)
+up to 3’-
+0" 
+(91 cm)
+3'-0" 1 *) Right next to the panel 
+4'-0" joint
+6'-0"
+2
+Each 2'-0" (61 cm) from 
+the 
+panel joint 9'-0"
+98032-378-01
+98032-378-02
+98032-379-01
+98032-380-01
+98032-381-01
+
+94 999803214 - 01/2026
+Footing and grade beam formwork User Information Framed formwork Frami S Xlife
+Tying upright Xlife panels
+Top tie
+with Frami S top yokes and Frami clips
+Number of ties needed:
+*) Two ties are needed in both the first and last panel. 
+For more information, see Tying horizontal Xlife panels.
+with Frami tie-holder bracket and Taper tie 
+3/4" to 1" & 5/8" [15.0] ends
+▪ Tie-rod is held above panel (not in the concrete)
+Required numbers of Frami tie-holder brackets:
+Xlife panel (vertical)N° of items Ties
+Position
+3'-0" 1 *) Right next to the panel joint 4'-0"
+98032-374-01
+A Frami tie-holder bracket
+B Taper tie 3/4" to 1" & 5/8" [15.0] ends
+C Super-plate 15.0
+D Wooden spacer
+Xlife panel
+(upright)
+Number and position of
+Frami tie-holder brackets
+3’-0" Over every panel joint 4’-0"
+98032-375-01
+98032-375-02
+A
+C D
+B
+
+User Information Framed formwork Frami S Xlife Footing and grade beam formwork
+999803214 - 01/2026 95
+Bottom tie
+with Taper tie 3/4" to 1" & 5/8" [15.0] ends
+Required number of form-ties:
+with Doka perforated tape and Frami 
+foundation clamps
+Max. pour heights:
+Required numbers of Doka perforated tapes:
+For more information, see Tying horizontal Xlife panels.
+A Super-plate 15.0
+B Taper tie 3/4" to 1" & 5/8" [15.0] ends
+Xlife panel
+(upright) Number and position of ties
+3’-0" At every panel joint 4’-0"
+98032-375-01
+98032-375-03
+A
+B
+Panel width Max. pour height
+3'-0" 3’-0" (90 cm)
+2'-6" 3’-6" (106 cm)
+2'-0" 4’-0" (122 cm)
+Xlife panel 
+(vertical)
+Number and position 
+Doka perforated tape
+3'-0" Over every panel joint 4'-0"
+98032-374-01
+
+96 999803214 - 01/2026
+Footing and grade beam formwork User Information Framed formwork Frami S Xlife
+with Frami bracing clips and Doka Express 
+anchors 16x125mm
+Max. pour heights:
+Required numbers of Frami bracing clips:
+For more information, see Tying horizontal Xlife panels.
+NOTICE
+Use Frami bracing clips only on foundation 
+slabs and concrete floor-slabs.
+Cylinder compressive 
+strength fck,cylinder,current of 
+the foundation plate 
+during loading
+Panel width Max. pour height
+min. 1200 psi 
+(8 N/mm2) 
+3'-0" 3’-2" (96 cm)
+2'-6" 3’-6" (106 cm)
+2'-0" 4’-0" (122 cm)
+min. 2400 psi 
+(16 N/mm2)
+3'-0" 3’-6" (106 cm)
+2'-6" 4’-0" (122 cm)
+Xlife panel 
+(vertical)
+Number and position 
+Frami bracing clip
+3'-0" Over every panel joint 4'-0"
+98032-376-01
+
+User Information Framed formwork Frami S Xlife Footing and grade beam formwork
+999803214 - 01/2026 97
+Tying horizontal Xlife universal panels
+With Xlife universal panels, it is possible to tie the panels above a joint-sealing tape.
+Note:
+The max. tying height is 1’-0" (30 cm) – do not place the 
+tie higher than this!
+Practical example
+Xlife universal panel 3’-0"x4’-0"
+Xlife universal panel 3’-0"x6’-0"
+Xlife universal panel 3’-0"x9’-0"
+a ... max. tying height = 1’-0" (30 cm)
+b ... 3’-0" (91 cm)
+Tying inside the panel:
+with Taper tie 3/4" to 1" & 5/8" [15.0] ends
+Required number of form-ties:
+Pressure bracing at top
+with Frami S top yokes and Frami clips
+Required numbers of pressure braces:
+*) Two pressure braces are needed in the first panel, and two in the 
+last panel.
+A Taper tie 3/4" to 1" & 5/8" [15.0] ends
+B Frami S top yoke
+E Joint-sealing tape
+98032-377-01
+98032-377-04
+A
+B
+E
+98032-382-01
+a
+b
+a
+b
+98032-383-01
+a
+b
+98032-384-01
+A Super-plate 15.0
+B Taper tie 3/4" to 1" & 5/8" [15.0] ends
+Xlife universal panel (horizontal) Number of ties
+3’-0" 2
+4’-0" 2
+6’-0" 3
+9’-0" 3
+A Frami S top yoke 4"-32"
+B Frami clip
+Xlife universal panel (horizontal) Number of pressure braces
+3’-0" 1 *)
+4’-0" 1 *)
+6’-0" 2
+9’-0" 2
+98032-377-02
+A
+B
+98032-377-03
+A
+B
+
+98 999803214 - 01/2026
+Footing and grade beam formwork User Information Framed formwork Frami S Xlife
+Plumbing accessories
+The Doka plumbing accessories are the safe, reliable 
+way to set up and plumb the panels of the footing and 
+grade beam formwork.
+Plumbing the panels with the 
+Plumbing strut 260
+a ... min. 4'-9" (147 cm)
+For more information, see Plumbing accessories.
+Plumbing the panels with the 
+Adjusting strut 120
+a ... min. 2’-7 1/2" - max. 4’-3" (82 - 131 cm)
+A Adjusting strut 120 IB
+B Strut head EB
+C Strut shoe EB
+98032-333-01
+a
+98032-334-01
+a
+B
+A
+C
+
+User Information Framed formwork Frami S Xlife Footing and grade beam formwork
+999803214 - 01/2026 99
+Frost walls
+1st casting section 2nd casting section
+98032-335-01
+E
+F
+B
+G
+A
+C
+D
+A Frami S Xlife panel 4'-0"
+B Frami S Xlife panel 6'-0"
+C She-bolt 15.0mm x 16"
+D Super-plate 15.0
+E Euro rod 5/8" or Tie-rod 15.0mm
+F Wooden spacer
+G Plumbing strut 260 IB + Strut head EB
+98032-335-02
+E
+B
+G
+C
+D
+
+100 999803214 - 01/2026
+General remarks User Information Framed formwork Frami S Xlife
+General remarks
+Frami combined with . . .
+Starting block D22
+With the Starting block of the Dam formwork D22, you 
+can also use the Frami panels for single-sided wall 
+formwork.
+A Starter-block unit D22
+B Vertical waling D15 3.00m U120
+C Spindle strut D15 3.00m
+D Screw-on access bracket MF75
+E Frami S Xlife panel
+Follow the directions in the “Doka dam formwork” User Information!
+98032-332-01
+D
+C
+E
+B
+A
+
+User Information Framed formwork Frami S Xlife General remarks
+999803214 - 01/2026 101
+Cleaning and care of your equipment
+Concrete release agent
+Doka-Trenn and Doka-OptiX are applied using the 
+Doka sprayer for release agent.
+Cleaning
+Cleaning equipment
+High-pressure washer
+Follow the directions in the 'Doka sprayer for 
+release agent' Operating Instructions and on 
+the containers of release agent.
+NOTICE
+▪ Before every pour:
+- Apply release agent to the formwork 
+sheet and the end faces extremely 
+thinly, evenly and in a continuous 
+layer.
+▪ Make sure there are no drips of release 
+agent running down the formwork sheet.
+▪ Applying too much release agent will spoil 
+the concrete finish.
+To determine the right dosage and to make 
+sure that you are using the agent correctly, test 
+it on less important parts of the structure first.
+NOTICE
+▪ Immediately after pouring:
+- Remove any blobs of concrete from the 
+back-face of the formwork, using water 
+(without any added sand).
+▪ Immediately after stripping the formwork:
+- Clean the formwork with a high-pressure washer and a concrete scraper.
+▪ Do not use any chemical cleaning agents!
+Cleaning high formwork:
+Provide a working platform at a suitable cleaning location.
+▪ Wheel-around scaffold DF
+(working heights of up to 3.50 m)
+▪ Ringlock
+(working heights of up to 12.00 m)
+NOTICE
+▪ Appliance pressure rating: 200 to max. 
+300 bar
+▪ Keep the water-jet the correct distance from 
+the formwork, and move it at the right 
+speed:
+- The higher the pressure, the further 
+away from the formwork you must keep 
+the jet and the faster you must move it 
+across the surface.
+▪ Do not aim the jet at one place for too long.
+▪ Make only moderate use of the jet around 
+the silicone sealing strip:
+- If the pressure is too high, this will damage the silicone sealing strip.
+- Do not aim the jet at one place for too 
+long.
+
+102 999803214 - 01/2026
+General remarks User Information Framed formwork Frami S Xlife
+Concrete scraper
+For removing concrete remnants, we recommend using 
+a Double scraper Xlife and a paint scraper.
+Functional description:
+Care
+▪ Never strike the frame profiles with a hammer
+▪ Do not use nails longer than 60 mm on the formwork.
+▪ Do not throw panels down or allow them to drop.
+▪ Only stack panel gangs on top of one another with 
+timber battens (A) between each layer.
+This prevents the formwork sheets from being damaged by the connector components.
+A Blade for dealing with heavy soiling
+B Blade for dealing with slight soiling
+NOTICE
+Do not use pointed or sharp objects, wire 
+brushes, abrasive disks or cup brushes.
+9727-015
+Tr741-200-02
+Tr741-200-01
+A B
+9727-009
+A max. l=60 mm
+98030-334-01
+9727-012
+A
+98030-335-01
+98032-331-01
+A
+
+[lbs] Article # [lbs] Article #
+999803214 - 01/2026 103
+User Information Framed formwork Frami S Xlife Article list
+Article list [lbs] Article #
+Frami S Xlife panel 3'-0"x9'-0" 181.0 588801500
+Frami S Xlife panel 2'-6"x9'-0" 159.0 588802500
+Frami S Xlife panel 2'-0"x9'-0" 145.0 588803500
+Frami S Xlife panel 1'-6"x9'-0" 116.0 588804500
+Frami S Xlife panel 1'-0"x9'-0" 95.5 588805500
+Frami S Xlife panel 6"x9'-0" 63.5 588806500
+Frami S Xlife panel 2'-0"x8'-0" 132.0 588897500
+Frami S Xlife panel 3'-0"x6'-0" 135.0 588811500
+Frami S Xlife panel 2'-6"x6'-0" 109.0 588812500
+Frami S Xlife panel 2'-0"x6'-0" 98.8 588813500
+Frami S Xlife panel 1'-6"x6'-0" 80.2 588814500
+Frami S Xlife panel 1'-0"x6'-0" 65.3 588815500
+Frami S Xlife panel 6"x6'-0" 41.9 588816500
+Frami S Xlife panel 3'-0"x4'-0" 94.8 588854500
+Frami S Xlife panel 2'-6"x4'-0" 75.8 588855500
+Frami S Xlife panel 2'-0"x4'-0" 66.1 588856500
+Frami S Xlife panel 1'-6"x4'-0" 55.1 588857500
+Frami S Xlife panel 1'-0"x4'-0" 46.1 588858500
+Frami S Xlife panel 6"x4'-0" 29.3 588859500
+Frami S Xlife panel 3'-0"x3'-0" 69.4 588821500
+Frami S Xlife panel 2'-6"x3'-0" 61.3 588822500
+Frami S Xlife panel 2'-0"x3'-0" 53.1 588823500
+Frami S Xlife panel 1'-6"x3'-0" 45.2 588824500
+Frami S Xlife panel 1'-0"x3'-0" 37.5 588825500
+Frami S Xlife panel 6"x3'-0" 21.8 588826500
+Frami S Xlife-Element
+Frami S Xlife panel 8'-0"x9'-0" 606.0 588896500
+Frami S Xlife-Element 8'-0"x9'-0"
+Frami S Xlife universal panel 3'-0"x9'-0" 237.0 588807500
+Frami S Xlife universal panel 3'-0"x6'-0" 162.0 588808500
+Frami S Xlife universal panel 3'-0"x4'-0" 107.0 588860500
+Frami S Xlife universal panel 3'-0"x3'-0" 83.8 588809500
+Frami S Xlife universal panel 3'-0"x2'-0" 56.2 588810500
+Frami S Xlife-Uni-Element
+Frami S Xlife inside corner 1'-0"x9'-0" 138.0 588817500
+Frami S Xlife inside corner 1'-0"x6'-0" 94.1 588818500
+Frami S Xlife inside corner 1'-0"x4'-0" 67.2 588861500
+Frami S Xlife inside corner 1'-0"x3'-0" 52.5 588819500
+Frami S Xlife-Innenecke
+Frami S outside corner 9'-0" 54.0 588827000
+Frami S outside corner 6'-0" 35.5 588828000
+Frami S outside corner 4'-0" 24.3 588862000
+Frami S outside corner 3'-0" 17.4 588829000
+Frami S-Außenecke
+Galvanized
+Galvanized
+Galvanized
+Corners marked in blue
+Galvanized
+Galvanized
+
+[lbs] Article # [lbs] Article #
+104 999803214 - 01/2026
+Article list User Information Framed formwork Frami S Xlife
+Frami S Xlife pilaster panel 9'-0" 206.0 588838500
+Frami S Xlife pilaster panel 6'-0" 144.0 588839500
+Frami S Xlife pilaster panel 4'-0" 99.6 588865500
+Frami S Xlife pilaster panel 3'-0" 78.9 588840500
+Frami S Xlife-Stützenvorlageelement
+Frami S hinged inside corner I galv. 9'-0" 162.0 588831500
+Frami S hinged inside corner I galv. 6'-0" 109.0 588832500
+Frami S hinged inside corner I galv. 4'-0" 76.5 588863500
+Frami S hinged inside corner I galv. 3'-0" 60.4 588833500
+Frami S-Scharnierecke I verzinkt
+Frami S hinged inside corner I 9'-0" 157.0 588831000
+Frami S hinged inside corner I 6'-0" 104.0 588832000
+Frami S hinged inside corner I 4'-0" 75.0 588863000
+Frami S hinged inside corner I 3'-0" 60.0 588833000
+Frami S-Scharnierecke I
+Frami S hinged outside corner A galv. 9'-0" 65.0 588894000
+Frami S hinged outside corner A galv. 6'-0" 43.0 588893000
+Frami S hinged outside corner A galv. 4'-0" 28.9 588892000
+Frami S hinged outside corner A galv. 3'-0" 20.9 588891000
+Frami S-Scharnierecke A verzinkt
+Frami S hinged outside corner A 9'-0" 64.4 588834000
+Frami S hinged outside corner A 6'-0" 42.5 588835000
+Frami S hinged outside corner A 4'-0" 28.7 588864000
+Frami S hinged outside corner A 3'-0" 21.6 588836000
+Frami S-Scharnierecke A
+Frami S column hinge 6'-0" 69.2 588881000
+Frami S column hinge 4'-0" 20.9 588882000
+Frami S column hinge 3'-0" 34.6 588883000
+Frami S-Stützengelenk
+Hexagon bolt DIN 933 M18x50 8.8 galv. 0.33 588879000
+Sechskantschraube DIN 933 M18x50 8.8 verz.
+Hexagon nut DIN 934 M18 8 galv. 0.11 588880000
+Sechskantmutter DIN 934 M18 8 verz.
+Frami S steel filler 2"x9'-0" 22.5 588842000
+Frami S steel filler 1 1/2"x9'-0" 20.9 588843000
+Frami S steel filler 1"x9'-0" 15.4 588844000
+Frami S steel filler 2"x6'-0" 15.0 588845000
+Frami S steel filler 1 1/2"x6'-0" 13.9 588846000
+Frami S steel filler 1"x6'-0" 9.3 588847000
+Frami S steel filler 2"x4'-0" 11.0 588866000
+Frami S steel filler 1 1/2"x4'-0" 10.4 588867000
+Frami S steel filler 1"x4'-0" 7.5 588868000
+Frami S steel filler 2"x3'-0" 9.7 588848000
+Frami S steel filler 1 1/2"x3'-0" 8.6 588849000
+Frami S steel filler 1"x3'-0" 6.4 588850000
+Frami S-Stahlausgleich
+Galvanized
+Length: 2' (61 cm)
+Width: 6" (15 cm)
+Galvanized
+Powder-coated, blue
+Galvanized
+Powder-coated, blue
+Powder-coated, blue
+
+[lbs] Article # [lbs] Article #
+999803214 - 01/2026 105
+User Information Framed formwork Frami S Xlife Article list
+Frami S filler angle 3/4" 3'-0" 16.3 588820000
+Frami S filler angle 3/4" 4'-0" 10.1 588886000
+Frami S filler angle 3/4" 6'-0" 15.4 588885000
+Frami S-Schalhautwinkel
+Framax S bias cut corner I 2.70m 388.0 588527000
+Framax S bias cut corner I 1.35m 207.0 588528000
+Framax S Ausschalecke I
+Framax stripping spindle I with ratchet 12.1 588653000
+Framax-Ausschalspindel I mit Ratsche
+Frami tie-adapter for bias cut corner I 1.0 588492000
+Frami-Ankeradapter für Ausschalecke I
+Frami profile adapter for bias cut corner I 1.3 588491000
+Frami-Profiladapter für Ausschalecke I
+Framax quick acting clamp RU 6.8 588153400
+Framax-Schnellspanner RU
+Frami panel shoe 2.9 588490000
+Frami-Elementschuh
+Frami clamp 2.6 588433000
+Frami-Spanner
+Frami adjustable clamp 7.9 588436000
+Frami-Ausgleichsspanner
+Frami universal waling 0.70m 8.2 588439000
+Frami universal waling 1.25m 14.1 588440000
+Frami-Klemmschiene
+Framax S universal waling 0.90m 23.6 588519000
+Framax S universal waling 1.50m 39.2 588520000
+Framax S Klemmschiene
+Multi-purpose waling WS10 Top50 6'-0" 82.2 581603000
+Mehrzweckriegel WS10 Top50 6'-0"
+Frami wedge clamp 2.4 588441000
+Frami-Klemme
+Frami universal fixing bolt 5-12cm 0.95 588479000
+Frami-Universalverbinder 5-12cm
+Frami profile connector 5-18cm 1.8 588493000
+Frami-Profilverbinder 5-18cm
+Galvanized
+Galvanized, powder-coated
+Galvanized
+Height: 10" (24,8 cm)
+Galvanized
+Height: 4 1/2" (11 cm)
+Galvanized
+Height: 3 1/4" (8 cm)
+Galvanized
+Length: 8" (20 cm)
+Galvanized
+Length: 6 1/2" (16 cm)
+Galvanized
+Length: 4 1/2" (11 cm)
+Galvanized
+Length: 1'-4" (40 cm)
+Painted blue
+Painted blue
+Painted blue
+Galvanized
+Length: 6 1/2" (16 cm)
+Galvanized
+Length: 9" (23 cm)
+Galvanized
+Length: 1'-1" (33 cm)
+
+[lbs] Article # [lbs] Article #
+106 999803214 - 01/2026
+Article list User Information Framed formwork Frami S Xlife
+Frami stop-end waler tie 15-45cm 19.4 588498000
+Frami-Stirnabschalzwinge 15-45cm
+Frami lifting hook 16.5 588438000
+Frami-Umsetzbügel
+Plumbing strut 260 IB 28.2 588437500
+Justierstütze 260 IB
+Strut head EB 3.1 588945000
+Strebenkopf EB
+Adjusting strut 120 IB 16.8 588248500
+Justierstrebe 120 IB
+Strut shoe EB 2.1 588946000
+Strebenschuh EB
+Strut 340
+Stütze 340
+consisting of:
+(A) Plumbing strut 340 IB EF 32.8 588247500
+Galvanized
+Length: 6'-3" - 11'-3" (190,8 - 341,8 cm)
+(B) Prop shoe EB 4.0 588245500
+Galvanized
+Length: 8" (20 cm)
+Width: 4 1/2" (11 cm)
+Height: 4" (10 cm)
+Strut 540
+Stütze 540
+consisting of:
+(A) Plumbing strut 540 IB EF 63.7 588250500
+Galvanized
+Length: 10'-2" - 18' (310,5 - 549,2 cm)
+(B) Prop shoe EB 4.0 588245500
+Galvanized
+Length: 8" (20 cm)
+Width: 4 1/2" (11 cm)
+Height: 4" (10 cm)
+Galvanized
+Length: 2'-9" (85 cm)
+Galvanized
+Width: 6" (15 cm)
+Height: 8" (21 cm)
+Follow the directions in the "Operating Instructions"!
+Galvanized
+Length: 4'-10" - 8'-5" (146,8 - 256,7 
+cm)
+Galvanized
+Width: 3 1/2" (9 cm)
+Height: 5 1/2" (14 cm)
+Galvanized
+Length: 2'-8" - 4'-3" (81,5 - 130,6 cm)
+Galvanized
+Width: 3 1/4" (8 cm)
+Height: 5" (13 cm)
+Galvanized
+Delivery condition: separate parts
+Galvanized
+Delivery condition: separate parts
+A
+B
+A
+B
+
+[lbs] Article # [lbs] Article #
+999803214 - 01/2026 107
+User Information Framed formwork Frami S Xlife Article list
+Pipe brace 12'-0"-21'-0"
+Rohrstütze 12'-0"-21'-0"
+consisting of:
+(A) Pipe brace 12'-0"-21'-0" 160.0 585091000
+(B) Speed bolt 3/4"x4" 0.64 585650000
+2 pcs.
+(C) Speed nut 3/4" 0.2 585652000
+2 pcs.
+(D) Pipe brace shoe S 6.4 585088500
+Painted yellow
+Pipe brace 22'-0"-40'-0"
+Rohrstütze 22'-0"-40'-0"
+consisting of:
+(A) Pipe brace 22'-0"-40'-0" 410.0 585092000
+(B) Speed bolt 3/4"x4" 0.64 585650000
+2 pcs.
+(C) Speed nut 3/4" 0.2 585652000
+2 pcs.
+(D) Pipe brace shoe S 6.4 585088500
+Painted yellow
+Frami S bracing head EB 8.6 588853500
+Frami S-Stützenkopf EB
+Frami S connection profile EB 21.2 588852500
+Frami S-Anschlussprofil EB
+Doka express anchor 16x125mm 0.68 588631000
+Doka-Expressanker 16x125mm
+Doka coil 16mm 0.02 588633000
+Doka-Coil 16mm
+Frami bracket 60 17.0 588442000
+Frami-Konsole 60
+Handrail clamp S 25.4 580470000
+Schutzgeländerzwinge S
+Handrail post XP 1.20m 9.0 586460000
+Geländersteher XP 1,20m
+Galvanized
+Delivery condition: separate parts
+Galvanized
+Delivery condition: separate parts
+Galvanized
+Width: 7 1/2" (19 cm)
+Height: 7 1/2" (19 cm)
+A
+B C
+B C
+D
+A
+D
+B C
+B C
+Painted blue
+Height: 3'-5" (105 cm)
+Galvanized
+Length: 7" (18 cm)
+Galvanized
+Diameter: 5/8" (1,6 cm)
+Galvanized
+Length: 3'-3" (98 cm)
+Height: 5'-2" (157 cm)
+Galvanized
+Height: 4' - 5'-7" (123 - 171 cm)
+Galvanized
+Height: 3'-10" (118 cm)
+
+[lbs] Article # [lbs] Article #
+108 999803214 - 01/2026
+Article list User Information Framed formwork Frami S Xlife
+Frami adapter XP 22.0 586477000
+Frami-Adapter XP
+Frami S frame hole plug 0.007 588830000
+Frami S-Ankerstopfen
+Frami universal panel plug 0.007 588445000
+Frami-Abdeckstopfen
+Frami tie-holder bracket 1.3 588453000
+Frami-Ankerhaltewinkel
+Frami S top yoke 4"-32" 4.6 588889000
+Frami S-Flachanker 4"-32"
+Frami S top yoke 4"-30" 4.9 588837000
+Frami S-Flachanker 4"-30"
+Frami clip 0.57 588434000
+Frami-Stecker
+Frami bracing clip 1.5 588495000
+Frami-Bodenhalter
+Frami foundation clamp 3.5 588452000
+Frami-Fundamentspanner
+Doka perforated tape 50x2.0mm 25m 37.5 588206000
+Doka-Lochband 50x2,0mm 25m
+Frami S frontal triangular ledge 3/4" 9'-0" 3.7 588878000
+Frami S-Stirndreikantleiste 3/4"
+Doka 4-part chain 3.20m 33.1 588620000
+Doka-Vierstrangkette 3,20m
+Frami transport hook 1.2 588494000
+Frami-Transporthaken
+Dokamatic lifting strap 13.00m 23.1 586231000
+Dokamatic-Umsetzgurt 13,00m
+Taper tie system 3/4" to 1"
+Taper tie 3/4"-1"x32" & 15.0mm ends 3.7 585820000
+Taper tie 3/4"-1"x38" & 15.0mm ends 4.9 585821000
+Taper tie 3/4"-1"x44" & 15.0mm ends 6.0 585822000
+Taper tie 3/4"-1"x52" & 15.0mm ends 7.1 585823000
+Kon. Ankerstab 3/4"-1" & 5/8" [15,0] End.
+Galvanized
+Height: 3' (91,5 cm)
+Brown
+Diameter: 1 1/8" (3 cm)
+Yellow
+Diameter: 3/4" (2 cm)
+Galvanized
+Galvanized
+Length: 3'-2" (96 cm)
+Galvanized
+Length: 3'-3" (99 cm)
+Galvanized
+Width: 1 1/8" (3 cm)
+Height: 4 1/2" (12 cm)
+Galvanized
+Length: 5" (12,7 cm)
+Width: 2 3/4" (6,7 cm)
+Galvanized
+Height: 3 1/2" (9 cm)
+Follow the directions in the "Operating Instructions"!
+Galvanized
+Length: 7" (17,5 cm)
+Follow the directions in the "Operating Instructions"!
+Green
+Follow the directions in the "Operating Instructions"!
+
+[lbs] Article # [lbs] Article #
+999803214 - 01/2026 109
+User Information Framed formwork Frami S Xlife Article list
+Super plate 15.0 2.2 581966000
+Superplatte 15,0
+She-bolt system 15.0
+Frami S she-bolt 15.0mm x 16" 1.9 588890000
+Frami S she-bolt 15.0mm x 24" 2.6 588895000
+Frami S-Ankerkopf 15,0mm
+Super plate 15.0 2.2 581966000
+Superplatte 15,0
+Tie rod system 15.0
+Tie rod 15.0mm galvanized 0.50m 1.6 581821000
+Tie rod 15.0mm galvanized 0.75m 2.4 581822000
+Tie rod 15.0mm galvanized 1.00m 3.1 581823000
+Tie rod 15.0mm galvanized 1.25m 4.0 581826000
+Tie rod 15.0mm galvanized 1.50m 4.9 581827000
+Tie rod 15.0mm galvanized 1.75m 5.5 581828000
+Tie rod 15.0mm galvanized 2.00m 6.4 581829000
+Tie rod 15.0mm galvanized 2.50m 7.9 581852000
+Tie rod 15.0mm galvanized .....m 3.1 581824000
+Tie rod 15.0mm non-treated 0.50m 1.6 581870000
+Tie rod 15.0mm non-treated 0.75m 2.4 581871000
+Tie rod 15.0mm non-treated 1.00m 3.1 581874000
+Tie rod 15.0mm non-treated 1.25m 4.0 581886000
+Tie rod 15.0mm non-treated 1.50m 4.6 581876000
+Tie rod 15.0mm non-treated 1.75m 5.5 581887000
+Tie rod 15.0mm non-treated 2.00m 6.4 581875000
+Tie rod 15.0mm non-treated 2.50m 7.9 581877000
+Tie rod 15.0mm non-treated 3.00m 9.5 581878000
+Tie rod 15.0mm non-treated 3.50m 11.0 581888000
+Tie rod 15.0mm non-treated 4.00m 12.6 581879000
+Tie rod 15.0mm non-treated 5.00m 15.9 581880000
+Tie rod 15.0mm non-treated 6.00m 19.0 581881000
+Tie rod 15.0mm non-treated .....m 3.1 581873000
+Ankerstab 15,0mm
+Super plate 15.0 2.2 581966000
+Superplatte 15,0
+Wing nut 15.0 0.68 581961000
+Flügelmutter 15,0
+Battered washer 12/18 3.3 581934000
+Winkelplatte 12/18
+Plastic tube 22mm 2.50m 0.99 581951000
+Kunststoffrohr 22mm 2,50m
+Universal cone 22/10mm 0.011 581995000
+Universal-Konus 22/10mm
+Plug 22mm 0.007 581953000
+Verschlussstopfen 22mm
+Protective cap 15.0/20.0 0.066 581858000
+Schutzkappe 15,0/20,0
+Tie-rod wrench 15.0/20.0 4.0 580594000
+Ankerstabschlüssel 15,0/20,0
+Multi-trip packaging
+Doka multi-trip transport box 1.20x0.80m 154.0 583011000
+Doka-Mehrwegcontainer 1,20x0,80m
+Multi-trip transport box partition 0.80m 8.2 583018000
+Multi-trip transport box partition 1.20m 12.1 583017000
+Mehrwegcontainer Unterteilung
+Galvanized
+Height: 2 1/4" (6 cm)
+Diameter: 4 1/2" (12 cm)
+Width-across: 27 mm
+Galvanized
+Height: 2 1/4" (6 cm)
+Diameter: 4 1/2" (12 cm)
+Width-across: 27 mm
+Galvanized
+Height: 2 1/4" (6 cm)
+Diameter: 4 1/2" (12 cm)
+Width-across: 27 mm
+Galvanized
+Length: 4" (10 cm)
+Height: 2" (5 cm)
+Width-across: 27 mm
+Galvanized
+Special order only!
+PVC
+Gray
+Diameter: 1" (2,6 cm)
+Gray
+Diameter: 1 5/8" (4 cm)
+PE
+Gray
+Yellow
+Length: 2 1/4" (6 cm)
+Diameter: 2 3/4" (6,7 cm)
+Galvanized
+Galvanized
+Height: 2'-7" (78 cm)
+Steel parts galvanized
+Timber parts varnished yellow
+
+[lbs] Article # [lbs] Article #
+110 999803214 - 01/2026
+Article list User Information Framed formwork Frami S Xlife
+Doka multi-trip transport box 1.20x0.80x0.41m 93.7 583009000
+Doka-Mehrwegcontainer 1,20x0,80x0,41m
+Doka accessory box 235.0 583010000
+Doka-Kleinteilebox
+Doka skeleton transport box 1.70x0.80m 192.0 583012000
+Doka-Gitterbox 1,70x0,80m
+Doka stacking pallet 1.55x0.85m 90.4 586151000
+Doka-Stapelpalette 1,55x0,85m
+Doka stacking pallet 1.20x0.80m 83.8 583016000
+Doka-Stapelpalette 1,20x0,80m
+Galvanized
+Timber parts varnished yellow
+Steel parts galvanized
+Length: 5'-1" (154 cm)
+Width: 2'-9" (83 cm)
+Height: 2'-6" (77 cm)
+Special order only!
+Galvanized
+Height: 3'-8" (113 cm)
+Galvanized
+Height: 2'-6" (77 cm)
+Galvanized
+Height: 2'-6" (77 cm)
+
+User Information Framed formwork Frami S Xlife Article list
+999803214 - 01/2026 111
+
+Doka GmbH | Josef Umdasch Platz 1 | 3300 Amstetten | Austria | T +43 7472 605-0 | F +43 7472 66430 | info@doka.com | www.doka.com 999803214 - 01/2026
