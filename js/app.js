@@ -1561,6 +1561,33 @@
     });
     return list;
   }
+  // one column drawn across a gridline comes out of the PDF as two rectangles (the gridline cuts the
+  // hatch or stipple): rectangles that overlap or touch, side by side on one line, are one column
+  function mergeSplitColumns(list) {
+    var box = function (c) { return { x0: c.x - c.a / 2, x1: c.x + c.a / 2, y0: c.y - c.b / 2, y1: c.y + c.b / 2 }; };
+    var out = list.slice(), again = true;
+    while (again) {
+      again = false;
+      for (var i = 0; i < out.length && !again; i++) for (var j = i + 1; j < out.length && !again; j++) {
+        var A = box(out[i]), B = box(out[j]), g = 2;
+        if (A.x0 > B.x1 + g || B.x0 > A.x1 + g || A.y0 > B.y1 + g || B.y0 > A.y1 + g) continue;
+        // on one line: the two share most of their width (stacked) or of their depth (side by side)
+        var ox = Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0), oy = Math.min(A.y1, B.y1) - Math.max(A.y0, B.y0);
+        var mw = Math.min(A.x1 - A.x0, B.x1 - B.x0), mh = Math.min(A.y1 - A.y0, B.y1 - B.y0);
+        if (!(ox >= 0.7 * mw || oy >= 0.7 * mh)) continue;
+        var x0 = Math.min(A.x0, B.x0), x1 = Math.max(A.x1, B.x1), y0 = Math.min(A.y0, B.y0), y1 = Math.max(A.y1, B.y1);
+        // across the line the column keeps the size of the bigger piece (the smaller one can carry the
+        // gridline's or tag's extra width)
+        var big = (A.x1 - A.x0) * (A.y1 - A.y0) >= (B.x1 - B.x0) * (B.y1 - B.y0) ? A : B;
+        var stacked = ox >= 0.7 * mw && !(oy >= 0.7 * mh) || (ox >= 0.7 * mw && oy >= 0.7 * mh && big.y1 - big.y0 >= big.x1 - big.x0);
+        if (stacked) { x0 = big.x0; x1 = big.x1; } else { y0 = big.y0; y1 = big.y1; }
+        var m = {}; for (var k in out[i]) m[k] = out[i][k];
+        m.x = (x0 + x1) / 2; m.y = (y0 + y1) / 2; m.a = x1 - x0; m.b = y1 - y0;
+        out.splice(j, 1); out[i] = m; again = true;
+      }
+    }
+    return out;
+  }
   function detectFromPdf0() {
     var tMin = parseLen($('pdf-tmin').value, 'in'), tMax = parseLen($('pdf-tmax').value, 'in'), h = parseLen($('pdf-h').value, 'ft');
     if (!(tMin > 0 && tMax > tMin && h > 0)) { pdfStatus('Check thickness range and height', true); return; }
@@ -1660,6 +1687,7 @@
     pushUndo();
     // detected sizes go to whole inches (1/2" and under rounds down, over 1/2" rounds up)
     var RI = C.roundIn;
+    cols = mergeSplitColumns(cols);
     fresh.forEach(function (f) { newWall({ x: RI(f.x1), y: RI(f.y1) }, { x: RI(f.x2), y: RI(f.y2) }, RI(f.t), h); });
     cols.forEach(function (c) { c.x = RI(c.x); c.y = RI(c.y); c.a = RI(c.a); c.b = RI(c.b); });
     if (cols.length && !S.columns) S.columns = [];
