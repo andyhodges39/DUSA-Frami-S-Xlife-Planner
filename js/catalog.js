@@ -111,7 +111,7 @@
   // panel joints line up the same way. Stripping play: 1 1/8" (30 mm) and 2 1/4" (60 mm).
   // Joined to the Frami panels with Framax quick-acting clamps RU + Frami profile adapters, tied with
   // Frami tie-adapters. 1.35 m units go with 3'-0" and 4'-0" panels (4 clamps RU), 2.70 m with 6'-0" and
-  // 9'-0" panels (6 clamps RU). One stripping spindle I with ratchet per corner.
+  // 9'-0" panels (6 clamps RU). One stripping spindle I with ratchet for every 2 corners.
   var BIAS_LEG = 12;
   function biasLeg() { return BIAS_LEG; }
   A['bc_270'] = { key: 'bc_270', name: 'Framax S bias-cut corner I 2.70m', art: '588527000', lbs: 388, sort: 6 };

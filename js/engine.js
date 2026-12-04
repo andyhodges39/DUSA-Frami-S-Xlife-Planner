@@ -544,8 +544,7 @@
             var nRU = C.biasCornerClamps(hh);
             addB(C.biasCornerKey(hh), 1); addB('bc_ruclamp', nRU); addB('bc_profad', nRU);
             addB('bc_tiead', 2 * C.tieLevels(hh));
-            if (row === 0) addB('bc_spindle', 1);
-            else addB('bc_bolt', 2); // stacked corners: 2 hex bolts M16x45 + nuts at the joint (UI p. 40)
+            if (row > 0) addB('bc_bolt', 2); // stacked corners: 2 hex bolts M16x45 + nuts at the joint (UI p. 40)
           } else addB('ic_' + hh, 1);
           addB('oc_' + hh, 1);
           var oc = C.outsideCornerClamps(hh, c.t);
@@ -576,6 +575,9 @@
       var roots = {};
       Object.keys(par).forEach(function (id) { roots[find(id)] = 1; });
       var shafts = Object.keys(roots).length;
+      // stripping spindles I with ratchet: one for every 2 bias-cut corners (moved from corner to corner)
+      var nBias = out.corners.filter(function (c) { return c.bias; }).length;
+      if (nBias) addB('bc_spindle', Math.ceil(nBias / 2));
       if (shafts) { addB('liftinghook', 4 * shafts); }
     })();
 
