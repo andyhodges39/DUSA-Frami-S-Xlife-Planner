@@ -6,7 +6,7 @@
   var NS = 'http://www.w3.org/2000/svg';
 
   var WIDTH_COLORS = { 36: '#F5C000', 30: '#ff9800', 24: '#66bb6a', 18: '#26c6da', 12: '#42a5f5', 6: '#ab47bc' };
-  var FILLER_COLOR = '#a1724e', IC_COLOR = '#cfd8dc', OC_COLOR = '#ffffff', PIL_COLOR = '#ff7043', UNI_COLOR = '#90caf9', CONC = '#3a4a6a';
+  var FILLER_COLOR = '#a1724e', BIAS_COLOR = '#7e8fa3', IC_COLOR = '#cfd8dc', OC_COLOR = '#ffffff', PIL_COLOR = '#ff7043', UNI_COLOR = '#90caf9', CONC = '#3a4a6a';
 
   // ---------- state ----------
   var S = { name: 'New project', walls: [], columns: [], settings: { pressure: 1000, wind: 10, stacking: 'h' }, nextId: 1 };
@@ -522,20 +522,19 @@
         var p0 = { x: f.a.x + dd.x * it.x, y: f.a.y + dd.y * it.x };
         var p1 = { x: p0.x + dd.x * it.w, y: p0.y + dd.y * it.w };
         var pts = [p0, p1, { x: p1.x + f.n.x * D, y: p1.y + f.n.y * D }, { x: p0.x + f.n.x * D, y: p0.y + f.n.y * D }];
-        var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'filler' || it.kind === 'bias' ? FILLER_COLOR : IC_COLOR;
+        var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.kind === 'bias' ? BIAS_COLOR : it.type === 'filler' ? FILLER_COLOR : IC_COLOR;
         poly(gWalls, pts, { fill: col, stroke: '#0a1020', 'stroke-width': 0.8, 'data-wall': rw.id, class: 'wall' });
         if (it.type === 'ic' && (it.kind === 'ic' || it.kind === 'bias') && !it.tee) {
           // the corner square where the two inside faces meet: an Xlife inside corner fills it as an L,
-          // a bias-cut timber corner closes it with a 45° cut (drawn as the diagonal)
+          // a Framax bias-cut corner I (12" legs) closes it with its 45° stripping joint (drawn as the diagonal)
           var atStart = it.x < 0.01, atEnd = Math.abs(it.x + it.w - f.len) < 0.01;
           if (atStart || atEnd) {
             var q0 = atStart ? f.a : f.b, sgnd = atStart ? -1 : 1;
             var q1 = { x: q0.x + dd.x * sgnd * D, y: q0.y + dd.y * sgnd * D };
             var sq = [q0, q1, { x: q1.x + f.n.x * D, y: q1.y + f.n.y * D }, { x: q0.x + f.n.x * D, y: q0.y + f.n.y * D }];
             if (it.kind === 'bias') {
-              // timber wedge: from the end of this leg's outer edge across to the other leg (45° face)
               var e0 = { x: q0.x + f.n.x * D, y: q0.y + f.n.y * D };
-              poly(gWalls, [q0, e0, q1], { fill: FILLER_COLOR, stroke: '#0a1020', 'stroke-width': 0.8, 'pointer-events': 'none' });
+              poly(gWalls, [q0, e0, q1], { fill: BIAS_COLOR, stroke: '#0a1020', 'stroke-width': 0.8, 'pointer-events': 'none' });
               var A2 = W2S(e0), B2 = W2S(q1);
               el('line', { x1: A2.x, y1: A2.y, x2: B2.x, y2: B2.y, stroke: '#F5C000', 'stroke-width': 1.4, 'pointer-events': 'none' }, gWalls);
             } else poly(gWalls, sq, { fill: IC_COLOR, stroke: '#0a1020', 'stroke-width': 0.8, 'pointer-events': 'none' });
@@ -810,7 +809,7 @@
         f.rows[row].forEach(function (it) {
           if (it.type === 'gap' || it.type === 'oc' || it.type === 'bulk' || !(it.w > 0)) return;
           var x0 = left + it.x * sc, wpx = it.w * sc;
-          var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'hpanel' ? WIDTH_COLORS[it.b] : it.type === 'filler' || it.kind === 'bias' ? FILLER_COLOR : it.type === 'pil' ? PIL_COLOR : IC_COLOR;
+          var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'hpanel' ? WIDTH_COLORS[it.b] : it.kind === 'bias' ? BIAS_COLOR : it.type === 'filler' ? FILLER_COLOR : it.type === 'pil' ? PIL_COLOR : IC_COLOR;
           // upright pieces inside a band are 3' panels; corners in a band are 3' corners
           var ph = band && it.type !== 'hpanel' && it.type !== 'filler' ? Math.max(hh, 36) : hh;
           if (band && it.type === 'filler' && it.cont) { el('rect', { x: x0, y: y0, width: Math.max(wpx, 1), height: hh * sc + 1, fill: col, stroke: 'none' }, es); return; }

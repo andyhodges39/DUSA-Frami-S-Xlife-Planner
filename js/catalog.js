@@ -106,20 +106,22 @@
   A['wk_mid'] = { key: 'wk_mid', name: 'Midrail / toe-board 1x6 (site-provided), linear ft', art: '', lbs: 0, sort: 3, unit: 'LF' };
 
   // Job-built filler block (dimensional lumber / plywood), cut to width. Not a Doka article.
-  // bias-cut inside corner: job-built timber cut at 45°. Each leg is sized so that leg + the other wall's
-  // thickness is a panel width: the outside panel next to the outside corner then ends exactly where the
-  // inside leg ends, and the inside and outside panel joints line up (no filler at the outside corner).
-  var BIAS_LEG = 3;
-  function biasLeg(tOther) {
-    var max = outsideCornerPanelMax(tOther), ws = PANEL_WIDTHS.slice().sort(function (a, b) { return a - b; });
-    for (var i = 0; i < ws.length; i++) if (ws[i] <= max && ws[i] - tOther >= 2 - 1e-6) return Math.round((ws[i] - tOther) * 16) / 16;
-    return BIAS_LEG;
-  }
-  function biasCornerKey(h) {
-    var key = 'bc_' + h;
-    if (!A[key]) A[key] = { key: key, name: 'Bias-cut inside corner x ' + fmtFI(h) + ' (job-built timber, 45° cut)', art: '', lbs: 0, sort: h };
-    return key;
-  }
+  // Framax S bias-cut corner I (A021 detail 32, UI pp. 39-41): a steel stripping corner for shaft insides.
+  // Each leg is 12" (30 cm), so it closes the inside corner like an Xlife inside corner and the outside
+  // panel joints line up the same way. Stripping play: 1 1/8" (30 mm) and 2 1/4" (60 mm).
+  // Joined to the Frami panels with Framax quick-acting clamps RU + Frami profile adapters, tied with
+  // Frami tie-adapters. 1.35 m units go with 3'-0" and 4'-0" panels (4 clamps RU), 2.70 m with 6'-0" and
+  // 9'-0" panels (6 clamps RU). One stripping spindle I with ratchet per corner.
+  var BIAS_LEG = 12;
+  function biasLeg() { return BIAS_LEG; }
+  A['bc_270'] = { key: 'bc_270', name: 'Framax S bias-cut corner I 2.70m', art: '', lbs: 0, sort: 6 };
+  A['bc_135'] = { key: 'bc_135', name: 'Framax S bias-cut corner I 1.35m', art: '', lbs: 0, sort: 5 };
+  A['bc_spindle'] = { key: 'bc_spindle', name: 'Framax stripping spindle I with ratchet', art: '', lbs: 0, sort: 4 };
+  A['bc_ruclamp'] = { key: 'bc_ruclamp', name: 'Framax quick-acting clamp RU', art: '', lbs: 7.3, sort: 3 };
+  A['bc_profad'] = { key: 'bc_profad', name: 'Frami profile adapter for bias-cut corner I', art: '', lbs: 1.3, sort: 2 };
+  A['bc_tiead'] = { key: 'bc_tiead', name: 'Frami tie-adapter for bias-cut corner I', art: '', lbs: 1, sort: 1 };
+  function biasCornerKey(h) { return h <= 48 + 1e-6 ? 'bc_135' : 'bc_270'; }
+  function biasCornerClamps(h) { return h <= 48 + 1e-6 ? 4 : 6; }
   function fillerBlockKey(w, h) {
     var key = 'fb_' + w + 'x' + h;
     if (!A[key]) A[key] = { key: key, name: 'Filler block ' + fmtFI(w) + ' x ' + fmtFI(h) + ' (job-built timber)', art: '', lbs: 0, sort: w * 1000 + h };
@@ -282,7 +284,7 @@
     PANEL_WIDTHS: PANEL_WIDTHS, PANEL_HEIGHTS: PANEL_HEIGHTS, ARTICLES: A,
     clampsPerVerticalJoint: clampsPerVerticalJoint, clampsPerHorizontalJoint: clampsPerHorizontalJoint,
     tieLevels: tieLevels, stopEndTies: stopEndTies, taperTieKey: taperTieKey, PRESSURE_CLASSES: PRESSURE_CLASSES,
-    FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, biasCornerKey: biasCornerKey, BIAS_LEG: BIAS_LEG, biasLeg: biasLeg, lumberKey: lumberKey, bulkheadWalings: bulkheadWalings, hingedClamps: hingedClamps, hingedWalings: hingedWalings, outsideCornerPanelMax: outsideCornerPanelMax, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
+    FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, biasCornerKey: biasCornerKey, biasCornerClamps: biasCornerClamps, BIAS_LEG: BIAS_LEG, biasLeg: biasLeg, lumberKey: lumberKey, bulkheadWalings: bulkheadWalings, hingedClamps: hingedClamps, hingedWalings: hingedWalings, outsideCornerPanelMax: outsideCornerPanelMax, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
     pilasterBolts: pilasterBolts, overlapTies: overlapTies, singleSidedStrut: singleSidedStrut, COLUMN_29A: COLUMN_29A, UNIV_STACKS: UNIV_STACKS, UNIV_BOLTS: UNIV_BOLTS,
     bracing: bracing, walkwaySpacing: walkwaySpacing, GANG_MAX_SF: GANG_MAX_SF, HOOK_SWL_LBS: HOOK_SWL_LBS, fmtFI: fmtFI
   };
