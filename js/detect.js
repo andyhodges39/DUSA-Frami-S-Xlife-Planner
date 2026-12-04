@@ -99,13 +99,14 @@
     });
 
     // 5. join collinear pieces of the same wall (split by junctions or small openings)
-    walls.sort(function (a, b) { return a.key - b.key || a.o - b.o || a.s0 - b.s0; });
+    // (pieces sorted along the line; offsets may differ by a hair, so match any joined piece, not just the last)
+    walls.sort(function (a, b) { return a.key - b.key || a.s0 - b.s0; });
     var joined = [];
     walls.forEach(function (w) {
-      var p = joined[joined.length - 1];
-      if (p && p.key === w.key && Math.abs(p.o - w.o) < 0.5 && Math.abs(p.t - w.t) < 0.5 && w.s0 - p.s1 <= tMax) {
-        p.s1 = Math.max(p.s1, w.s1);
-      } else joined.push(w);
+      var p = joined.filter(function (q) {
+        return q.key === w.key && Math.abs(q.o - w.o) < 0.5 && Math.abs(q.t - w.t) < 0.5 && w.s0 - q.s1 <= tMax && q.s0 - w.s1 <= tMax;
+      })[0];
+      if (p) { p.s0 = Math.min(p.s0, w.s0); p.s1 = Math.max(p.s1, w.s1); } else joined.push(w);
     });
 
     var out = joined.map(function (w) {
