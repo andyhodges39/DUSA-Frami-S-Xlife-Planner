@@ -1342,8 +1342,45 @@
     pdfStatus('Scale calibrated: 1" on paper = ' + fmt(P.R) + '.');
     setCalib(false); fitPdf();
   }
+  // The sheet's title block: a strip along the right (or bottom) edge, fenced off from the drawing by a
+  // line that runs nearly the full height (width) of the sheet, with the sheet border beyond it.
+  // Returns a test for "this pdf point is in the drawing area" (true everywhere when there is none).
+  function drawingArea() {
+    var W = P.vw, H = P.vh, vx = [], hy = [], byX = {}, byY = {};
+    // solid lines only: pieces on one line are joined when they touch (gaps under 1pt), so dashed grid
+    // lines never count
+    P.segs.forEach(function (s) {
+      if (Math.abs(s[0] - s[2]) < 0.5) { var kx = Math.round((s[0] + s[2]) / 2); (byX[kx] = byX[kx] || []).push([Math.min(s[1], s[3]), Math.max(s[1], s[3])]); }
+      if (Math.abs(s[1] - s[3]) < 0.5) { var ky = Math.round((s[1] + s[3]) / 2); (byY[ky] = byY[ky] || []).push([Math.min(s[0], s[2]), Math.max(s[0], s[2])]); }
+    });
+    var longest = function (iv) {
+      iv.sort(function (a, b) { return a[0] - b[0]; });
+      var best = 0, c0 = iv[0][0], c1 = iv[0][1];
+      iv.forEach(function (q) { if (q[0] <= c1 + 1) c1 = Math.max(c1, q[1]); else { best = Math.max(best, c1 - c0); c0 = q[0]; c1 = q[1]; } });
+      return Math.max(best, c1 - c0);
+    };
+    Object.keys(byX).forEach(function (k) { if (longest(byX[k]) >= 0.85 * H) vx.push(+k); });
+    Object.keys(byY).forEach(function (k) { if (longest(byY[k]) >= 0.85 * W) hy.push(+k); });
+    var edge = function (vals, size) {
+      vals.sort(function (a, b) { return a - b; });
+      var last = vals[vals.length - 1];
+      var c = vals.filter(function (v) { return v > 0.6 * size && last - v > 0.02 * size; });
+      return c.length ? c[0] : null;
+    };
+    var xe = edge(vx, W), ye = edge(hy, H);
+    return function (x, y) { return (xe == null || x < xe) && (ye == null || y < ye); };
+  }
   function detectFromPdf() {
     if (!P.segs.length) { pdfStatus('This page has no vector lines to detect walls from.', true); return; }
+    // nothing in the title block is detected (logos, stamps, tables drawn with grey fills)
+    var inDwg = drawingArea();
+    var fillIn = function (f) { return f.rings.every(function (r) { return r.every(function (q) { return inDwg(q[0], q[1]); }); }); };
+    var P0 = { fills: P.fills, colFills: P.colFills, segs: P.segs };
+    P.fills = (P.fills || []).filter(fillIn); P.colFills = (P.colFills || []).filter(fillIn);
+    P.segs = P.segs.filter(function (s) { return inDwg(s[0], s[1]) && inDwg(s[2], s[3]); });
+    try { detectFromPdf0(); } finally { P.fills = P0.fills; P.colFills = P0.colFills; P.segs = P0.segs; }
+  }
+  function detectFromPdf0() {
     var tMin = parseLen($('pdf-tmin').value, 'in'), tMax = parseLen($('pdf-tmax').value, 'in'), h = parseLen($('pdf-h').value, 'ft');
     if (!(tMin > 0 && tMax > tMin && h > 0)) { pdfStatus('Check thickness range and height', true); return; }
     var useFill = $('pdf-fill').checked && P.fills && P.fills.length, found, cols = [];
