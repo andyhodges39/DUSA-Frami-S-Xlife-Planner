@@ -72,9 +72,11 @@
   function freeWalls() { var a = absorbed(); return S.walls.filter(function (w) { return !a.w[w.id]; }); }
   function freeCols() { var a = absorbed(); return (S.columns || []).filter(function (c) { return !a.c[c.id]; }); }
   function formWalls() { var out = freeWalls(); (S.cores || []).forEach(function (k) { out = out.concat(k.walls); }); return out; }
-  function viewWalls() { return U.tab === 'formwork' ? formWalls() : S.walls; }
-  function viewCols() { return U.tab === 'formwork' ? freeCols() : (S.columns || []); }
-  function VR() { return U.tab === 'formwork' ? U.result : (U.resultS || U.result); }
+  // the Formwork tab and the Formwork plan tab (same, without the PDF drawing behind it)
+  function isFW() { return U.tab === 'formwork' || U.tab === 'formplan'; }
+  function viewWalls() { return isFW() ? formWalls() : S.walls; }
+  function viewCols() { return isFW() ? freeCols() : (S.columns || []); }
+  function VR() { return isFW() ? U.result : (U.resultS || U.result); }
   function coreOf(id) { return (S.cores || []).filter(function (k) { return k.absW.indexOf(id) >= 0 || k.absC.indexOf(id) >= 0 || k.walls.some(function (w) { return w.id === id; }); })[0]; }
   function wallById(id) {
     var w = S.walls.filter(function (x) { return x.id === id; })[0];
@@ -346,7 +348,7 @@
     // wall outlines go underneath all wall fills, so where walls meet at a corner only the outer edge shows
     var gWallBase = el('g', {}, gWalls);
     var res = VR(); if (!res) return;
-    var fw = U.tab === 'formwork';
+    var fw = isFW();
     var gS = U.tab === 'concrete' ? E.groupWalls(S.walls) : null;
     res.walls.forEach(function (rw) {
       var w = wallById(rw.id); if (!w) return;
@@ -699,7 +701,7 @@
       var core = coreOf(w.id);
       var boxed = !!core || (grp && grp.walls.length === 4 && grp.walls.every(function (x) { return x.coreBox; }));
       $('sel-reopen').classList.toggle('hidden', !core);
-      if (core) $('sel-group').textContent = (U.tab === 'formwork' ? 'Box wall of a closed core' : 'Part of a closed core: formed as a box (see the Formwork tab)');
+      if (core) $('sel-group').textContent = (isFW() ? 'Box wall of a closed core' : 'Part of a closed core: formed as a box (see the Formwork tab)');
       $('sel-closecore').classList.toggle('hidden', !grp || !!boxed);
       $('sel-closeall').classList.toggle('hidden', !grp || !!boxed);
       $('sel-tocol-all').classList.toggle('hidden', !single || alike < 2);
@@ -813,9 +815,9 @@
   // ---------- elevation ----------
   function renderElev() {
     var box = $('elev');
-    var rc = U.tab === 'formwork' && U.sel && U.result.columns.filter(function (x) { return x.id === U.sel; })[0];
+    var rc = isFW() && U.sel && U.result.columns.filter(function (x) { return x.id === U.sel; })[0];
     if (rc) { renderColElev(rc); return; }
-    var rw = U.tab === 'formwork' && U.sel && U.result.walls.filter(function (x) { return x.id === U.sel; })[0];
+    var rw = isFW() && U.sel && U.result.walls.filter(function (x) { return x.id === U.sel; })[0];
     if (!rw || !rw.stack) { box.classList.add('hidden'); return; }
     box.classList.remove('hidden');
     var es = $('elev-svg'); es.innerHTML = '';
@@ -1302,7 +1304,7 @@
   }
   function renderPdf() {
     gPdf.innerHTML = '';
-    if (!P.doc || !P.img || !P.show || U.tab === 'concrete') return;
+    if (!P.doc || !P.img || !P.show || U.tab === 'concrete' || U.tab === 'formplan') return;
     var k = pdfK(), tl = W2S({ x: 0, y: P.vh * k });
     el('image', { href: P.img, x: tl.x, y: tl.y, width: P.vw * k * U.view.s, height: P.vh * k * U.view.s, preserveAspectRatio: 'none',
       style: 'filter:invert(1) hue-rotate(180deg);opacity:' + P.op, 'pointer-events': 'none' }, gPdf);
@@ -1505,7 +1507,7 @@
     U.tab = t;
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.classList.toggle('act', b.dataset.tab === t); });
     $('tools-structure').classList.toggle('hidden', t !== 'structure');
-    $('tools-formwork').classList.toggle('hidden', t !== 'formwork');
+    $('tools-formwork').classList.toggle('hidden', t !== 'formwork' && t !== 'formplan');
     $('view-plan').classList.toggle('hidden', t === 'material' || t === 'sheets');
     $('view-material').classList.toggle('hidden', t !== 'material');
     $('view-sheets').classList.toggle('hidden', t !== 'sheets');
