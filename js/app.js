@@ -290,6 +290,8 @@
 
   function renderWalls() {
     gWalls.innerHTML = '';
+    // wall outlines go underneath all wall fills, so where walls meet at a corner only the outer edge shows
+    var gWallBase = el('g', {}, gWalls);
     var res = U.result; if (!res) return;
     var fw = U.tab === 'formwork';
     res.walls.forEach(function (rw) {
@@ -297,7 +299,10 @@
       var pg = wallPolygon(rw);
       var sel = U.sel === rw.id;
       var hasWarn = res.warnings.some(function (x) { return x.wall === rw.id; });
-      if (pg) poly(gWalls, pg, { fill: fw ? '#26324d' : '#3a4a6a', stroke: sel ? '#F5C000' : hasWarn ? '#ff9800' : '#8fa3c7', 'stroke-width': sel ? 2.5 : 1.2, 'data-wall': rw.id, class: 'wall' });
+      if (pg) {
+        poly(gWallBase, pg, { fill: 'none', stroke: hasWarn ? '#ff9800' : '#8fa3c7', 'stroke-width': 2.4, 'stroke-linejoin': 'miter', 'pointer-events': 'none' });
+        poly(gWalls, pg, { fill: fw ? '#26324d' : '#3a4a6a', stroke: sel ? '#F5C000' : 'none', 'stroke-width': sel ? 2.5 : 0, 'data-wall': rw.id, class: 'wall' });
+      }
       // dimension label (centerline length)
       var d = { x: (w.x2 - w.x1) / rw.L, y: (w.y2 - w.y1) / rw.L };
       var mid = { x: (w.x1 + w.x2) / 2, y: (w.y1 + w.y2) / 2 };
@@ -1410,20 +1415,33 @@
       });
     }
     // thickness per side from the pieces that run along it
-    var side = function (name) {
+    var side = function (name, wallsOnly) {
       var ts = pieces.filter(function (b) {
         var on = name === 'L' ? b.x0 - bb.x0 < 3 : name === 'R' ? bb.x1 - b.x1 < 3 : name === 'B' ? b.y0 - bb.y0 < 3 : bb.y1 - b.y1 < 3;
         if (!on) return false;
         var vert = name === 'L' || name === 'R', bw = b.x1 - b.x0, bh = b.y1 - b.y0;
-        if (b.wall) return vert ? !b.horiz : b.horiz;
+        if (b.wall) {
+          // a stub (no longer than 2.5 x its thickness) is not a wall that sets the side's thickness
+          var stub = Math.hypot(b.wall.x2 - b.wall.x1, b.wall.y2 - b.wall.y1) < 2.5 * b.wall.t;
+          return (vert ? !b.horiz : b.horiz) && !(wallsOnly && stub);
+        }
+        if (wallsOnly) return false;
         return vert ? bh >= bw - 0.5 : bw >= bh - 0.5;
       }).map(function (b) { return (name === 'L' || name === 'R') ? b.x1 - b.x0 : b.y1 - b.y0; });
       return ts.length ? Math.max.apply(null, ts.map(function (t) { return Math.min(t, 36); })) : 0;
     };
-    var t = { L: side('L'), R: side('R'), B: side('B'), T: side('T') };
-    var have = ['L', 'R', 'B', 'T'].filter(function (k) { return t[k] > 0; }).length;
+    // a side counts when anything runs along it; its thickness comes from its walls. A side made only of
+    // stubs or columns (door jambs, pilasters) takes the typical thickness of the core's walls, so the
+    // four sides meet cleanly at the corners.
+    var K = ['L', 'R', 'B', 'T'];
+    var any = {}, t = {};
+    K.forEach(function (k) { any[k] = side(k) > 0; t[k] = side(k, true); });
+    var have = K.filter(function (k) { return any[k]; }).length;
     if (have < 3) return null;
-    if (!t.L) t.L = t.R; if (!t.R) t.R = t.L; if (!t.B) t.B = t.T; if (!t.T) t.T = t.B;
+    var wt = K.map(function (k) { return t[k]; }).filter(function (v) { return v > 0; }).sort(function (x, y) { return x - y; });
+    if (!wt.length) wt = K.map(function (k) { return side(k); }).filter(function (v) { return v > 0; }).sort(function (x, y) { return x - y; });
+    var typ = wt[Math.floor((wt.length - 1) / 2)];
+    K.forEach(function (k) { if (!(t[k] > 0)) t[k] = typ; });
     var r = function (v) { return Math.round(v * 8) / 8; };
     t = { L: r(t.L), R: r(t.R), B: r(t.B), T: r(t.T) };
     if (bb.x1 - bb.x0 < t.L + t.R + 12 || bb.y1 - bb.y0 < t.B + t.T + 12) return null;
