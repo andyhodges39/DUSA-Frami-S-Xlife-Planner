@@ -261,6 +261,7 @@
           <div class="muted" id="mat-sub"></div>
         </div>
         <div class="spacer"></div>
+        <label class="chk" title="Columns of the same size, height and forming share one set of formwork (reused pour to pour)"><input type="checkbox" id="mat-reuse" checked> One set per column size</label>
         <select id="mat-view" class="sel" title="How the material list is split">
           <option value="cat">Cores / Shearwalls / Columns</option>
           <option value="each">Each core and shearwall separately</option>
@@ -274,6 +275,13 @@
         <tbody></tbody>
         <tfoot></tfoot>
       </table>
+      <div id="col-sched" class="hidden">
+        <h3>Column schedule</h3>
+        <table id="col-table">
+          <thead><tr><th>Type</th><th>Size</th><th>Pour height</th><th>Forming</th><th class="r">Count</th><th>Columns</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
       <h3>Walls</h3>
       <table id="wall-table">
         <thead><tr><th>Wall</th><th>Structure</th><th>Length</th><th>Thickness</th><th>Pour height</th><th>Panel stack</th><th>Face A</th><th>Face B</th><th>Ties</th><th>Bracing</th></tr></thead>

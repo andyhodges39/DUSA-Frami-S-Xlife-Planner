@@ -871,6 +871,18 @@
     return groups.map(function (g) { return { name: g[0], rows: rows.filter(function (r) { return g[1].test(r.key); }) }; }).filter(function (g) { return g.rows.length; });
   }
   // material sections: cores, shearwalls, columns (or each structure separately, or the project total)
+  // columns with the same size, height, forming method and chamfer share one set of formwork
+  function columnTypes() {
+    var types = [], map = {};
+    (S.columns || []).forEach(function (c) {
+      var form = c.form && c.form !== 'auto' ? c.form : (S.settings.colForm || 'oc');
+      var d = [c.a, c.b].sort(function (x, y) { return x - y; });
+      var key = [d[0], d[1], c.h, form, !!c.chamfer].join('|');
+      if (!map[key]) { map[key] = { name: 'CT' + (types.length + 1), rep: c, cols: [] }; types.push(map[key]); }
+      map[key].cols.push(c);
+    });
+    return types;
+  }
   function matSections() {
     var mode = U.matView || 'cat', out = [], groups = U.groups || E.groupWalls(S.walls), cols = S.columns || [];
     var wallsOf = function (gs) { var ids = {}; gs.forEach(function (g) { g.ids.forEach(function (id) { ids[id] = 1; }); }); return S.walls.filter(function (w) { return ids[w.id]; }); };
@@ -879,7 +891,14 @@
       var r = E.compute(walls, S.settings, columns);
       out.push({ name: name, note: note, r: r, rows: E.bomRows(r.bom) });
     };
-    if (mode === 'total') { out.push({ name: 'Project total', note: '', r: U.result, rows: E.bomRows(U.result.bom) }); return out; }
+    var reuse = U.colReuse !== false, types = columnTypes();
+    var colSet = reuse ? types.map(function (t) { return t.rep; }) : cols;
+    var colNote = reuse ? 'one set per column type: ' + types.map(function (t) { return t.name + ' ' + fmt(t.rep.a) + ' x ' + fmt(t.rep.b) + ' x ' + fmt(t.rep.h) + ' (' + t.cols.length + ' col.)'; }).join(' · ')
+      : cols.map(function (c) { return c.id + ' ' + fmt(c.a) + ' x ' + fmt(c.b); }).join(' · ');
+    if (mode === 'total') {
+      var rt = reuse && cols.length ? E.compute(S.walls, S.settings, colSet) : U.result;
+      out.push({ name: 'Project total', note: reuse && cols.length ? 'columns: ' + colNote : '', r: rt, rows: E.bomRows(rt.bom) }); return out;
+    }
     var cores = groups.filter(function (g) { return g.kind === 'core'; }), shears = groups.filter(function (g) { return g.kind === 'shear'; });
     if (mode === 'each') {
       cores.concat(shears).forEach(function (g) { sec(g.name, 'walls ' + g.ids.join(', '), wallsOf([g]), []); });
@@ -887,7 +906,7 @@
       sec('Cores', cores.map(function (g) { return g.name + ' (' + g.ids.join(', ') + ')'; }).join(' · '), wallsOf(cores), []);
       sec('Shearwalls', shears.map(function (g) { return g.name + ' (' + g.ids.join(', ') + ')'; }).join(' · '), wallsOf(shears), []);
     }
-    sec('Columns', cols.map(function (c) { return c.id + ' ' + fmt(c.a) + ' x ' + fmt(c.b); }).join(' · '), [], cols);
+    sec('Columns', colNote, [], colSet);
     return out;
   }
   function renderMaterial() {
@@ -895,6 +914,14 @@
     var pc = C.PRESSURE_CLASSES.filter(function (p) { return p.psf === S.settings.pressure; })[0];
     $('mat-sub').textContent = S.name + ' · ' + new Date().toLocaleDateString('en-US') + ' · concrete pressure ' + pc.psf + ' psf · wind ' + S.settings.wind + ' psf · ' + r.stats.walls + ' walls, ' + (r.stats.columns || 0) + ' columns, ' + Math.round(r.stats.formArea).toLocaleString('en-US') + ' sq ft formwork';
     $('mat-view').value = U.matView || 'cat';
+    $('mat-reuse').checked = U.colReuse !== false;
+    var types = columnTypes(), ct = $('col-table').querySelector('tbody');
+    $('col-sched').classList.toggle('hidden', !types.length);
+    ct.innerHTML = types.map(function (t) {
+      var rc = r.columns.filter(function (x) { return x.id === t.rep.id; })[0];
+      var how = !rc || !rc.method ? 'not covered (see warnings)' : rc.method === '29A' ? 'Panels + outside corners' : 'Universal panels';
+      return '<tr><td><b>' + t.name + '</b></td><td>' + fmt(t.rep.a) + ' x ' + fmt(t.rep.b) + '</td><td>' + fmt(t.rep.h) + '</td><td>' + how + (t.rep.chamfer ? ', chamfer' : '') + '</td><td class="r"><b>' + t.cols.length + '</b></td><td>' + t.cols.map(function (c) { return c.id; }).join(', ') + '</td></tr>';
+    }).join('') + (types.length ? '<tr class="sub"><td colspan="4">Total columns</td><td class="r">' + (S.columns || []).length + '</td><td></td></tr>' : '');
     var tb = $('mat-table').querySelector('tbody'); tb.innerHTML = '';
     var total = 0, secs = matSections();
     secs.forEach(function (sc) {
@@ -934,6 +961,12 @@
       tot += st;
     });
     if (secs.length > 1) lines.push(['', '', q('Total, all sections'), '', tot.toFixed(1)].join(','));
+    var types = columnTypes();
+    if (types.length) {
+      lines.push('', q('Column schedule'), ['Type', 'Size', 'Pour height', 'Count', 'Columns'].map(q).join(','));
+      types.forEach(function (t) { lines.push([q(t.name), q(fmt(t.rep.a) + ' x ' + fmt(t.rep.b)), q(fmt(t.rep.h)), t.cols.length, q(t.cols.map(function (c) { return c.id; }).join(', '))].join(',')); });
+      lines.push([q('Total columns'), '', '', (S.columns || []).length, ''].join(','));
+    }
     download((S.name || 'project').replace(/[^\w\- ]+/g, '') + ' - material list.csv', '\ufeff' + lines.join('\r\n'), 'text/csv');
   }
   function download(name, content, type) {
@@ -1449,6 +1482,7 @@
       changed();
     };
     $('mat-view').onchange = function () { U.matView = this.value; renderMaterial(); };
+    $('mat-reuse').onchange = function () { U.colReuse = this.checked; renderMaterial(); };
     $('sel-formed').onchange = function () { var w = wallById(U.sel); if (!w) return; pushUndo(); w.formed = this.value === 'both' ? undefined : this.value; changed(); };
     onEnterBlur('col-a', function () { applyColProp('a', 'col-a', 'in'); });
     onEnterBlur('col-b', function () { applyColProp('b', 'col-b', 'in'); });
