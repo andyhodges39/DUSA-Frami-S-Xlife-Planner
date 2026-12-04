@@ -472,7 +472,7 @@
       var x0 = Infinity, y1 = -Infinity, x1 = -Infinity;
       g.walls.forEach(function (w) { x0 = Math.min(x0, w.x1, w.x2); x1 = Math.max(x1, w.x1, w.x2); y1 = Math.max(y1, w.y1 + w.t / 2, w.y2 + w.t / 2); });
       var m = W2S({ x: (x0 + x1) / 2, y: y1 });
-      txt(gWalls, m.x, m.y - (U.tab === 'concrete' ? 52 : 30), g.name, { fill: g.kind === 'core' ? '#4fc3f7' : '#a5d6a7', 'font-size': 12, 'font-weight': 800, 'letter-spacing': 1, 'pointer-events': 'none', stroke: '#0a1020', 'stroke-width': 3, 'paint-order': 'stroke' });
+      txt(gWalls, m.x, m.y - (U.tab === 'concrete' ? 52 : 30), g.name, { fill: g.kind === 'core' ? '#4fc3f7' : g.kind === 'foundation' ? '#ffb74d' : '#a5d6a7', 'font-size': 12, 'font-weight': 800, 'letter-spacing': 1, 'pointer-events': 'none', stroke: '#0a1020', 'stroke-width': 3, 'paint-order': 'stroke' });
     });
   }
   function renderColumns(fw) {
@@ -702,13 +702,13 @@
       var boxed = !!core || (grp && grp.walls.length === 4 && grp.walls.every(function (x) { return x.coreBox; }));
       $('sel-reopen').classList.toggle('hidden', !core);
       if (core) $('sel-group').textContent = (isFW() ? 'Box wall of a closed core' : 'Part of a closed core: formed as a box (see the Formwork tab)');
-      $('sel-closecore').classList.toggle('hidden', !grp || !!boxed);
+      $('sel-closecore').classList.toggle('hidden', !grp || !!boxed || grp.kind === 'foundation');
       $('sel-closeall').classList.toggle('hidden', !grp || !!boxed);
       $('sel-tocol-all').classList.toggle('hidden', !single || alike < 2);
       $('sel-tocol-all').textContent = '▣ Convert all ' + alike + ' short single walls to columns';
       if (grp && ae !== $('sel-cat')) {
         $('sel-cat').value = grp.cat || 'auto';
-        $('sel-cat').options[0].textContent = 'Auto: ' + (grp.auto === 'core' ? 'core' : 'shearwall');
+        $('sel-cat').options[0].textContent = 'Auto: ' + (grp.auto === 'core' ? 'core' : grp.auto === 'foundation' ? 'foundation walls' : 'shearwall');
         $('sel-group').textContent = grp.name + ' · walls ' + grp.ids.join(', ');
       }
       renderWallExtras(w, rw);
@@ -1044,11 +1044,12 @@
       var rt = reuse && cols.length ? E.compute(FW, S.settings, colSet) : U.result;
       out.push({ name: 'Project total', note: reuse && cols.length ? 'columns: ' + colNote : '', r: rt, rows: E.bomRows(rt.bom) }); return out;
     }
-    var cores = groups.filter(function (g) { return g.kind === 'core'; }), shears = groups.filter(function (g) { return g.kind === 'shear'; });
+    var cores = groups.filter(function (g) { return g.kind === 'core'; }), shears = groups.filter(function (g) { return g.kind === 'shear'; }), founds = groups.filter(function (g) { return g.kind === 'foundation'; });
     if (mode === 'each') {
-      cores.concat(shears).forEach(function (g) { sec(g.name, 'walls ' + g.ids.join(', '), wallsOf([g]), []); });
+      cores.concat(founds, shears).forEach(function (g) { sec(g.name, 'walls ' + g.ids.join(', '), wallsOf([g]), []); });
     } else {
       sec('Cores', cores.map(function (g) { return g.name + ' (' + g.ids.join(', ') + ')'; }).join(' · '), wallsOf(cores), []);
+      sec('Foundation walls', founds.map(function (g) { return g.name + ' (' + fmt(g.length) + ', walls ' + g.ids.join(', ') + ')'; }).join(' · '), wallsOf(founds), []);
       sec('Shearwalls', shears.map(function (g) { return g.name + ' (' + g.ids.join(', ') + ')'; }).join(' · '), wallsOf(shears), []);
     }
     // one section per column size (column type): one set of formwork reused on all columns of the type,
@@ -1802,7 +1803,8 @@
   // two parallel walls facing each other (similar length, overlapping, up to 30' apart) can be the long sides of a core
   function coreSeeds() {
     var gs = E.groupWalls(freeWalls()), seeds = gs.filter(function (g) { return g.kind === 'core'; });
-    var ws = freeWalls().filter(function (w) { return straightWall(w) && !w.coreBox; }).map(function (w) {
+    var fnd = {}; gs.forEach(function (g) { if (g.kind === 'foundation') g.ids.forEach(function (id) { fnd[id] = 1; }); });
+    var ws = freeWalls().filter(function (w) { return straightWall(w) && !w.coreBox && !fnd[w.id]; }).map(function (w) {
       var hz = Math.abs(w.x2 - w.x1) >= Math.abs(w.y2 - w.y1);
       return { w: w, hz: hz, s0: hz ? Math.min(w.x1, w.x2) : Math.min(w.y1, w.y2), s1: hz ? Math.max(w.x1, w.x2) : Math.max(w.y1, w.y2), o: hz ? w.y1 : w.x1 };
     });
