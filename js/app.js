@@ -347,6 +347,7 @@
     var gWallBase = el('g', {}, gWalls);
     var res = VR(); if (!res) return;
     var fw = U.tab === 'formwork';
+    var gS = U.tab === 'concrete' ? E.groupWalls(S.walls) : null;
     res.walls.forEach(function (rw) {
       var w = wallById(rw.id); if (!w) return;
       var pg = wallPolygon(rw);
@@ -360,7 +361,11 @@
       var d = { x: (w.x2 - w.x1) / rw.L, y: (w.y2 - w.y1) / rw.L };
       var mid = { x: (w.x1 + w.x2) / 2, y: (w.y1 + w.y2) / 2 };
       var m = W2S(mid);
-      if (rw.L * U.view.s > 40) {
+      if (U.tab === 'concrete') {
+        // Concrete tab: overall concrete length as a dimension line outside the wall, thickness inside it
+        if (pg) concreteDim(w, pg, d, gS);
+        if (w.t * U.view.s > 9) txt(gWalls, m.x, m.y, fmt(w.t), { fill: '#e3e8f2', 'font-size': 10, 'font-weight': 700, transform: 'rotate(' + readableAngle(d) + ' ' + m.x + ' ' + m.y + ')', 'pointer-events': 'none' });
+      } else if (rw.L * U.view.s > 40) {
         txt(gWalls, m.x, m.y, fmt(rw.L) + (fw ? '' : '  ·  ' + fmt(w.t)), { fill: sel ? '#F5C000' : '#e3e8f2', 'font-size': 11, 'font-weight': 700, transform: 'rotate(' + readableAngle(d) + ' ' + m.x + ' ' + m.y + ')', 'pointer-events': 'none',
           stroke: '#0a1020', 'stroke-width': 3, 'paint-order': 'stroke' });
       }
@@ -390,6 +395,40 @@
     });
   }
 
+  // dimension line on the outer side of a wall (away from the middle of its core or shearwall),
+  // covering the concrete from end to end, with extension lines and the length in whole inches
+  function concreteDim(w, pg, d, gS) {
+    var n = { x: -d.y, y: d.x }, g = (gS || []).filter(function (q) { return q.ids.indexOf(w.id) >= 0; })[0], mid = { x: (w.x1 + w.x2) / 2, y: (w.y1 + w.y2) / 2 };
+    var side = 1;
+    if (g && g.walls.length > 1) {
+      var cx = 0, cy = 0;
+      g.walls.forEach(function (q) { cx += (q.x1 + q.x2) / 2; cy += (q.y1 + q.y2) / 2; });
+      cx /= g.walls.length; cy /= g.walls.length;
+      if ((mid.x - cx) * n.x + (mid.y - cy) * n.y < 0) side = -1;
+    }
+    var nn = { x: n.x * side, y: n.y * side }, s0 = Infinity, s1 = -Infinity, o1 = -Infinity;
+    pg.forEach(function (p) {
+      var s = (p.x - w.x1) * d.x + (p.y - w.y1) * d.y, o = (p.x - w.x1) * nn.x + (p.y - w.y1) * nn.y;
+      s0 = Math.min(s0, s); s1 = Math.max(s1, s); o1 = Math.max(o1, o);
+    });
+    var len = s1 - s0;
+    if (len * U.view.s < 30) return;
+    var off = o1 + 22 / U.view.s;
+    var P = function (s, o) { return W2S({ x: w.x1 + d.x * s + nn.x * o, y: w.y1 + d.y * s + nn.y * o }); };
+    var a = P(s0, off), b = P(s1, off), col = '#9fb3d9';
+    [[P(s0, o1 + 4 / U.view.s), P(s0, off + 6 / U.view.s)], [P(s1, o1 + 4 / U.view.s), P(s1, off + 6 / U.view.s)], [a, b]].forEach(function (l) {
+      el('line', { x1: l[0].x, y1: l[0].y, x2: l[1].x, y2: l[1].y, stroke: col, 'stroke-width': 1, 'pointer-events': 'none' }, gWalls);
+    });
+    // 45° ticks at both ends
+    var sd = W2S({ x: d.x, y: d.y }), s00 = W2S({ x: 0, y: 0 }), ux = sd.x - s00.x, uy = sd.y - s00.y, ul = Math.hypot(ux, uy) || 1;
+    ux /= ul; uy /= ul;
+    [a, b].forEach(function (p) {
+      var tx = (ux - uy) * 4, ty = (uy + ux) * 4;
+      el('line', { x1: p.x - tx, y1: p.y - ty, x2: p.x + tx, y2: p.y + ty, stroke: col, 'stroke-width': 1.6, 'pointer-events': 'none' }, gWalls);
+    });
+    var tm = P((s0 + s1) / 2, off + 9 / U.view.s);
+    txt(gWalls, tm.x, tm.y, fmt(len), { fill: '#e3e8f2', 'font-size': 11, 'font-weight': 700, transform: 'rotate(' + readableAngle(d) + ' ' + tm.x + ' ' + tm.y + ')', 'pointer-events': 'none', stroke: '#0a1020', 'stroke-width': 3, 'paint-order': 'stroke' });
+  }
   function wallFrame(w) {
     var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1), d = { x: (w.x2 - w.x1) / L, y: (w.y2 - w.y1) / L };
     return { p1: { x: w.x1, y: w.y1 }, d: d, n: { x: -d.y, y: d.x }, L: L };
@@ -417,7 +456,7 @@
   function groupOf(id) { return (U.groups || []).filter(function (g) { return g.ids.indexOf(id) >= 0; })[0]; }
   function renderGroupLabels() {
     // Structure tab: a closed core shows its box as a dashed outline around the walls as drawn
-    if (U.tab !== 'formwork') (S.cores || []).forEach(function (k) {
+    if (U.tab === 'structure') (S.cores || []).forEach(function (k) {
       var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       k.walls.forEach(function (w) {
         var hz = Math.abs(w.x2 - w.x1) >= Math.abs(w.y2 - w.y1);
@@ -431,7 +470,7 @@
       var x0 = Infinity, y1 = -Infinity, x1 = -Infinity;
       g.walls.forEach(function (w) { x0 = Math.min(x0, w.x1, w.x2); x1 = Math.max(x1, w.x1, w.x2); y1 = Math.max(y1, w.y1 + w.t / 2, w.y2 + w.t / 2); });
       var m = W2S({ x: (x0 + x1) / 2, y: y1 });
-      txt(gWalls, m.x, m.y - 30, g.name, { fill: g.kind === 'core' ? '#4fc3f7' : '#a5d6a7', 'font-size': 12, 'font-weight': 800, 'letter-spacing': 1, 'pointer-events': 'none', stroke: '#0a1020', 'stroke-width': 3, 'paint-order': 'stroke' });
+      txt(gWalls, m.x, m.y - (U.tab === 'concrete' ? 52 : 30), g.name, { fill: g.kind === 'core' ? '#4fc3f7' : '#a5d6a7', 'font-size': 12, 'font-weight': 800, 'letter-spacing': 1, 'pointer-events': 'none', stroke: '#0a1020', 'stroke-width': 3, 'paint-order': 'stroke' });
     });
   }
   function renderColumns(fw) {
@@ -1263,7 +1302,7 @@
   }
   function renderPdf() {
     gPdf.innerHTML = '';
-    if (!P.doc || !P.img || !P.show) return;
+    if (!P.doc || !P.img || !P.show || U.tab === 'concrete') return;
     var k = pdfK(), tl = W2S({ x: 0, y: P.vh * k });
     el('image', { href: P.img, x: tl.x, y: tl.y, width: P.vw * k * U.view.s, height: P.vh * k * U.view.s, preserveAspectRatio: 'none',
       style: 'filter:invert(1) hue-rotate(180deg);opacity:' + P.op, 'pointer-events': 'none' }, gPdf);
@@ -1420,7 +1459,7 @@
     $('view-material').classList.toggle('hidden', t !== 'material');
     $('view-sheets').classList.toggle('hidden', t !== 'sheets');
     if (t === 'sheets') renderSheets();
-    $('card-legend').classList.toggle('hidden', t === 'structure');
+    $('card-legend').classList.toggle('hidden', t === 'structure' || t === 'concrete');
     endChain(); U.rectFirst = null;
     updatePanels();
     setTimeout(renderAll, 0);
