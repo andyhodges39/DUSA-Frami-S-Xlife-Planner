@@ -1222,7 +1222,8 @@
   function extractSegments(lib, ol, vp) {
     var O = lib.OPS, Ut = lib.Util, ctm = [1, 0, 0, 1, 0, 0], stack = [], out = [];
     // filled areas (CAD poché): each fill keeps its rings and its fill colour, so walls can be read from the grey fill
-    var fills = [], rings = [], fillRGB = [0, 0, 0], cstack = [];
+    var fills = [], rings = [], fillRGB = [0, 0, 0], cstack = [], strokeRGB = [0, 0, 0], lw = 1, lwScale = 1, hatch = [], dots = [], outl = [];
+    var greyRGB = function (c) { var mx = Math.max(c[0], c[1], c[2]), mn = Math.min(c[0], c[1], c[2]); return mx - mn <= 16 && mx >= 70 && mx <= 240; };
     var toRGB = function (a) {
       if (!a) return null;
       if (typeof a[0] === 'string') { var h = a[0].replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
@@ -1234,17 +1235,59 @@
       if (fn === O.setFillRGBColor) fillRGB = toRGB(args) || fillRGB;
       else if (fn === O.setFillGray) fillRGB = [args[0] * 255, args[0] * 255, args[0] * 255];
       else if (fn === O.setFillCMYKColor) fillRGB = [255 * (1 - args[0]) * (1 - args[3]), 255 * (1 - args[1]) * (1 - args[3]), 255 * (1 - args[2]) * (1 - args[3])];
+      else if (fn === O.setStrokeRGBColor) strokeRGB = toRGB(args) || strokeRGB;
+      else if (fn === O.setStrokeGray) strokeRGB = [args[0] * 255, args[0] * 255, args[0] * 255];
+      else if (fn === O.setStrokeCMYKColor) strokeRGB = [255 * (1 - args[0]) * (1 - args[3]), 255 * (1 - args[1]) * (1 - args[3]), 255 * (1 - args[2]) * (1 - args[3])];
+      else if (fn === O.setLineWidth) lw = args[0];
+      else if ((fn === O.stroke || fn === O.closeStroke) && rings.length && lw * lwScale < 2 && greyRGB(strokeRGB)) {
+        // grey hatch lines (concrete poché drawn as close parallel strokes): kept to be painted into areas below
+        rings.forEach(function (r) {
+          if (r.curved || r.length < 2) return;
+          var len = 0; for (var k = 1; k < r.length; k++) len += Math.hypot(r[k][0] - r[k - 1][0], r[k][1] - r[k - 1][1]);
+          if (len > 2) hatch.push({ pts: r, w: Math.max(lw * lwScale, 0.3), rgb: strokeRGB.slice() });
+          else if (len < 0.5) dots.push(r[0]);
+        });
+        rings = [];
+      }
+      else if ((fn === O.stroke || fn === O.closeStroke) && rings.length && Math.max(strokeRGB[0], strokeRGB[1], strokeRGB[2]) < 70) {
+        // dark outlined rectangles: column outlines when filled with concrete stipple (checked below)
+        rings.forEach(function (r) {
+          var pts = r.slice(); if (pts.length === 5 && Math.hypot(pts[4][0] - pts[0][0], pts[4][1] - pts[0][1]) < 0.1) pts.pop();
+          if (pts.length !== 4 || r.curved || !(r.closed || fn === O.closeStroke || r.length === 5 || r.length === 4)) return;
+          var xs = pts.map(function (q) { return q[0]; }), ys = pts.map(function (q) { return q[1]; });
+          var bx = [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)];
+          var axis = pts.every(function (q, k) { var n = pts[(k + 1) % 4]; return Math.abs(q[0] - n[0]) < 0.1 || Math.abs(q[1] - n[1]) < 0.1; });
+          if (axis && bx[2] - bx[0] > 1 && bx[3] - bx[1] > 1) outl.push(bx);
+        });
+        rings = [];
+      }
+      else if ((fn === O.stroke || fn === O.closeStroke) && rings.length && lw * lwScale >= 2) {
+        // concrete drawn as a thick grey line (a wall stroked to its thickness): each stretch of the line
+        // becomes a filled rectangle as wide as the line, so it reads like grey poché
+        var W2 = lw * lwScale / 2;
+        rings.forEach(function (r) {
+          if (r.curved) return;
+          var pts = r.slice(); if ((r.closed || fn === O.closeStroke) && pts.length > 2) pts.push(pts[0]);
+          for (var k = 0; k + 1 < pts.length; k++) {
+            var a = pts[k], b = pts[k + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 0.05) continue;
+            var ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, nx = -uy * W2, ny = ux * W2, ex = ux * W2, ey = uy * W2;
+            fills.push({ rgb: strokeRGB.slice(), stroked: true, eo: false, rings: [[[a[0] - ex + nx, a[1] - ey + ny], [b[0] + ex + nx, b[1] + ey + ny], [b[0] + ex - nx, b[1] + ey - ny], [a[0] - ex - nx, a[1] - ey - ny]]] });
+          }
+        });
+        rings = [];
+      }
       else if (FILLS.indexOf(fn) >= 0) {
         if (rings.length) fills.push({ rgb: fillRGB.slice(), rings: rings, eo: fn === O.eoFill || fn === O.eoFillStroke || fn === O.closeEOFillStroke });
         rings = [];
       } else if (fn === O.stroke || fn === O.closeStroke || fn === O.endPath) rings = [];
-      if (fn === O.save) { stack.push(ctm.slice()); cstack.push(fillRGB.slice()); }
-      else if (fn === O.restore) { ctm = stack.pop() || ctm; fillRGB = cstack.pop() || fillRGB; }
+      if (fn === O.save) { stack.push(ctm.slice()); cstack.push([fillRGB.slice(), strokeRGB.slice(), lw]); }
+      else if (fn === O.restore) { ctm = stack.pop() || ctm; var cs = cstack.pop(); if (cs) { fillRGB = cs[0]; strokeRGB = cs[1]; lw = cs[2]; } }
       else if (fn === O.transform) ctm = Ut.transform(ctm, args);
       else if (fn === O.paintFormXObjectBegin) { stack.push(ctm.slice()); if (args && args[0]) ctm = Ut.transform(ctm, args[0]); }
       else if (fn === O.paintFormXObjectEnd) ctm = stack.pop() || ctm;
       else if (fn === O.constructPath) {
         var M = Ut.transform(vp.transform, ctm), sub = args[0], co = args[1], j = 0, cur = null, start = null, ring = null;
+        lwScale = Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2]));
         rings = [];
         var addPt = function (p) { if (!ring) { ring = []; rings.push(ring); } ring.push(p); };
         var ap = function (x, y) { return Ut.applyTransform([x, y], M); };
@@ -1260,9 +1303,24 @@
             var r0 = ap(x, y), r1 = ap(x + w, y), r2 = ap(x + w, y + h), r3 = ap(x, y + h);
             push(r0, r1); push(r1, r2); push(r2, r3); push(r3, r0); cur = start = r0;
             rings.push([r0, r1, r2, r3]); ring = null;
-          } else if (op === O.closePath) { push(cur, start); cur = start; ring = null; }
+          } else if (op === O.closePath) { push(cur, start); cur = start; if (ring) ring.closed = true; ring = null; }
         }
       }
+    }
+    if (hatch.length >= 50) hatchAreas(hatch, vp).forEach(function (f) { fills.push(f); });
+    // columns drawn as a dark outline full of concrete stipple (grey dots much denser than a slab's dot
+    // pattern): the outline becomes a grey filled column
+    if (outl.length && dots.length) {
+      var cell = 4, grid = {};
+      dots.forEach(function (d) { var k = Math.floor(d[0] / cell) + ',' + Math.floor(d[1] / cell); (grid[k] = grid[k] || []).push(d); });
+      var slabDensity = dots.length / (vp.width * vp.height);
+      outl.forEach(function (b) {
+        var n = 0, area = (b[2] - b[0]) * (b[3] - b[1]);
+        for (var gx = Math.floor(b[0] / cell); gx <= Math.floor(b[2] / cell); gx++) for (var gy = Math.floor(b[1] / cell); gy <= Math.floor(b[3] / cell); gy++) {
+          (grid[gx + ',' + gy] || []).forEach(function (d) { if (d[0] > b[0] && d[0] < b[2] && d[1] > b[1] && d[1] < b[3]) n++; });
+        }
+        if (n >= 8 && n / area > Math.max(0.25, 3 * slabDensity)) fills.push({ rgb: [150, 150, 150], stipple: true, eo: false, rings: [[[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]]] });
+      });
     }
     // grey fills only: not white, not black, not coloured
     // walls read only the lighter concrete grey; isolated columns may be drawn a shade darker
@@ -1270,9 +1328,59 @@
     P.fills = fills.filter(function (f) { return grey(f, 110); });
     P.colFills = fills.filter(function (f) { return grey(f, 70); });
     P.allFills = fills;
+    // framed boxes on the sheet (key plan, legend, schedules, notes): nothing inside them is detected
+    P.frames = outl.filter(function (b) { var w = b[2] - b[0], h = b[3] - b[1]; return w > 0.04 * vp.width && h > 0.04 * vp.height && w < 0.6 * vp.width && h < 0.6 * vp.height; });
     return out;
   }
 
+  // Paint grey hatch lines onto a grid, close the small gaps between the lines, and return the painted
+  // areas as filled rectangles (rows of pixels merged into blocks), so hatched concrete reads like grey poché.
+  function hatchAreas(hatch, vp) {
+    var R = 2, W = Math.ceil(vp.width * R), H = Math.ceil(vp.height * R);
+    if (W * H > 40e6) { R = Math.sqrt(40e6 / (vp.width * vp.height)); W = Math.ceil(vp.width * R); H = Math.ceil(vp.height * R); }
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var g = cv.getContext('2d'); g.lineCap = 'butt'; g.lineJoin = 'miter'; g.strokeStyle = '#000';
+    var rgb = hatch[0].rgb;
+    hatch.forEach(function (h) {
+      g.lineWidth = Math.max(1, h.w * R);
+      g.beginPath(); g.moveTo(h.pts[0][0] * R, h.pts[0][1] * R);
+      for (var k = 1; k < h.pts.length; k++) g.lineTo(h.pts[k][0] * R, h.pts[k][1] * R);
+      g.stroke();
+    });
+    var data = g.getImageData(0, 0, W, H).data, on = new Uint8Array(W * H), i, x, y;
+    for (i = 0; i < W * H; i++) on[i] = data[i * 4 + 3] > 60 ? 1 : 0;
+    // closing (dilate then erode) by r pixels: joins the hatch lines into one solid area without growing it
+    var r = Math.max(1, Math.round(R * 1.2));
+    var pass = function (src, grow) {
+      var a = new Uint8Array(W * H), b = new Uint8Array(W * H), v, run;
+      for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+        v = grow ? 0 : 1;
+        for (var d = -r; d <= r; d++) { var xx = x + d; var q = xx < 0 || xx >= W ? (grow ? 0 : 1) : src[y * W + xx]; if (grow ? q : !q) { v = grow ? 1 : 0; break; } }
+        a[y * W + x] = v;
+      }
+      for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+        v = grow ? 0 : 1;
+        for (var e = -r; e <= r; e++) { var yy = y + e; var q2 = yy < 0 || yy >= H ? (grow ? 0 : 1) : a[yy * W + x]; if (grow ? q2 : !q2) { v = grow ? 1 : 0; break; } }
+        b[y * W + x] = v;
+      }
+      return b;
+    };
+    on = pass(pass(on, true), false);
+    // hatch stops under the wall's outline: grow by half an outline width (about 1/2pt) to reach its edge
+    r = Math.max(1, Math.round(R * 0.5)); on = pass(on, true);
+    // rows of runs, stacked into rectangles while the run stays the same
+    var open = {}, rects = [];
+    for (y = 0; y <= H; y++) {
+      var runs = {};
+      if (y < H) for (x = 0; x < W; x++) if (on[y * W + x]) { var x0 = x; while (x < W && on[y * W + x]) x++; runs[x0 + ',' + x] = [x0, x]; }
+      Object.keys(open).forEach(function (k) { if (!runs[k]) { rects.push(open[k]); delete open[k]; } });
+      Object.keys(runs).forEach(function (k) { if (open[k]) open[k][3] = y + 1; else open[k] = [runs[k][0], y, runs[k][1], y + 1]; });
+    }
+    return rects.filter(function (q) { return (q[2] - q[0]) >= 2 && (q[3] - q[1]) >= 1; }).map(function (q) {
+      var a0 = q[0] / R, b0 = q[1] / R, a1 = q[2] / R, b1 = q[3] / R;
+      return { rgb: rgb, hatch: true, eo: false, rings: [[[a0, b0], [a1, b0], [a1, b1], [a0, b1]]] };
+    });
+  }
   function detectScaleText(str) {
     var m = str.replace(/[’′]/g, "'").replace(/[”″]/g, '"').match(/(\d+\s*\d*\/\d+|\d+)\s*"?\s*=\s*1\s*'\s*-?\s*0?\s*"?/);
     if (!m) return;
@@ -1371,8 +1479,10 @@
       var c = vals.filter(function (v) { return v > 0.6 * size && last - v > 0.02 * size; });
       return c.length ? c[0] : null;
     };
-    var xe = edge(vx, W), ye = edge(hy, H);
-    return function (x, y) { return (xe == null || x < xe) && (ye == null || y < ye); };
+    var xe = edge(vx, W), ye = edge(hy, H), fr = P.frames || [];
+    return function (x, y) {
+      return (xe == null || x < xe) && (ye == null || y < ye) && !fr.some(function (b) { return x > b[0] && x < b[2] && y > b[1] && y < b[3]; });
+    };
   }
   function detectFromPdf() {
     if (!P.segs.length) { pdfStatus('This page has no vector lines to detect walls from.', true); return; }
