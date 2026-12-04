@@ -1353,6 +1353,23 @@
       found = window.FramiDetect.detectFilledWalls(polys, { tMin: tMin, tMax: tMax });
       // a short "wall" that is really one of the columns: keep it as a column
       var inCol = function (c, x, y) { return Math.abs(x - c.x) <= c.a / 2 + 1 && Math.abs(y - c.y) <= c.b / 2 + 1; };
+      // ...unless the piece touches another wall: then it is part of that wall (a thickened wall end,
+      // a return at a core corner), not a separate column
+      var touches = function (c, w) {
+        var mx = (w.x1 + w.x2) / 2, my = (w.y1 + w.y2) / 2;
+        if (inCol(c, mx, my)) return false;
+        var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); if (L < 1) return false;
+        var ux = (w.x2 - w.x1) / L, uy = (w.y2 - w.y1) / L, g = 2;
+        return [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]].some(function (k) {
+          var x = c.x + k[0] * (c.a / 2 + g), y = c.y + k[1] * (c.b / 2 + g);
+          var s = (x - w.x1) * ux + (y - w.y1) * uy, d = Math.abs((x - w.x1) * -uy + (y - w.y1) * ux);
+          return s > -g && s < L + g && d < w.t / 2 + g;
+        });
+      };
+      cols = cols.filter(function (c) {
+        var own = found.filter(function (f) { return inCol(c, (f.x1 + f.x2) / 2, (f.y1 + f.y2) / 2); });
+        return !(own.length && found.some(function (w) { return own.indexOf(w) < 0 && touches(c, w); }));
+      });
       found = found.filter(function (f) { var mx = (f.x1 + f.x2) / 2, my = (f.y1 + f.y2) / 2; return !cols.some(function (c) { return inCol(c, mx, my); }); });
       // drop columns already in the plan or lying inside a wall
       var inWall = function (c, w) {
