@@ -695,7 +695,7 @@
       if (ae !== $('sel-h')) $('sel-h').value = fmt(w.h);
       $('card-sel').querySelector('.card-hdr').textContent = 'SELECTED WALL · ' + w.id;
       if (ae !== $('sel-formed')) $('sel-formed').value = w.formed || 'both';
-      var grp = groupOf(w.id);
+      var grp = groupOf(w.id) || E.groupWalls(S.walls).filter(function (q) { return q.ids.indexOf(w.id) >= 0; })[0];
       var single = grp && grp.ids.length === 1 && columnLike(w), alike = isolatedColumnWalls().length;
       $('sel-tocol').classList.toggle('hidden', !single);
       var core = coreOf(w.id);
@@ -1737,7 +1737,8 @@
     var grow = function (b) { bb.x0 = Math.min(bb.x0, b.x0); bb.x1 = Math.max(bb.x1, b.x1); bb.y0 = Math.min(bb.y0, b.y0); bb.y1 = Math.max(bb.y1, b.y1); };
     pieces.forEach(grow);
     // take in the other walls and column stubs that lie inside or overlap the outline (2" tolerance)
-    var others = freeWalls().filter(function (w) { return !used[w.id] && !w.coreBox && straight(w); }).map(pieceBox).concat(freeCols().filter(function (c) { return !used[c.id]; }).map(pieceBox));
+    var notCore = function (w) { return w.cat === 'shear' || w.cat === 'foundation'; };
+    var others = freeWalls().filter(function (w) { return !used[w.id] && !w.coreBox && straight(w) && !notCore(w); }).map(pieceBox).concat(freeCols().filter(function (c) { return !used[c.id]; }).map(pieceBox));
     for (var again = true; again;) {
       again = false;
       others.forEach(function (b) {
@@ -1804,7 +1805,7 @@
   function coreSeeds() {
     var gs = E.groupWalls(freeWalls()), seeds = gs.filter(function (g) { return g.kind === 'core'; });
     var fnd = {}; gs.forEach(function (g) { if (g.kind === 'foundation') g.ids.forEach(function (id) { fnd[id] = 1; }); });
-    var ws = freeWalls().filter(function (w) { return straightWall(w) && !w.coreBox && !fnd[w.id]; }).map(function (w) {
+    var ws = freeWalls().filter(function (w) { return straightWall(w) && !w.coreBox && !fnd[w.id] && w.cat !== 'shear' && w.cat !== 'foundation'; }).map(function (w) {
       var hz = Math.abs(w.x2 - w.x1) >= Math.abs(w.y2 - w.y1);
       return { w: w, hz: hz, s0: hz ? Math.min(w.x1, w.x2) : Math.min(w.y1, w.y2), s1: hz ? Math.max(w.x1, w.x2) : Math.max(w.y1, w.y2), o: hz ? w.y1 : w.x1 };
     });
@@ -1826,6 +1827,67 @@
     if (!walls.length) { flash('No walls inside that rectangle'); return; }
     closeCores([{ seed: true, ids: walls.map(function (w) { return w.id; }), walls: walls, cols: cols }]);
   }
+  // A core whose walls run on past a closed shaft (an elevator box with a wall or a C running off it): the box
+  // is the shaft, the rectangle of wall centre lines that leaves the least open length, not the outline of
+  // everything. Returns null when the whole outline is the box.
+  function shaftBox(cb) {
+    var ws = cb.walls.map(wallById).filter(function (w) { return w && straightWall(w); });
+    if (ws.length < 3) return null;
+    var seg = ws.map(function (w) {
+      var hz = Math.abs(w.x2 - w.x1) >= Math.abs(w.y2 - w.y1);
+      return { w: w, hz: hz, o: hz ? (w.y1 + w.y2) / 2 : (w.x1 + w.x2) / 2, s0: hz ? Math.min(w.x1, w.x2) : Math.min(w.y1, w.y2), s1: hz ? Math.max(w.x1, w.x2) : Math.max(w.y1, w.y2), t: w.t };
+    });
+    var uniq = function (a) { a.sort(function (p, q) { return p - q; }); return a.filter(function (v, i) { return !i || v - a[i - 1] > 1; }); };
+    var xs = uniq(seg.filter(function (q) { return !q.hz; }).map(function (q) { return q.o; }));
+    var ys = uniq(seg.filter(function (q) { return q.hz; }).map(function (q) { return q.o; }));
+    if (xs.length < 2 || ys.length < 2) return null;
+    // open (uncovered) length of one side: line at o, from a to b
+    var open = function (hz, o, a, b) {
+      var iv = seg.filter(function (q) { return q.hz === hz && Math.abs(q.o - o) < q.t / 2 + 1 && q.s1 > a && q.s0 < b; })
+        .map(function (q) { return [Math.max(a, q.s0), Math.min(b, q.s1)]; }).sort(function (p, q) { return p[0] - q[0]; });
+      var cov = 0, c0 = null, c1 = null;
+      iv.forEach(function (v) { if (c1 == null || v[0] > c1) { if (c1 != null) cov += c1 - c0; c0 = v[0]; c1 = v[1]; } else c1 = Math.max(c1, v[1]); });
+      if (c1 != null) cov += c1 - c0;
+      return b - a - cov;
+    };
+    var rate = function (x0, x1, y0, y1) {
+      var g = [open(true, y0, x0, x1), open(true, y1, x0, x1), open(false, x0, y0, y1), open(false, x1, y0, y1)];
+      var sides = [x1 - x0, x1 - x0, y1 - y0, y1 - y0];
+      // every side must have wall along at least a quarter of it
+      if (g.some(function (v, i) { return v > 0.75 * sides[i]; })) return null;
+      return g.reduce(function (p, q) { return p + q; }, 0);
+    };
+    var full = rate(xs[0], xs[xs.length - 1], ys[0], ys[ys.length - 1]);
+    var best = null;
+    for (var i = 0; i < xs.length; i++) for (var j = i + 1; j < xs.length; j++) for (var k = 0; k < ys.length; k++) for (var l = k + 1; l < ys.length; l++) {
+      var x0 = xs[i], x1 = xs[j], y0 = ys[k], y1 = ys[l];
+      if (x1 - x0 < 48 || y1 - y0 < 48) continue;
+      if (i === 0 && j === xs.length - 1 && k === 0 && l === ys.length - 1) continue;
+      var g = rate(x0, x1, y0, y1);
+      if (g == null) continue;
+      if (!best || g < best.g - 1 || (Math.abs(g - best.g) <= 1 && (x1 - x0) * (y1 - y0) > best.area)) best = { g: g, x0: x0, x1: x1, y0: y0, y1: y1, area: (x1 - x0) * (y1 - y0) };
+    }
+    if (!best || (full != null && best.g > 0.5 * full)) return null;
+    // walls (and their thickness) on each side of the shaft; the parts past it stay as walls
+    var on = function (q) { return q.hz ? (Math.abs(q.o - best.y0) < q.t / 2 + 1 || Math.abs(q.o - best.y1) < q.t / 2 + 1) && q.s1 > best.x0 + 1 && q.s0 < best.x1 - 1
+      : (Math.abs(q.o - best.x0) < q.t / 2 + 1 || Math.abs(q.o - best.x1) < q.t / 2 + 1) && q.s1 > best.y0 + 1 && q.s0 < best.y1 - 1; };
+    var tOf = function (hz, o) { var ts = seg.filter(function (q) { return q.hz === hz && Math.abs(q.o - o) < q.t / 2 + 1; }).map(function (q) { return q.t; }).sort(); return ts.length ? ts[Math.floor(ts.length / 2)] : cb.t.L; };
+    var t = { L: tOf(false, best.x0), R: tOf(false, best.x1), B: tOf(true, best.y0), T: tOf(true, best.y1) };
+    var absW = [], rest = [];
+    seg.forEach(function (q) {
+      if (!on(q)) return;
+      absW.push(q.w.id);
+      var lo = q.hz ? best.x0 : best.y0, hi = q.hz ? best.x1 : best.y1, w = q.w;
+      var piece = function (a, c) {
+        if (c - a < 6) return;
+        rest.push(q.hz ? { x1: a, y1: q.o, x2: c, y2: q.o, t: w.t, h: w.h, cat: w.cat } : { x1: q.o, y1: a, x2: q.o, y2: c, t: w.t, h: w.h, cat: w.cat });
+      };
+      piece(q.s0, lo); piece(hi, q.s1);
+    });
+    var bb = { x0: best.x0 - t.L / 2, x1: best.x1 + t.R / 2, y0: best.y0 - t.B / 2, y1: best.y1 + t.T / 2 };
+    var cols = cb.cols.filter(function (id) { var c = (S.columns || []).filter(function (x) { return x.id === id; })[0]; return c && c.x > bb.x0 - 2 && c.x < bb.x1 + 2 && c.y > bb.y0 - 2 && c.y < bb.y1 + 2; });
+    return { bb: bb, t: t, absW: absW, rest: rest, cols: cols };
+  }
   function closeCores(seeds, quiet, mustInclude) {
     var done = 0;
     if (!quiet) pushUndo();
@@ -1843,13 +1905,27 @@
         if (cb && (!best || cb.have > best.have || (cb.have === best.have && cb.area < best.area))) best = cb;
       });
       if (!best) break;
-      var cb = best, t = cb.t, RI = C.roundIn;
+      var cb = best, RI = C.roundIn, sub = shaftBox(cb);
+      if (sub) { cb.bb = sub.bb; cb.t = sub.t; cb.walls = sub.absW; cb.cols = sub.cols; }
+      var t = cb.t;
       var b = { x0: RI(cb.bb.x0), y0: RI(cb.bb.y0), x1: RI(cb.bb.x1), y1: RI(cb.bb.y1) };
       t = { L: RI(t.L), R: RI(t.R), B: RI(t.B), T: RI(t.T) };
       // the drawn walls stay as they are (Structure tab); the box replaces them for forming
       var core = { id: 'K' + (S.nextId++), absW: cb.walls.slice(), absC: cb.cols.slice(), walls: [] };
+
       var xl = b.x0 + t.L / 2, xr = b.x1 - t.R / 2, yb = b.y0 + t.B / 2, yt = b.y1 - t.T / 2;
-      [[xl, yb, xr, yb, t.B], [xr, yb, xr, yt, t.R], [xr, yt, xl, yt, t.T], [xl, yt, xl, yb, t.L]].forEach(function (q) {
+      var sides = [[xl, yb, xr, yb, t.B], [xr, yb, xr, yt, t.R], [xr, yt, xl, yt, t.T], [xl, yt, xl, yb, t.L]];
+      // a wall that runs on past the shaft in line with one of its sides: that box side runs on with it
+      // (the shaft's other wall then meets it as a T); the rest of the walls are formed as drawn
+      if (sub) sub.rest.forEach(function (q) {
+        var hz = Math.abs(q.y2 - q.y1) < 1, a = hz ? Math.min(q.x1, q.x2) : Math.min(q.y1, q.y2), c = hz ? Math.max(q.x1, q.x2) : Math.max(q.y1, q.y2), o = hz ? q.y1 : q.x1;
+        var sd = sides.filter(function (z) { return hz ? (z[1] === z[3] && Math.abs(z[1] - o) <= q.t / 2 + 1) : (z[0] === z[2] && Math.abs(z[0] - o) <= q.t / 2 + 1); })[0];
+        if (!sd) return;
+        if (hz) { var lo = Math.min(sd[0], sd[2], a), hi = Math.max(sd[0], sd[2], c); if (sd[0] < sd[2]) { sd[0] = lo; sd[2] = hi; } else { sd[0] = hi; sd[2] = lo; } }
+        else { var lo2 = Math.min(sd[1], sd[3], a), hi2 = Math.max(sd[1], sd[3], c); if (sd[1] < sd[3]) { sd[1] = lo2; sd[3] = hi2; } else { sd[1] = hi2; sd[3] = lo2; } }
+      });
+      // the corners where a side was run on are now T-walls: move the other side's end onto the face
+      sides.forEach(function (q) {
         core.walls.push({ id: 'W' + (S.nextId++), x1: q[0], y1: q[1], x2: q[2], y2: q[3], t: q[4], h: cb.h, cat: 'core', coreBox: true });
       });
       if (!S.cores) S.cores = [];
@@ -2038,9 +2114,24 @@
     $('sel-tocol').onclick = function () { var w = wallById(U.sel); if (w) convertToColumns([w]); };
     $('sel-tocol-all').onclick = function () { convertToColumns(isolatedColumnWalls()); };
     $('sel-cat').onchange = function () {
-      var g = groupOf(U.sel); if (!g) return; pushUndo();
+      // the walls as drawn that this choice applies to: the selected wall's structure, or, for a box wall of
+      // a closed core, the walls that core was made from
+      var k = coreOf(U.sel), ids = {};
+      if (k) k.absW.forEach(function (id) { ids[id] = 1; });
+      else {
+        var gS = E.groupWalls(S.walls).filter(function (q) { return q.ids.indexOf(U.sel) >= 0; })[0] || groupOf(U.sel);
+        if (!gS) return;
+        gS.ids.forEach(function (id) { ids[id] = 1; });
+      }
+      pushUndo();
       var v = this.value === 'auto' ? undefined : this.value;
-      g.ids.forEach(function (id) { var w = wallById(id); if (w) { if (v) w.cat = v; else delete w.cat; } });
+      S.walls.forEach(function (w) { if (ids[w.id]) { if (v) w.cat = v; else delete w.cat; } });
+      // shearwalls and foundation walls are formed as drawn: any core box made from them is reopened
+      if (v === 'shear' || v === 'foundation') {
+        var n0 = (S.cores || []).length;
+        S.cores = (S.cores || []).filter(function (c) { return !c.absW.some(function (id) { return ids[id]; }); });
+        if (S.cores.length < n0) { if (!wallById(U.sel)) U.sel = Object.keys(ids)[0] || null; flash('Formed as drawn: the closed box was taken off'); }
+      }
       changed();
     };
     $('mat-view').onchange = function () { U.matView = this.value; renderMaterial(); };
