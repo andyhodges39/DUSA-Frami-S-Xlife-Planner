@@ -1,0 +1,10124 @@
+Standard System Drawings
+NORTH AMERICA
+
+Download Doka Frami S Xlife User Information @
+www.doka.com/us/system-groups/doka-wall-systems/framed-formwork/frami-s-xlife/index
+
+www.twitter.com/
+doka_usa
+www.facebook.com/
+DokaNorthAmerica
+
+Frami S Xlife Formwork System Standards
+
+www.linkedin.com/
+company/doka-com
+www.instagram.com/
+DokaNorthAmerica
+
+Frami S Xlife Column Formwork
+Details (A020)
+A
+
+Drawing Index, General safety notes, & System Components (Sheet A001 to A003)
+
+B Joining the gangs & Hardware Connections (Sheet A007 to A010, & A012)
+C Form-Tie Systems (Sheet A007)
+
+www.youtube.com/
+DokaNorthAmerica
+
+D Length Adjustment (Sheet A007 to A010, & A012)
+E 90° Corners, T-Walls, & Column Formwork (Sheet A010 to A013, & A020)
+
+24 x 36
+
+F Acute & Obtuse-angled Corners (Sheet A010 & A015)
+G Pilasters, Bulkheads & Overlap Details (Sheet A010, A016, A017, & A018)
+
+ARCH D
+
+H Vertical Stacking of panels (Multi-panel Gangs: sheet A019, Fillers: sheet A009)
+
+For Concrete Pour Rate & Frami Wall Design
+Calcualtor, follow Doka Tools FREE download @
+www.doka.com/us/home/apps/Doka-Tools-App
+
+NEAREST DOKA OFFICE:
+
+Doka USA Northeast Office
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+I Plumbing & Bracing Accessories (Sheet A004 to A006)
+J Working Platforms / Walkways (Sheet A004)
+
+HOME OFFICE:
+
+K Crane & Shaft Platform Setting / resetting (Sheet A002 & A021)
+
+Doka USA Headquarters
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Phone: (888) DokaUSA
+
+DOKA DRAWING SHEET INDEX
+
+SHEET
+NUMBER
+
+DOKA FRAMI S STANDARD DRAWING SHEET INDEX
+
+REVISION
+SHEET NAME
+a
+
+b
+
+c
+
+d
+
+e
+
+SHEET
+NUMBER
+A000
+A001
+A002
+A003
+A004
+A005
+A006
+A007
+A008
+A009
+A010
+A011
+A012
+A013
+A014
+A015
+A016
+A017
+A018
+A019
+A020
+
+24 x 36
+
+A021
+A022
+
+REVISION
+SHEET NAME
+a
+COVER SHEET & FORMWORK SYSTEM
+DETAIL CONTENTS
+DRAWING SHEET INDEX & FRAMI S XLIFE
+LEGENDS
+GENERAL SAFETY NOTES - FRAMI S XLIFE
+FORMWORK SYSTEM STANDARDS
+SYSTEM COMPONENTS - FRAMI S XLIFE
+FORMWORK SYSTEM STANDARDS
+BRACING & WALKWAY ATTACHMENT
+DETAILS - FRAMI S XLIFE FORMWORK
+SYSTEM STANDARDS
+PLUMBING & BRACING DETAILS - FRAMI S
+XLIFE FORMWORK SYSTEM STANDARDS
+DOKA EXPRESS ANCHOR DETAILS - FRAMI S
+XLIFE FORMWORK SYSTEM STANDARDS
+PANEL JOINING & FORM-TIME DETAILS FRAMI S XLIFE FORMWORK SYSTEM
+STANDARDS
+STEEL FILLER & HARDWARE DETAILS - FRAMI
+S XLIFE FORMWORK SYSTEM STANDARDS
+STEEL / JOB BUILT FILLER & HARDWARE
+DETIALS - FRAMI S XLIFE FORMWORK
+SYSTEM STANDARDS
+INCREASED TENSILE LOAD DETIALS - FRAMI
+S XLIFE FORMWORK SYSTEM STANDARDS
+90° CORNER DETAILS - FRAMI S XLIFE
+FORMWORK SYSTEM STANDARDS
+90° CORNERS & UNIVERSAL PANEL CORNER
+DETAILS - FRAMI S XLIFE SYSTEM
+STANDARDS
+PILASTER DETAILS - FRAMI S XLIFE
+SYSTEMS STANDARDS
+T-WALL DETAILS - FRAMI S XLIFE SYSTEMS
+STANDARDS
+HINGED (ANGLED) CORNER DETAILS - FRAMI
+S XLIFE SYSTEMS STANDARDS
+BULKHEAD DETAILS - FRAMI S XLIFE
+SYSTEMS STANDARDS
+BULKHEAD ELEVATION DETAILS - FRAMI S
+XLIFE SYSTEMS STANDARDS
+OVERLAP DETAILS - FRAMI S XLIFE SYSTEMS
+STANDARDS
+FORM-GANG ELEVATION & STACKING
+DETAILS - FRAMI S XLIFE SYSTEMS
+STANDARDS
+COLUMN DETAIL - FRAMI S XLIFE SYSTEMS
+STANDARDS
+BIAS-CUT CORNER I & SHAFT PLATFORM
+DETAILS - FRAMI S XLIFE SYSTEMS
+STANDARDS
+
+b
+
+c
+
+d
+
+Corner
+(outside)
+
+e
+
+x
+
+Universal panel (3'-0")
+
+Frami universal waling 1.25m (4'-1" Nom.)
+n
+h
+f
+
+Frami universal waling 0.70m
+(2'-3" Nom.)
+
+Universal waling
+(profile view)
+
+Inside
+Corner
+12"x12"
+
+Hinged
+Inside
+Corner
+
+Hinged
+Outside
+corner
+
+Pilaster (2'-0")
+
+Fixing bolt
+w/ Super plate
+
+Frami
+Clip
+
+x
+g
+f
+
+Frami Clamp
+
+Frami
+adjustable clamp
+
+Bulkhead
+waler (as)
+
+x
+f
+f
+
+Tie or Fixing
+Bolt w/
+Super plate
+(as.)
+
+Fixing bolt
+w/ Super plate
+
+Frami
+wedge clamp
+
+Frami clamp
+
+x
+x
+f
+
+Frami Bracing
+Clip
+
+Frami
+Adjustable Camp
+
+Frami Filler
+Angle
+
+Frami Universal waling 1.25m
+(4'-1" Nom.)
+Frami
+Wedge
+Clamp
+
+Frami universal waling 0.70m
+(2'-3" Nom.)
+
+Frami Profile Connector +
+Super-Plate 15.0
+
+f
+
+FRAMAX univ. waling 1.50m (4'-10 5/8" Nom.)
+
+x
+x
+
+Frami Stop-End
+Waler tie 15-45cm
+
+Frami Clip
+
+Frami Stop-End Waler tie 15-45cm
+
+x
+x
+
+Plan Views
+
+Elevation & Profile Views
+
+x
+
+Legend: Frami S Xlife Hardware & Components
+x
+= Concrete
+Outline
+
+ASSY = Assembly
+g
+x
+
+CL or C
+L = Center Line
+
+= Construction
+Joint
+
+CONTR. = Contractor
+
+LIFTING BY CRANE - WALL & COLUMN
+FORMWORK
+
+DL = Dead Load
+
+= Hidden Line
+
+EXIST. = Existing
+
+= Break-Line
+
+LL = Live Load
+
+STEP = Step in FTG
+or SLAB
+
+OC = On-Center
+
+o
+
+Updated index sheet revision for drawing A008
+
+Description
+
+No.
+
+Maximum Design Concrete Pressure =
+
+= Existing
+Concrete
+= JBF or
+Bulkhead
+
+SWL = Safe Working Load
+TYP = Typical
+
+TCU
+
+Date
+
+Drawn
+
+Checked
+By
+
+= Gravel
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Standard System Drawings
+
+Project:
+
+A001-Drawing Sheet Index & Frami S Xlife Legends
+Frami S Xlife Formwork System Standards
+
+= Earth
+
+Contractor:
+Drawn By:
+Checked By:
+
+Date:
+
+CMG
+
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+UON = Unless Otherwise Noted
+VIF = Verify In Field
+
+06/08/21
+
+Doka USA Northeast Office
+
+PSF = Lbs. / Sq. Feet
+PSI = Lbs. / Sq. Inch.
+
+Digitally
+signed by
+Margaretha
+Buckley
+Date:
+2025.08.11
+16:00:14-04'00'
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Revisions
+
+JBF = Job Built Filler
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+A002
+
+CJ = Construction Joint
+
+FTG = Footing
+ARCH D
+
+Panel (0'-6" - 3'-0" Width in 6" inch incr.)
+
+FRAMAX univ. waling 1.50m (4'-10 5/8" Nom.)
+
+Legend: Abbreviations & Graphic
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A001
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+24 x 36
+ARCH D
+
+▪ The customer shall / must ensure that this
+product is erected and dismantled,
+repositioned and generally used for its
+intended purpose in accordance with the
+applicable laws, standards and rules, under
+the direction and supervision of suitably
+skilled persons. These persons' mental and
+physical capacity shall not in any way be
+impaired by alcohol, medicines or drugs.
+▪ Doka products are technical working
+appliances, which are intended for
+industrial/commercial use only, always in
+accordance with the respective Doka User
+Information booklets or other technical
+documentation authored by Doka.
+▪ The stability and load-bearing capacity of
+all components and units must be ensured
+during all phases of the construction work!
+▪ Do not step on or apply strain to
+cantilevers, closures, etc. until suitable
+measures to ensure their stability have
+been correctly implemented (e.g. by
+tie-backs).
+▪ The functional/technical instructions, safety
+warnings and loading data shall all be
+strictly observed and complied with.
+Non-compliance can cause accidents and
+severe injury (risk of fatality) and serious
+damage to property.
+▪ Sources of fire in the vicinity of the
+formwork are prohibited. Heaters are
+permissible only when used correctly and
+situated a correspondingly safe distance
+from the formwork.
+▪ Customers must give due consideration to
+any and all effects of the weather on the
+equipment and regards both its use and
+storage (e.g. slippery surfaces, risk of
+slipping, effects of the wind, etc.) and
+implement appropriate precautionary
+measures to secure the equipment and
+surrounding areas and to protect workers.
+▪ All connections must be checked regular
+intervals to ensure that they are secure and
+in full working order
+In particular threaded connections and
+wedged connections have to be checked
+and retightened as necessary in
+accordance with activity on the jobsite and
+especially after out-of-the-ordinary
+occurrences (e.g. after a storm).
+▪ It is strictly prohibited to weld or heat Doka
+products, particularly parts for anchoring,
+suspension or connecting, and also cast
+parts, etc.
+Welding radically changes the
+micro-structure of the materials of which
+these components are made. This leads to
+drastic reduction in failure load, constituting
+a serious safety risk.
+It is permissible to cut individual tie rods to
+length with metal cutting discs (introduction
+of heat at the end of the rod only), but it is
+important to ensure that flying sparks do
+not heat and thus damage other tie rods.
+Welding work can be done only on the
+articles expressly mentioned in the Doka
+documents as being suitable for work of
+this nature.
+
+X
+n.
+mi
+
+of Doka Product use
+
+Safety Handles Note:
+Resetting by Crane
+30°
+·Use only suitable load-carrying
+max.
+Frami lifting hooks must always
+equipment & slinging points.
+β
+be attached over a panel joint!
+See "Resetting by crane" &
+"Transporting, stacking, &
+Storing" in Frami S Xlife user
+info @ www.doka.com
+· Do not use the safety handles
+as slinging points for
+crane-handling!
+X
+· Danger of formwork dropping
+from crane!
+· Do not get onto and climb up 1) Raise the handle (locking lever) as far as it will go.
+the formwork, or use the
+2) Push the lifting hook onto the frame profile as far as the rear
+safety handles, until the panels
+stop, and close the handle (spring-loaded).
+have been properly braced.
+Do a sight check to make sure that there is a secure
+· The attachment points shown
+form-fit between the lifting hook & the frame profile! The handle
+here for personnel fall arrest
+equipment conform to OSHA MUST be closed!
+3) When the panels are lifted by the crane, a load-dependent
+Regulations.
+locking mechanism (built into lifting hook) is activated.
+· Ultimate load capacity. in any
+direction, is 5,000 lbs
+Frami lifting hook:
+(2,269 kg).
+· Crane chain length not to be shorter than distance between
+designated fixing points.
+· The crane chain needs to run in a straight line & must not
+collide with any element of the formwork.
+· For the proper usage of a Frami lifting hook, see the "Frami
+lifting hook Operations Brochure". Frami lifting hook capacity
+= 1,100 lbs. (500 kg) approximately 270 sq. ft. (25 m²) (with
+two lifting brackets equally loaded (as shown above).
+· Allowable Max. Loading of Lifting Hook & Sq.Ft. of Gang with a
+Spread-angle ( β ) up to:
+· β = 7.5°
+
+MAX. Permitted fresh-concrete pressure
+
+h
+
+Max. panel width
+
+Frami S Xlife panel
+
+Rules applying to all phases
+
+48 kN/m²
+
+58 kN/m²
+
+72 kN/m²
+
+1000 psf
+
+1200 psf
+
+1500 psf
+
+8'-0" (243.8cm)
+3'-0" (91.4cm)
+2'-6" (76.2cm)
+
+3. Doka's drawings are our suggested form layout. All dimensions are to
+be verified by the contractor before construction.
+
+2'-0" (61.0cm)
+1'-6" (45.7cm)
+
+4. Dimensions shown thus ±, (+/-) or V.I.F. are to be verified in the field.
+5. The contractor is responsible to box-out & locate any pipe penetrations,
+openings, embedded items, etc.
+
+0'-6" (15.2cm)
+
+Xlife Universal x 3'-0"
+Pressure Chart Note: For higher pour-pressure of up to 1,200 psf
+(58 kN/m²), it is only allowed to use panels of 2'-6", 2'-0", 1'-6", 1'-0",
+and 6" in width. For higher pour-pressures of up to 1,500 psf (72
+kN/m²), it is only allowed to use panels of 2'-0", 1'-6", 1'-0" & 6" in
+widths. Note: All other Frami accessories can be subjected to
+increased fresh-concrete of 1,500 psf (72 kN/m²) (only when the
+approved Frami S panels are used as per the above table).
+
+OBSERVE THE FOLLOWING GUIDELINES:
+· The section headed "pressure of fresh concrete on vertical
+formwork - "DIN 18218" in the calculation guide
+"Doka formwork engineering"
+ACI 301-16 - "Specification for Structural Concrete"
+ACI 309R-05 - "Guide for consolidation of Concrete"
+ACI 347R-14 "Guide to formwork for Concrete"
+SP4 - "Formwork of Concrete"
+CAN / CSA S269.1-16 - "Concrete Formwork"
+
+· Do NOT exceed maximum permissible rate of placing
+A Integral safety handle
+Frami Transport Hook
+WARNINGS:
+· Using the Frami transport
+Hook to Crane Lift or Set Any
+Panel configuration (SINGLE
+or MULTI-Panel Gangs) in
+the Vertical Position is
+FORBIDDEN!
+· Only Use Transport Hooks for
+Stacking / Storing, in the
+Horizontal Position, as
+SHOWN in Examples Below.
+Max. Load:
+
+1,000 lbs.
+(455 kg)
+per Frami (1)
+Transport Hook.
+
+A Frami Transport Hook
+B Lifting Chain/Strap
+D Banding/Bundling Straps
+
+· β = 30°
+
+·
+·
+
+concrete.
+· Make only MODERATE use of vibrators, carefully
+coordinating the times & locations of vibrator use.
+· The contractor, or their structural engineer, shall ensure the
+structure is capable of resisting all of the loads imposed by
+Doka's formwork system, at every phase of construction!
+
+Standard Frami S Notes:
+·
+
+·
+ADDITIONAL WARNINGS:
+· DO NOT allow people to ride on the formwork or platform!
+· Using the Frami transport hook to lift either single panels or
+multi-panels into the upright position is FORBIDDEN.
+· Use the Frami lifting hook to lift panels or gangs into the upright
+position.
+· Before disconnecting from the crane: If there are no panel
+struts on the opposing formwork, do not disconnect the gang
+from the crane until a large enough number of form-ties have
+been installed to keep it safely in an upright position.
+· Before lifting: Remove any loose items for the formwork and
+platforms, or secure them firmly.
+· Important note: Guiding the gang SHOULD be done with
+"tag-lines" that are long enough to keep the person who is
+guiding out of the way of the gang.
+· Crane lifting PILASTER FORMS: To ensure that the formwork
+can lifted safely, bolt the Frami S pilaster panel in the "folded
+closed" position.
+· WARNING The formwork tends to adhere to the concrete.
+When stripping the formwork, do not try to break the concrete
+cohesion using the crane! Risk of crane overload, or equipment
+failure may occur. Use suitable tools such as timber wedges or
+a special pry-bar to detach the formwork from the concrete.
+
+1. The Formwork gangs MUST be braced in EVERY phase of
+Construction work! Observe all applicable safety rules!
+2. There is a risk of the formwork tipping over in high winds. If
+High Wind Speeds are likely, ALWAYS take extra precautions
+to secure the formwork in place, during and after work shifts.
+Min. Suitable precautions:
+·· Set up opposing Formwork & Form-Tie Installation.
+·· Place the formwork against a secure structure or flat surface.
+·· Anchor the Formwork to the Ground.
+4. WARNING! Sensitive Rod Steel!
+Never weld or heat tie-rods. Tie rods that are damaged or
+have been weakened by corrosion or wear must be withdrawn
+from use.
+5. For forming applications not shown in Doka's project specific
+working drawings, or Frami S Xlife User Manuel, please
+contact Doka Engineering Department for assistance (See
+header for local branch contact information).
+6. Before setting gang forms in place, the contractor must make
+sure that all unused tie holes are plugged with a Frami S hole
+plug. This plug will prevent concrete from entering the unused
+tie hole.
+7. Additional clamps are required on vertical joints at corners and
+bulkhead conditions where Tensile loads occur, thus Noted as
+(
+) on working drawings.
+Reference sheet A010, and chart below).
+
+***
+
+Drawing
+Symbol:
+(
+)
+(
+)
+(
+)
+
+***
+**
+*
+
+1. Unless stated otherwise, Doka, does not furnish lumber, planks,
+plywood, wood fasteners, wood wedges, wood box outs, rustication and
+reveals, template bolts, anchor bolts, or embedded metal.
+2. The contractor is responsible for the adequacy of all materials not
+provided by Doka.
+
+1'-0" (30.5cm)
+
+·
+·
+·
+·
+·
+
+General Notes:
+
+Extra
+Clamps
+
+Vertical Panel Joint:
+
+3
+2
+1
+
+per 9'-0" ( 2.74 m) Form Ht.
+per 9'-0" ( 2.74 m) Form Ht.
+per 9'-0" ( 2.74 m) Form Ht.
+
+6. Refer to American Concrete Institute Publication, Guide to Formwork for
+Concrete (ACI 347R-14), (CSA S269.1-16) or most recent version for
+concrete pressure formulas to determine a rate of pour not to exceed the
+maximum design concrete pressure of the form-system, as noted on the
+sheet.
+7. For special concrete mixes (E.G., self-compacting concrete) not
+addressed in the American Concrete Institute Publication, Guide to
+Formwork for Concrete (ACI 347R-14), (CSA S269.1-16) or most recent
+version, the maximum lateral pressure is equal to the unit weight of
+concrete multiplied by the pour height ("Full Liquid Head"). Therefore,
+the contractor shall not exceed pour heights that will result in a lateral
+pressure in excess of the design pressure noted on this sheet.
+8. All engineering data, information, specifications, drawings or other
+property furnished by Doka shall remain the exclusive property of Doka
+and all rights, title and interest therein (including, without limitation,
+patents and copyrights) shall vest exclusively in same. Such property
+may be used for no purpose other than for work with Doka products on
+this project, in whole or part, on any other project or with any other client
+except with Doka's written consent.
+9. Doka is not responsible for the structural integrity or stability of the
+building before, during or after the construction process.
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+Important note for ALL Doka Components!
+
+· Never use a sledge-hammer to plumb and
+· align the panels! This would damage the
+profiles of the panels.
+· Use only the proper plumbing tools (e.g. a
+special pry-bar) that cannot cause any damage.
+· Use a formwork hammer weighing max. 32 oz.
+· Do not oil or grease wedge-clamped joints
+Doka's Fresh-Concete Calculator App
+(and other Helpful Apps and tools) Download at:
+www.doka.com/us/home/apps/Doka-Tools-App
+d
+e
+
+Please refer to
+the Frami S
+Xlife "User
+Information" &
+"Operating
+Instructions" for
+additional
+information to
+that given in
+the drawings,
+which can be
+downloaded @
+Link on Cover
+Sheet.
+
+f
+g
+h
+
+Digitally
+signed by
+Margaretha
+Buckley
+Date:
+2025.08.11
+16:01:01-04'00'
+
+Date:
+
+Updated CAN CSA INFO, Header+PE blocks
+Released for FIELD USE
+Updated dynamic address block
+revised ACI guidline information
+updated notes for field use
+Added 8'-0" Panel to Permissible Fresh-Concrete Pressure Chart
+Released for Field Use
+
+Description
+
+No.
+
+3/5/18
+
+AAS
+
+CMG
+
+10/22/18
+
+AAS
+
+CMG
+
+11/30/18
+
+AAS
+
+CMG
+
+3/22/19
+
+AAS
+
+CMG
+
+6/1/20
+
+CMG
+
+TCU
+
+Date
+
+Drawn
+
+Checked
+By
+
+Revisions
+
+Maximum Design Concrete Pressure =
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Standard System Drawings
+
+Project:
+
+A002-General Safety Notes
+Frami S Xlife Formwork System Standards
+Contractor:
+Drawn By:
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A002
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+Galvanized
+
+A
+
+28.2
+lbs.
+
+4'-10" min.
+length
+
+3 1/2" wide
+
+8'-5" max.
+length
+
+5 1/2" height
+
+Galvanized
+
+3.1 lbs.
+
+Galvanized
+
+f
+
+Panel x
+9'-0"
+
+lbs.
+
+Panel x
+6'-0"
+
+lbs.
+
+8'-0" wide
+
+606
+
+3'-0" wide
+
+135
+
+3'-0" wide
+
+Strut Head EB (for Strut 260 IB)
+(A) Plumbing Strut 260 IB
+
+Galvanized
+
+2.1 lbs.
+
+B
+
+2'-6" wide
+
+159
+
+2'-0" wide
+
+98.8
+
+2'-0" wide
+
+145
+
+1'-6" wide
+
+80.2
+
+116
+
+lbs.
+
+Frami S
+Xlife
+Outside
+Corner
+
+lbs.
+
+x 9'-0"
+
+54
+
+x 6'-0"
+
+35.5
+
+x 4'-0"
+
+24.3
+
+x 3'-0"
+
+17.4
+
+109
+
+2'-6" wide
+
+1'-6" wide
+
+3 1/4" wide
+
+181
+
+Frami S
+Xlife
+Inside
+Corner
+
+1'-0" wide
+
+1'-0" x
+9'-0"
+1'-0" x
+6'-0"
+
+65.3
+
+1'-0" wide
+
+95
+
+0'-6" wide
+
+0'-6" wide
+
+63.5
+
+Panel x
+4'-0"
+
+lbs.
+
+Panel x
+3'-0"
+
+lbs.
+
+3'-0" wide
+
+94.8
+
+3'-0" wide
+
+69.4
+
+138
+
+41.9
+
+94.1
+
+1'-0" x
+4'-0"
+
+67.2
+
+1'-0" x
+3'-0"
+
+52.5
+
+Rental Re-usable
+
+Frami S
+Xlife
+Pilaster
+Panel
+
+lbs.
+
+x 9'-0"
+
+206
+
+x 6'-0"
+
+144
+
+x 4'-0"
+
+99.6
+
+x 3'-0"
+
+78.9
+
+Taper-Ties
+
+She-Bolts
+Rental Re-usable
+
+5" height
+
+(B) Strut Shoe EB (for Strut 260 IB)
+
+Strut 340
+consisting of:
+
+Galvanized
+
+(A) Plumbing Strut 340 IB EF
+Galv. Len.: 6'-3" to 11'-3"
+
+8.6
+lbs.
+
+Standard Frami
+S Xlife Panels
+
+2'-6" wide
+
+75.8
+
+2'-6" wide
+
+61.3
+
+2'-0" wide
+
+66.1
+
+2'-0" wide
+
+53.1
+
+Frami S Xlife Inside Corners
+
+7 1/2" wide
+1'-6" wide
+
+(B) Prop Shoe EB
+Galv. L: 8" W: 4 1/2" H: 4"
+
+7 1/2" height
+
+Bracing Head EB
+
+Plumbing Strut 340 IB EF
+
+1'-6" wide
+
+lbs.
+
+x 9'-0"
+
+162
+
+x 6'-0"
+
+109
+
+x 4'-0"
+
+76.5
+
+Hinged Outside
+Corner (H.O.C.)
+GALV.
+x 9'-0"
+
+46.1
+
+1'-0" wide
+
+37.5
+
+0'-6" wide
+
+29.3
+
+0'-6" wide
+
+21.8
+
+Steel Filler x
+9'-0"
+
+lbs.
+
+Steel Filler x
+6'-0"
+
+lbs.
+
+2" wide
+
+22.5
+
+2" wide
+
+15
+
+1 1/2" wide
+
+20.9
+
+1 1/2" wide
+
+13.9
+
+43
+
+1" wide
+
+15.4
+
+1" wide
+
+9.3
+
+x 4'-0"
+
+28.9
+20.9
+
+Connection Profile EB
+
+(A) Plumbing Strut 540 IB EF
+Galv. Len.: 10'-2" to 18'-0"
+
+Steel Filler x
+3'-0"
+
+lbs.
+
+2" wide
+
+11
+
+2" wide
+
+9.7
+
+1 1/2" wide
+
+10.4
+
+1 1/2" wide
+
+8.6
+
+1" wide
+
+7.5
+
+1" wide
+
+6.4
+
+- Sale Item
+
+60.4
+
+6'-0" HT.
+
+162
+
+4'-0" HT.
+
+107
+
+3/4" Filler
+Angle
+
+lbs.
+
+3'-0" HT.
+
+83.8
+
+3'-0" HT.
+
+7.3
+
+2'-0" HT.
+
+56.2
+
+4'-0" HT.
+
+10.1
+
+6'-0" HT.
+
+15.4
+
+9'-0" HT.
+
+23.1
+
+Inside Hinged Corners
+
+Outside Hinged Corners
+
+Steel Fillers
+
+Frami Panels, Corners, Pilasters, and Fillers
+Galv.
+
+15mm ∅
+Tie Rod (19'-1" stock)
+(Field-Cuts required)
+
+- Sale Item
+
+237
+
+Frami S Xlife Universal Panels
+
+(B) Prop Shoe EB
+Galv. L: 8" W: 4 1/2" H: 4"
+
+8'-2" Nom.
+Stock
+
+lbs.
+
+3'-5" Length
+
+Strut 540
+consisting of:
+
+(Field-Cuts
+required)
+
+Steel Filler x
+4'-0"
+
+lbs.
+
+9'-0" HT.
+
+21.2
+lbs.
+
+Frami S Xlife Pilaster Forms
+
+65
+
+x 6'-0"
+
+x 3'-0"
+x 3'-0"
+
+Universal Panel x
+3'-0" wide
+
+lbs.
+
+45.2
+
+1'-0" wide
+
+Galvanized
+corners marked
+in blue
+
+Painted Blue
+
+67.5
+
+Hinged Inside
+Corner (H.I.C.)
+GALV.
+
+Frami S Xlife Outside Corners
+
+15mm∅ Threaded Rod Ties
+(w/ Inner Tube & Cones) - Sale Items
+- Form-Tie Holes
+
+Filler Angle 3/4"
+
+1.2 lbs.
+
+- Univ. Panel
+
+Galvanized
+
+Plumbing Strut 540 IB EF
+5" Length
+
+Pipe Brace:
+**12'-0" - 21'-0" or 22'-0" - 40'-0"
+consisting of:
+
+Galv.
+2 3/4"
+width
+
+Galv.
+
+(B) Speed Bolt 3/4"∅ x 4" - 2pcs.
+7"
+Length
+
+(C) Speed Nut 3/4"∅ - 2pcs.
+(D) Pipe Brace Shoe S
+24 x 36
+
+0.6
+lbs.
+
+see
+
+Galv.
+
+(SALE ITEM)
+sht.
+A006
+
+1'-4"
+Length
+
+(Re-USABLE)
+
+Adjustable Clamp
+
+g
+0.2
+lbs.
+
+ARCH D
+
+see
+
+Galv.
+
+16.5 lbs.
+
+6" width
+
+Galv.
+7" length
+
+8" height
+see "Operating
+instructions"
+
+1.2 lbs.
+
+see
+"Operating
+instructions"
+
+17.0 lbs.
+
+3-3" length
+
+2'-1/4"
+
+Height
+
+A002
+
+Painted Blue
+
+0.95
+
+Waling
+0.70m
+
+Frami Univ. Walings
+
+Waling
+1.25m
+
+Painted
+Blue
+
+see sht.
+A004
+
+Frami Transport Hook
+
+Wkwy. Brkt. 60
+
+Frami Tie-Hole
+Bracket
+
+2" Height
+
+Updated Header block: Released for FIELD USE
+Updated dynamic address block
+
+12/12/17
+
+AAS
+
+RJM
+
+10/22/18
+
+AAS
+
+CMG
+
+e
+
+Updated Steel Filler Material
+Released for FIELD USE
+
+8/30/19
+
+CA3
+
+CMG
+
+f
+
+Added 8'-0"x9'-0" Panel to Standard Frami S Xlife Panel Chart
+Released for Field Use
+
+6/1/20
+
+CMG
+
+TCU
+
+10/04/23
+
+YLR
+
+TCU
+
+Date
+
+Drawn
+
+Checked
+By
+
+Changed Pipe Brace Shoe to Pipe Brace Shoe S
+
+lbs.
+Description
+
+No.
+
+0.68
+lbs.
+
+Waling
+0.9m
+
+23.6
+
+Waling
+1.50m
+
+39.2
+
+Galv.
+
+19.4
+lbs.
+
+4" Length
+Galv.
+
+14.1
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Revisions
+
+Framax Univ. Walings
+
+1.3
+lbs.
+
+8.2
+
+d
+
+g
+
+0.57
+lbs.
+
+Frami Clip
+Galv.
+
+lbs.
+c
+
+4 1/2"
+Height
+
+Univ. Fixing Bolt 5-12cm
+
+5-2" height
+
+Follow "Operating
+Instructions"
+
+Plumbing / Bracing / Lifting / Pouring Components
+
+9"
+Length
+
+lbs.
+
+Tie-Systems
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+1 1/8"
+width
+Galv.
+
+Galv.
+
+2.4 lbs.
+
+Galv.
+
+Wedge Clamp
+
+Coil 16mm
+(SALE ITEM (Single Use)
+
+Galv.
+
+Super-Plate 15.0
+
+6 1/2"
+Length
+
+5/8" ∅
+
+sht.
+A006
+
+2.4
+lbs.
+
+Form / Tie-Hole Plugs (Sale Items)
+
+Ws10 Top50 Waling: 6'-0"
+
+4 1/2"∅
+
+Galv.
+Galv.
+
+7.9
+lbs.
+
+82.2
+lbs.
+
+6''-0"
+Length
+
+Profile Connector 5-18cm
+
+Doka
+Express Anchor
+
+Painted
+Blue
+
+1'-1"
+Length
+
+Frami Clamp
+
+(A) Pipe brace (**)
+
+1.8
+lbs.
+
+Galv.
+
+4 1/2"
+Length
+
+Bracing Clip (Anchoring to FOOTING)
+
+Frami Lifting Hook
+
+2.6
+lbs.
+
+Maximum Design Concrete Pressure =
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Standard System Drawings
+
+Project:
+2'-9"
+Length
+
+A003-System Components
+Frami S Xlife Formwork System Standards
+
+Wing Nut 15.0
+
+Frami clamps, connectors, & hardware
+
+Framax Stop-End Waling
+
+Contractor:
+Drawn By:
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A003
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+Frami Walkway Bracket 60: Preconditions for use:
+· Only fix the working platform onto form-work constructions that
+are sufficiently safe to transfer the expected loads.
+· Also brace the formwork in a windproof manner when erecting
+it and when it is temporarily "parked" in the standing position.
+· Ensure that the formwork gang has sufficient stiffness.
+· Observe all applicable safety rules.
+· The scaffold planks and guardrail material (supplied and
+furnished by contractor) shall meet or exceed any local, state,
+provincial or national regulations.
+
+Steps for attaching Frami S
+Bracing Head to the Frami S
+Xlife frame profile:
+
+T.O.
+WKWY.
+
+Below LL & o/c's Comply with the
+following standards:
+> OSHA 1926, >Subpart L
+> CAN/CSA S269.1-16
+
+A
+
+1) Place the Bracing Head
+onto an empty cross profile.
+
+A
+B
+
+2) Slide the bracing head until
+it is flush with the frame
+profiles.
+
+B E
+
+E
+
+3) Push the U-bolt to secure
+the head in place.
+
+N
+C F
+
+C F
+
+Conn. to: Pipe Braces (US) / or Eurex 60 550's (CAN)
+
+E
+
+Partial Elev. View
+
+Partial Elev. View
+
+Partial Section
+
+Upright Panel Position
+
+E
+
+Max. LL:
+Max. o/c:
+· 25 psf (120 kg/m²) = 6'-0" (1.8 m) o/c
+· 50 psf ( 239 kg/m²) = 4'-0" (1.22 m) o/c
+
+2B
+
+The brackets must be secured against
+accidental lift-out! (C & D below).
+
+Vertical position (Single or Stacked)
+
+Frami S Conn. Profile EB
+
+Horizontally Stacked Panels
+See Note
+
+on Frami Panels in Vertical position
+
+A
+N
+On a Vertically placed panel
+
+On a Vertically placed panel
+
+(Panel Strut 340 / 540 shown)
+
+(Panel Strut 340 / 540 shown)
+
+Frami S Conn. Profile EB
+
+2C
+
+D
+
+on Frami Panels in Horizontal position
+
+A
+A Frami S Connection Profile EB
+
+B E
+
+B Strut 340 / 540 Connecting location
+
+Upright Panel
+
+Diagram above shows: All Possible Connection Points
+
+C Spring cotter
+
+E
+
+D Fastening pin
++ linch pin
+
+Horizontal Panel
+
+FALL PROTECTION WARNING:
+When Sufficient Fall protection Requirements can not be
+provided, Additional bracket 60 working platform assembly is
+Recommended on opposite side (as shown FIG. 2), or
+provided by contractor. For fall protection at walkway
+"bulkhead", see FIG. 3 this detail.
+Less than Sufficient fall protection
+requirements from top of form to
+top of working platform.
+
+C Pipe Brace Connecting location
+
+(BRACING HEAD EB) on Vertically or Horizontally placed
+
+E
+
+A
+
+panels. (
+
+A Strut 340 / 540
+
+C
+
+B Pipe Brace 12'-0" - 21'-0" (US) or Eurex 60 550 Struts (CAN)
+
+F
+
+C 3/4"∅ x 4" Speed Bolt
+D 3/4"∅ Speed Nut
+
+A
+
+Partial Elev. View
+
+On a Horizontally placed panel
+
+(Panel Strut 340 / 540 shown)
+
+(Panel Strut 340 / 540 shown)
+
+2A
+
+Frami Wedge Clamp
+
+E
+
+Connecting Pin 25cm w/ Spring Cotter
+
+F 3/4"∅ x 6" Speed Bolt w/ Nut
+N Profile EB Baring & conn. note (Ref. 2C)
+
+Partial Section
+
+Universal Panel (3'-0" wide)
+
+E Bracing Head EB
+On a Horizontally placed panel
+
+D
+
+Fig. 1, 2, 3, 4 shown above)
+
+LEGEND: Frami Components
+
+Upright Panel Position
+
+LEGEND: Ref. Det. 2B, 2C, & 2D only!
+
+Bacing Head EB: Strut / Pipe brace
+
+2D
+
+Frami S Conn. Profile EB
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+on Frami Universal Panels
+
+A002
+
+c
+
+FIG. 3
+
+d
+
+F.2
+
+24 x 36
+
+Partial Section
+
+Note: Connecting Profile EB (A) MUST have full
+Frami rail bearing (N), and wedge clamp
+attachment as shown at (D) above!
+
+A
+
+FIG. 1
+
+D
+
+N
+
+N
+
+When Applying to One side of Form
+gang set, Ensure Sufficient fall
+protection requirements are met.
+T.O.FORM
+
+D
+
+e
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Updated Header+PE block: Released for FIELD USE
+Updated dynamic address block
+updated detail 1, 2 & legend for field use
+
+12/12/17
+
+AAS
+
+RJM
+
+10/22/18
+
+AAS
+
+CMG
+
+3/22/19
+
+AAS
+
+CMG
+
+Date
+
+Drawn
+
+Checked
+By
+
+T.O. FORM
+T.O. WKWY.
+Description
+
+No.
+
+ARCH D
+
+Revisions
+
+Maximum Design Concrete Pressure =
+
+F.1
+
+A Handrail Clamp S or Handrail by others
+B Guardrail Planking by others (min. 2x4)
+
+A Plumbing Strut
+260 IB
+B Strut Head EB
+
+C Guardrail Planking by others (min. 2x6)
+D
+
+1
+
+Frami Bracket 60 (see above for LL and OC spacing)
+
+Working Platform & Fall Protection Details and Saftey Notes
+
+Doka USA Northeast Office
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+FIG. 2
+(F. 1)
+Fit the Strut Head onto Plumbing Strut 260 IB.
+(F.2)
+Fit the Strut Head into the holes in the CROSS
+PROFILE (frame profiles).
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Standard System Drawings
+
+Project:
+Digitally
+signed by
+Margaretha
+A004-Bracing & Walkway Attachment Details
+Buckley
+Frami S Xlife Formwork System Standards
+Date:
+2025.08.11
+16:02:06-04'00' Contractor:
+
+NORTH AMERICA
+
+2
+
+Drawn By:
+
+Plumbing Strut 260 Head: Strut 260, & Frami Panel Profile
+
+Checked By:
+
+Ref. sheet A005: Det. 4
+Date:
+
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A004
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+Panel height
+6'-0" (1.83 m)
+9'-0" (2.75 m)
+
+Safety Note:
+Every gang-form must be supported by at LEAST 2
+Plumbing / Bracing assemblies.
+
+15 psf (0.72 kN/m²)
+5'-0" (1.50 m)
+Max. Spacing
+3'-6" (1.05 m)
+Max. Spacing
+
+Max. Anchoring load: 1 kip (48 kN)
+
+Max. Spacing x wind
+load (PSF / kN/m²):
+
+Brace Spacing Design Note:
+Quantity & Spacing of Plumbing must be determined
+separately in the following cases:
+> Wind pressures above 15psf.
+> For Formwork Heights above 27'-0" Please Consult
+with your Local Doka Engineering Branch!
+
+B
+
+A
+
+3A
+
+Max. Spacing: Plumbing Strut 260
+Plumbing Struts 260 w/ Strut Head EB (Only)
+
+C Frami Bracing
+Clip
+
+Panel Ht.
+6'-0" (1.83m)
+
+Strut / Pipe brace
+260
+
+Max. O/C
+6'-0" (1.83 m)
+
+9'-0" (2.75m)
+
+260
+
+6'-0" (1.83 m)
+
+12'-0" (3.66m)
+
+340
+
+9'-0" (2.75 m)
+
+15'-0" (4.57m)
+
+540 1)
+
+10'-0" (3.05 m)
+
+18'-0" (5.48m)
+
+540 1)
+
+6'-9" (2.09 m)
+
+21'-0" (6.4m)
+
+340 +
+P.B. 12'-0"-21'-0"
+
+9'-0" (2.75 m)
+9'-0" (2.75 m)
+
+22'-0" (6.7m)
+
+340 +
+P.B. 12'-0"-21'-0"
+
+9'-0" (2.75 m)
+9'-0" (2.75 m)
+
+24'-0" (7.31m)
+
+340 +
+P.B. 12'-0"-21'-0"
+
+6'-9" (2.09 m)
+9'-0" (2.75 m)
+
+E
+
+S
+H
+E
+
+B Panel Strut 340 / 540 (Per Working Dwg.)
+
+Note: Connecting Hardware for Detail 3D components are
+delivered in separate bundles (not assembled to Pipe Brace)
+
+D Doka Express
+Anchor or Alt.
+(SEE sheet A006:
+Det. 3E for
+installation
+instructions.)
+Cylinder
+Compressive
+strength of
+Concrete: min.
+3,000 PSI
+Follow Spacing
+Charts
+Detail 3 & 3B
+
+Bracing Clip: Follow Charts 3 & 3A
+Ref. Det. 4, 4A, 4B, 5, & 5A
+
+A Plumbing Strut 540 IB EF
+
+C
+
+B Prop Shoe EB (Det. 3C)
+
+D Prop Shoe EB
+
+3D
+
+E Express Anchor Or Equal By Contr.
+
+3C
+
+Doka Strut & Prop Shoe EB
+
+Ref. Det. 5 & 5A
+
+Ref. Det. 4, 4A, & 4B & NOTE >
+
+b ... min. 6'-4" - max. 11'-2"
+α ... approx. 60°
+
+a ... min. 12'-0" - max. 24'-0"
+
+A Pipe Brace 22'-0" - 40'-0"
+
+α ... approx. 60°
+
+B 3/4"∅ x 4" Speed Bolt
+
+A Pipe Brace 12'-0" - 21'-0"
+
+C 3/4"∅ Speed Nut
+
+B 3/4"∅ x 4" Speed Bolt
+
+D Pipe Brace Shoe S (Det. 3C)
+
+h
+
+C 3/4"∅ Speed Nut
+
+h
+
+E Bracing head or Conn. Profile EB
+
+B C
+
+F
+
+E
+
+4A
+
+E Bracing head or Conn.
+Profile EB (sheet A004)
+
+Bracing Clip (see Detail 3B)
+
+Bracing Clip (see Detail 3B)
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+(Strut 340 Detail 4A)
+
+.m
+
+Digitally
+signed by
+Margaretha
+Buckley
+Date:
+2025.08.11
+16:02:31-04'00'
+
+a ..
+
+Bracing Clip (see Detail 3B)
+
+A002
+
+e
+
+-2"
+
+f
+
+A
+
+b ..
+19 . min
+2c . 6'
+m
+- 3 4" - m
+40
+cm ax. 11
+'
+
+°
+60
+
+F
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+a ..
+.
+366 12'-0
+cm " - 2
+- 64 1'-0
+0cm "
+
+a ..
+310 . 10'-2
+cm " - 54 18'8.6 0"
+cm
+
+a.
+19 .. 6'2c 4"
+m -1
+- 3 1'40 2"
+cm
+
+a.
+14 .. 4'5c 9"
+m
+- 2 - 8'-6
+57 "
+cm
+
+A
+
+B
+
+A
+
+b ... 3'-6" - 5'-0"
+106.7cm - 152.4cm
+α
+
+α
+
+A Plumbing Strut 340 IB EF
+
+0°
+=6
+
+=6
+
+B Prop Shoe EB (Det. 3C)
+C Frami S Bracing Heador
+
+B
+
+F
+
+B C
+D
+
+h
+
+general revisions for field use
+Replaced Pipe Brace Shoe with Pipe Brace Shoe S
+
+4A
+Maximum Design Concrete Pressure =
+
+b ... 3'-6" - 5'-0"
+106.7cm - 152.4cm
+
+4
+
+Ref. Det. (3A)
+
+4A
+
+Strut 340 IB EF
+Ref. Det. (3)
+
+4B
+
+Plumbing Strut 540 IB EF
+Ref. Det. (3)
+
+5
+
+Pipe Brace 12'-0" - 21'-0"
+Ref. Det. (3)
+
+5A
+
+Ref. Det. (3)
+
+AAS
+
+RJM
+
+10/22/18
+
+AAS
+
+CMG
+
+3/22/19
+
+AAS
+
+CMG
+
+10/04/23
+
+YLR
+
+TCU
+
+Date
+
+Drawn
+
+Checked
+By
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Standard System Drawings
+
+Project:
+
+A005-Plumbing & Bracing Details
+
+11'-11" (363 cm) to 20'-11" (638 cm) Min.-Max.
+
+Pipe Brace 22'-0" - 40'-0" + Plumbing Strut
+
+12/12/17
+
+Revisions
+
+Frami S Xlife Formwork System Standards
+Contractor:
+
+Strut 260 IB
+
+Description
+
+No.
+
+F
+
+6'-11" (211 cm) to
+11'-5" (348 cm) Min.-Max.
+
+b ... 6'-6" - 8'-0"
+198.1cm - 243.8cm
+
+h
+
+Updated dynamic address block
+
+F
+
+Conn. Profile EB (sht. A004)
+Bracing Clip (see Detail 3B)
+
+g
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+updated detail 3 bracing info for 21' to 24' form heights: Released for FIELD USE
+updated CAN Details+Header+Pe blocks: Released for field use
+
+0°
+
+α ... approx. 60°
+
+F
+
+Pipe brace Shoe (12'-21' or 22'-40')
+
+Date:
+
+F
+
+°
+
+24 x 36
+
+F
+
+A
+
+60
+
+ARCH D
+
+C
+
+Bracing Clip (see Detail 3B)
+
+Follow Fitting Instructions!
+
+a ... min. 22'-0" - max. 40'-0"
+
+Conn. Profile EB (sht. A004)
+
+F
+
+Doka Express Anchor
+
+Note: Connecting Hardware for Detail 3C
+components should come attached to brace on
+delivery (Strut 260, 340, or 540) .
+
+F
+
+C Frami S Bracing Head or
+
+B
+
+3E
+
+0"
+
+3B
+
+Values apply to all Bracing & Plumbing Types
+
+C Strut Shoe EB (Det. 3C)
+
+S 3/4"∅ X 4" Speed Bolt &
+Speed Nut
+
+E
+
+in.
+67
+22
+0cm
+'-0
+"-1
+ma
+21
+x. 4
+9cm
+0'-
+
+Alternate Securing method for
+bottom of form: Use nail-holes (in
+Frami form profile) to fasten the
+panels to the ground, or wood
+sills.
+
+Typ. Brace Spacing: O/C max.
+
+B Strut Head EB (sht. A004)
+
+E Express Anchor Or 3/4"∅
+(Max.) Anchor By Contr.
+
+Prop Shoe EB: 340/540
+
+Strut Shoe EB: 260 IB
+
+D Pipe Brace Shoe S (Det. 3C)
+
+A Plumbing Strut 260 IB
+
+H Pipe Brace Shoe S
+
+D
+
+C Strut Shoe EB
+
+9'-0" (2.75 m)
+540 1) +
+27'-0" (8.23m)
+P.B. 22'-0"-40'-0" 2) 9'-0" (2.75 m)
+1) or Pipe brace 12'-0" - 21'-0"
+2) or Eurex 60 550
+
+C
+
+A Pipe Brace 12'-21" Or
+22'-40' (Per Working Dwg.)
+
+A Plumbing Strut 260
+
+Max. Spacing with a wind pressure load of:
+15 psf (0.72 kN/m²)
+
+3
+
+h
+
+A
+
+F
+
+C
+
+Min. Anchor SWL: 3 kip (13.5 kN)
+(shear & tension)
+
+F
+
+NOTE: For further
+information please follow
+the fitting instructions on
+sheet A006!
+
+Drawn By:
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A005
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+Digitally signed
+by Margaretha
+Buckley
+Date:
+2025.08.11
+16:02:56-04'00'
+
+Date:
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+A002
+
+c
+e
+
+Updated Header+PE block: Released for FIELD USE
+PSF revised to "n/a" - Releaed for Field Use
+Updated dynamic address block
+
+12/12/17
+
+AAS
+
+RJM
+
+3/6/18
+
+AAS
+
+CMG
+
+10/22/18
+
+AAS
+
+CMG
+
+Date
+
+Drawn
+
+Checked
+By
+
+24 x 36
+
+f
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Description
+
+No.
+
+ARCH D
+
+Revisions
+
+Maximum Design Concrete Pressure =
+
+1000(48 kN/m²)P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Standard System Drawings
+
+Project:
+
+A006-Doka Express Anchor Details
+Frami S Xlife Formwork System Standards
+Contractor:
+
+3E
+
+Doka Express Anchor Details
+
+Drawn By:
+Checked By:
+
+Refer to sheet A005
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A006
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+Tying Frami S Xlife panels: 9'-0"
+Form Ht. Example - ONLY (2)
+TIES ARE USED. (3rd) Tie Hole
+only used when stacking any
+add'l. panel height on top of 9'-0"
+Form-Ht.
+
+A
+
+B
+
+B
+
+A
+
+C
+
+2"
+
+2"
+3/8"
+
+Place a Form-Tie in EVERY
+FORM-TIE HOLE within a
+panel that is NOT COVERED
+ALREADY by a SUPER-PLATE
+Tie Assembly @ Vertical Panel
+Joint.
+
+3/8"
+
+A Super-plate 15.0mm ∅
+
+A Super-plate 15.0mm ∅
+
+B Taper-tie 3/4"∅ to 1"∅ w/ 5/8"∅ (15mm)
+Threaded Ends
+
+B Frami S she-bolt 15mm x 16" L.**
+
+A Super-plate 15.0mm ∅
+
+A Frami S Tie-Holder Bracket
+
+C Euro rod 5/8" or Tie-rod 15.0mm*
+
+B Tie-rod 15mm (5/8""∅): may require Field Cut.
+Length of Cut = wall thickness plus (+) 16"
+(40.6 cm) (approx. 8" (20.3 cm) x each side).
+
+B Taper-Tie 3/4" to 1" & 5/8"∅ ends
+
+For Tie length @ wall thickness, see chart below
+Always Tie on the Wider Panel
+("in plan-view") size.
+
+Wall thickness
+
+Taper-Ties length
+
+6" to 12" (15.2 to 30.5 cm)
+
+32" (81.3 cm)
+
+12" to 18" (30.5 to 45.7 cm)
+
+38" (96.52 cm)
+
+18" to 24" (45.7 to 61.0 cm)
+
+44" (111.8 cm)
+
+24" to 30" (61.0 to 76.2 cm)
+
+52" (132.0 cm)
+
+*Tie-rod required Field Cut. Length of Cut = wall
+thickness minus (-) 4" (10 cm) (2" (5 cm) x each
+she-bolt).
+**24" long she-bolt available for special applications,
+please refer to working drawings as noted.
+
+Note:
+Always loosen the Super-plate 15.0 on the
+THINNER end of the taper-tie first.
+Taper tie 3/4" to 1" width 5/8"∅ ends:
+Permitted capacity with a 2 : 1 safety factor =
+18,000 lbs. (80 kN)
+
+She-bolt system width 15mm (5/8"∅) ends:
+Permitted capacity with a 2 : 1 safety factor =
+18,000 lbs. (80 kN)
+
+g
+
+D Universal cone 22mm∅
+
+The "Plastic tube 22mm" consumable item
+(left behind in concrete wall) are sealed off with
+"Plugs 22mm"
+
+Xlife Panel (upright)
+
+Qty. & Position of
+Frami Tie-Holder
+Bracket
+
+Spanner for Tie-rod 15.0/20.0mm∅: is used for
+turning and holding tie rods for spinning with
+loosening for stripping.
+
+up to 9'-0" (274.3 cm)
+
+Over EVERY Panel
+Joint
+
+Tie-rod 15.0mm (5/8"∅):
+Permitted capacity with a 2 : 1 safety factor =
+22,000 lbs. (98 kN)
+
+3/4" to 1"∅ Taper
+
+9
+
+16" & 24" Lengths Available
+
+Front View
+
+ISO View
+
+HORIZONTAL:
+PANEL WIDTH
+
+Minimum
+No. of FRAMI
+CLAMPS
+
+UPRIGHT:
+PANEL HEIGHT
+
+Minimum
+No. of FRAMI
+CLAMPS
+
+6" (15.2 cm)
+
+1
+
+3'-0" (91.4 cm)
+
+2
+
+1'-0" (30.5 cm)
+
+1
+
+4'-0" (121.9 cm)
+
+2
+
+1'-6" (45.7 cm)
+
+1
+
+6'-0" (182.9 cm)
+
+2
+
+2'-0" (61.0 cm)
+
+2
+
+2'-6" (76.2 cm)
+
+2
+
+3'-0" (91.4 cm)
+
+2
+
+Min. Clamps per Frami Width
+
+9'-0" (274.3 cm)
+
+4'-0" (121.9 cm)
+panel height
+
+Digitally
+signed by
+Margaretha
+Buckley
+Date:
+2025.08.11
+16:03:23-04'00'
+
+Date:
+
+Top View
+Form HT. 4'-0"
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+Form HT. 3'-0"
+
+A002
+
+6" (15.2 cm)
+(MAX.)
+
+6" (15.2cm) to
+3'-0" (91.4cm)
+see working dwgs.
+(TYP UON)
+
+c
+
+Steel or JBF Filler.
+see working Dwgs.
+(TYP UON)
+
+d
+e
+f
+g
+
+Front View
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Updated Header+PE block: Released for FIELD USE
+Updated Detail 9: Released for Field Use
+Updated dynamic address block
+Revised Wording for Details 9 & 10
+Released for Field Use
+Detail 10 - Moved field cut note from Universal cone to Plastic tube
+
+Description
+
+No.
+
+12/12/17
+
+AAS
+
+RJM
+
+6/21/18
+
+CA3
+
+CMG
+
+10/22/18
+
+AAS
+
+CMG
+
+6/1/20
+
+CMG
+
+TCU
+
+10/6/23
+
+YLR
+
+TCU
+
+Date
+
+Drawn
+
+Checked
+By
+
+Revisions
+
+Bulkheads & Corners require
+Additional Clamps: See Sht.
+A010
+
+Maximum Design Concrete Pressure =
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Standard System Drawings
+
+Project:
+
+A007-Panel Joining & Form-Tie Details
+ISO View
+
+Elevation: 9'-0" (274.3cm) Form Ht.
+
+Frami S Xlife Formwork System Standards
+
+Form HT. 9'-0"
+
+12
+
+Stock length of 19'-1" (Field-Cut Required)
+
+3
+
+Min. Clamps per Frami Height
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+Tie-rod system 15.0 (5/8") Detail
+
+9'-0" (274.3 cm)
+panel height
+
+ARCH D
+
+24 x 36
+
+Top View
+
+9'-0" (274.3 cm) panel height
+
+6" (15.2 cm)
+(MAX.)
+
+10
+
+15mm∅ Tie-Rod System Optional
+
+3'-0"
+(91.4 cm)
+panel height
+
+8
+
+She-bolt System 15.0 (5/8") Detail
+
+Dry-Tie w/ Taper-Tie system
+
+11
+
+f
+
+6'-0" (182.9 cm)
+panel height
+
+7
+
+Taper -Tie System Detail
+
+D Lumber Spreader (by others)
+
+C Plastic tube 22mm∅: Field cut = wall thickness
+minus (-) 3/4" (3/8" each side).
+
+f
+Standard Tie Detail Overview
+
+C Super-plate 15.0∅mm
+
+Simple Inter-Panel Connections: Frami Clamp partial plans & elevations
+
+13
+
+Form HT. 6'-0"
+
+Panel Connections @ Fillers: Frami Adjustable Clamp Partial plans & elevations
+Ref. to Charts on Det. 12
+
+Contractor:
+Drawn By:
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A007
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+F
+E
+
+1"
+
+2"
+
+1 1/2"
+
+1 1/2"
+
+1" (Typ.)
+2" total
+
+1"
+
+2 1/2" total
+
+D
+
+A B C
+
+14A
+
+1" Steel Filler Detail
+
+14B
+
+Ref. Detail 14T
+
+K
+
+1 1/2" Steel Filler Detail
+Ref. Detail 14T
+
+14C
+
+2" Steel Filler Detail
+TIE-THRU FILLER / NO WALING
+
+14D
+
+2" Steel Filler Detail
+
+14E
+
+Ref. Detail 14T
+
+2 1/2" Steel Filler Detail
+Ref. Detail 14T
+
+Partial Plan Overview
+See Waling Attachment Note:
+attachments not shown for
+clarity (Typ. all Waling types)
+1 1/2"
+
+1"
+
+1 1/2"
+
+3" total
+
+14S
+14F
+
+Ref. Detail 14T
+
+3" Steel Filler Detail
+Ref. Detail 14S
+
+1 1/2"
+2"
+
+4 1/2" total
+
+14H
+
+Typ. Filler Components & Details: Partial plan & Elevations
+
+14K
+
+Ref. Legend & Details 14A to 14T
+
+A B C
+
+A B C
+
+4 1/2" Steel Filler Detail
+Ref. Detail 14S
+
+D
+
+A B C
+
+D
+24 x 36
+
+K
+
+J
+
+3 1/2" to 6"
+Max. (Typ.)
+
+5" total
+
+14M
+
+5" Steel Filler Detail
+Ref. Detail 14S
+
+14N
+
+A 2" Steel Filler
+
+ARCH D
+
+Ref. Detail 14S
+
+2" x (3)
+(Typ.)
+6" total
+
+5 1/ 2" total
+
+Plan View
+
+K
+
+(2) Ties on Form
+
+F E
+
+Plan View
+
+K
+
+E
+
+Horiz. Position
+
+F Frami Wedge Clamp (Ref. legend)
+
+Elevation View
+
+J Job Built Filler: maximum widths as noted
+
+6" Wood Filler: 0" to 6"
+Ref. Det. 14S & 14T & Legend
+
+14S
+
+Ref. Detail 14S
+
+Please refer to the Frami S Xlife
+"User Information" and "Operating
+Instructions" for additional info to
+that given in the drawings.
+Download @ www. Doka.com
+
+c
+d
+e
+f
+
+6" Steel Filler Detail
+Ref. Detail 14S
+
+Updated CAN Detail+Header+PE block: Released for FIELD USE
+Updated dynamic address block & detail 14R (2) ties through form with 6" JBF
+aesthetic revision to detail 14 for field use
+Revised 14R detail to show option of tie going through 3 1/2" to 6" wood filler
+
+Description
+
+K
+
+Tie Thru Filler Details
+Ref. Legend
+
+14T
+
+12/12/17
+
+AAS
+
+RJM
+
+10/22/18
+
+AAS
+
+CMG
+
+3/22/19
+
+AAS
+
+CMG
+
+6/8/21
+
+CMG
+
+TCU
+
+Date
+
+Drawn
+
+Checked
+By
+
+Revisions
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+K Frami Adjustable Clamp (Det. 13 sht. A007)
+
+Angled Position
+
+K
+
+F Frami Wedge Clamp (refer to sht. A012, and note below)
+Maximum Design Concrete Pressure =
+
+Waling must have Rail
+Contact / Bearing,
+as shown.
+
+F
+
+K Frami Adjustable Clamp
+
+14P
+
+No.
+
+E
+
+E Frami Waling (0.70m or 1.25m)
+
+5 1/2" Steel Filler Detail
+
+A002
+
+E Frami Waling (0.70m or 1.25m)
+
+E
+
+14R
+
+4" Steel Filler Detail
+
+1 1/2"
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+D Frami Clip (BOTH SIDES)
+
+F
+F
+
+14J
+
+Ref. Detail 14S
+
+2"
+
+B 1 1/2" Steel FIller
+
+J
+E
+
+Tie Through Form
+
+3 1/2" Steel Filler Detail
+
+2"
+
+1 1/2"
+
+C 1" STEEL FILLER
+
+31/2"
+Max.
+
+4" total
+
+Filler assembly ISO
+
+Partial Elevation Overview
+
+14
+
+1 1/2"
+
+1"
+2"
+
+14T
+
+14G
+
+(2) x 2" (Typ.)
+
+3 1/2" total
+
+3" total
+
+3" Steel Filler Detail
+
+1 1/2"
+
+2"
+
+2"
+
+Waling attachment Note: When Ganging forms
+(multi-stack or 9'-0" single height) All Waling's
+should, and can-be attached to the form-rail,
+BEFORE Fully Removing the Form-Ties, stripping,
+and re-setting the gangs by crane. There is a high
+Risk of falling objects and harmful injury if this
+precaution is ignored! Refer to Detail 20F Sht. A012.
+
+Doka USA Northeast Office
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Tie Thru Panel Details
+
+A008-Steel Filler & Hardware Details
+Frami S Xlife Formwork System Standards
+Contractor:
+Drawn By:
+Checked By:
+
+Ref. Legend
+
+Standard System Drawings
+
+Project:
+Digitally signed
+by Margaretha
+Buckley
+Date:
+2025.08.11
+16:04:00-04'00'
+
+Ref. Details 14 to 14T
+Date:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A008
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+4" to 10"
+
+F
+
+Ref. all Details on
+sht. A008 (Typ.)
+
+10" to 20"
+
+F
+
+E
+
+A Frami S Filler Angle 3/4"
+
+E
+B
+
+B
+
+B Frami Clip (Ref. Chart 16F this sheet.)
+
+D
+
+3'-0" (91.4cm)
+Panel Height
+
+C 3/4" Plywood by others
+D 2x4 (Nom.) Lumber cut to: x 2 3/4" (plan length)
+E Frami Universal Waling 0.70m + 1.25m
+C
+
+Ref. Dets. 16D & 16E & Ref. 20F A012
+
+C
+G
+
+A
+
+F Wedge Clamp
+
+G
+
+A
+
+G Form-Tie (see sht. A007)
+H Framax Waler 1.50m
+I Universal Fixing Bolt 5-12cm
+E
+
+J Super-plate 15.0
+K Frami Adjustable Clamp
+
+Waling must have Rail
+Contact / bearing as
+shown (Typ.)
+C
+
+Partial Plan: Job built filler 4" to 10"
+
+Partial Plan: : Job built filler 10" to 20"
+
+(10.2cm to 25.4cm) Ref. Legend
+
+(25.4cm to 50.8cm) Ref. Legend
+
+Universal Waling at Angle
+Enlarged Detail
+
+C
+
+A
+
+B
+
+D
+
+C
+
+A
+
+3'-0" (91.4cm)
+
+2
+
+4'-0" (121.9cm)
+
+2
+
+6'-0" (182.9cm)
+
+3
+
+9'-0" (274.3cm)
+
+4
+
+B
+
+16 & 16A
+
+LEGEND
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+E F
+E F
+
+G
+
+A002
+
+Please refer to the Frami S Xlife
+"User Information" and "Operating
+Instructions" for additional info to
+that given in the drawings.
+Download @ www. Doka.com
+
+ARCH D
+
+9'-0" (274.3cm) Panel Height
+
+NOTE:
+Due to space
+constraints from
+Adjustable Clamp
+hardware, with a
+stacking ht. of (3'-0"
+or 4'-0' as top form),
+the Waling must be
+positioned horizontal,
+regardless If
+Through panel or
+filler Ref. Details
+14S & 14T sht. A008
+
+d
+e
+f
+
+Date:
+
+Updated Header+PE block: Released for FIELD USE
+Updated dynamic address block
+Aesthetic revision & added note for details 16 & 16A released for field use
+
+Description
+
+No.
+
+3/5/18
+
+AAS
+
+CMG
+
+10/22/18
+
+AAS
+
+CMG
+
+3/22/19
+
+AAS
+
+CMG
+
+Date
+
+Drawn
+
+Checked
+By
+
+Revisions
+
+Maximum Design Concrete Pressure =
+
+See Waling Attachment Note:
+attachments not shown for
+clarity (Typ. all Waling types)
+
+16
+
+Univ. Waling @ Horiz. Panel Joint
+
+Digitally
+signed by
+Margaretha
+Buckley
+Date:
+2025.08.11
+16:04:29-04'00'
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+G
+
+24 x 36
+
+Qty. of Frami Cips
+Per piece
+
+Chart: Clips & Angles
+
+NOTE:
+Adjustable
+Clamp
+
+D
+
+Frami 3/4" Filler Angle
+Where tensile loads occur (on corners & bulkheads),
+suitable tension anchoring must be provided.
+
+6'-0" (182.9cm)
+Panel Height
+
+9'-0" (274.3cm) Panel Height
+
+K
+
+Elevation: Job built filler 4" to 10"
+
+Elevation: Job built filler 10" to 20"
+
+(10.2cm to 25.4cm) Ref. Legend
+
+(25.4cm to 50.8cm) Ref. Legend
+
+Job built filler 4" to 10"
+(10.2cm to 25.4cm)
+
+16A
+
+Doka USA Northeast Office
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Job built filler 10" to 20"
+(25.4cm to 50.8cm)
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Standard System Drawings
+
+Project:
+
+Enlarged Detail
+
+A009-Steel/Job Built Filler & Hardware Details
+Frami S Xlife Formwork System Standards
+
+15
+
+Elevation: 12'-0" Form Ht. Exp.
+Stacked Panel @ Filler
+
+15A
+
+Elevation: 15'-0" Form Ht. Exp.
+Stacked Panel @ Filler
+
+Waling attachment Note: When Ganging forms (multi stack or 9'-0" single height) All
+Waling's should, and can-be attached to the form-rail, BEFORE Fully Removing the
+Form-Ties, stripping, and re-setting the gangs by crane. There is a high Risk of falling
+objects and harmful injury if this precaution is ignored! Refer to Detail 20F Sht. A012.
+
+Contractor:
+Drawn By:
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A009
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+X1
+
+*
+
+***
+
+*
+
+***
+*
+
+2
+
+4'-0"
+(121.9cm)
+
+2 + 1: 3 total
+
+2
+
+6'-0"
+(182.9cm)
+
+2 + 2: 4 total
+
+2 + 1: 3 total
+
+e
+
+9'-0"
+(274.3cm)
+
+3 + 3: 6 total
+
+3 +1: 4 total
+
+e
+
+*
+X1
+
+e ... 24" (61.0 cm)
+Max. Panel
+Widths @ Corners
+Panel Height
+
+In Zone "X1" (panel
+joints within 6'-0" (1.8m)
+of Corner)
+
+3'-0" (91.4cm)
+
+2
+
+4'-0" (121.9cm)
+
+* *** ***
+
+*
+
+*
+
+*
+
+6'-0" (182.9cm)
+
+***
+***
+*
+
+2 + 1: 3 total
+
+9'-0" (274.3cm)
+
+*
+
+3 + 1: 4: total
+
+***
+**
+e ... Panel Widths Over
+36" (91.4cm) to 3'-6"
+(106.7cm) Max.
+
+*
+
+*
+
+2
+
+***
+***
+
+e ... Panel Widths Over
+24" (61.0cm) to 36"
+(106.7cm) Max. @
+Corners
+
+*
+
+*
+
+2
+
+**
+
+3'-0"
+(91.4cm)
+
+***
+
+In Zone "X2"
+(panel joints
+between 6'-0"
+(1.8m) & 10'-0"
+(3.0m) away from
+an outside corner)
+
+*
+
+*
+
+X1
+
+*
+
+Panel
+Height
+
+In Zone "X1"
+(panel joints
+within 6'-0"
+(1.8m) of an
+outside corner)
+
+***
+***
+
+*
+
+***
+
+*
+
+e
+
+e
+
+***
+
+X1
+
+Panel Height
+
+In Zone "X1"
+(panel joints within
+6'-0" (1.8m) of an
+outside corner)
+
+In Zone "X2"
+(panel joints
+between 6'-0"
+(1.8m) & 10'-0"
+(3.0m) away from
+an outside corner)
+
+In zone "X3"
+(panel joints 9'-0"
+(2.74m) to 12'-0"
+(3.65m) from
+outside corner)
+
+3'-0" (91.4cm)
+
+2
+
+2
+
+2
+
+4'-0" (121.9cm)
+
+2 + 1: 3 total
+
+2
+
+2
+
+6'-0" (182.9cm)
+
+2 + 2: 4 total
+
+2 + 1: 3 total
+
+2 + 1: 3 total
+
+9'-0" (274.3cm)
+
+3 + 3: 6 total
+
+3 + 2: 5 total
+
+3 + 1: 4 total
+
+Chart gives TOTAL Qty. of Clamps Needed
+
+e
+Ref. sheet A011 & A015
+
+*
+
+24 x 36
+
+X1
+
+In Zone "X1"
+(panel joints
+within 6'-0"
+(1.8m) of
+Bulkhead)
+
+b
+
+* X1
+
+a
+
+*
+
+b ... Lumber (or equal) bulkhead by others: 6" min.
+
+3'-0"
+(91.4cm)
+
+2
+
+4'-0"
+(121.9cm)
+
+2
+
+Extra Clamps Near 90° Corner: 24" - 30" wall thickness
+Ref. sheet A011 & A015
+
+Note: Add'l. clamps are required on
+vertical joints at corner & bulkhead
+conditions where Tensile loads occur,
+thus Noted as (
+) on working
+dwgs. Ref. sheet A002. Examples on
+this sheet are for 9'-0" Form Ht.
+
+***
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+A002
+
+c
+
+5/12/2017
+
+AAS
+
+RJM
+
+d
+
+Updated dynamic address block & detail 18 Extra clamps @ bulkheads
+from 16" to 24" wall thickness
+
+10/22/18
+
+AAS
+
+CMG
+
+e
+
+Revised Detail 17B Per Updated User Information
+Released for Field Use
+
+6/1/20
+
+CMG
+
+TCU
+
+Date
+
+Drawn
+
+Checked
+By
+
+Description
+
+6'-0"
+(182.9cm)
+
+2 + 1: 3 total
+
+9'-0"
+(274.3cm)
+
+3 + 1: 4 total
+
+Chart: 24" Max. Bulkhead
+
+Revisions
+
+6'-0"
+(182.9cm)
+
+2
+
+2 + 1: 3 total
+
+9'-0"
+(274.3cm)
+
+b
+
+X1
+
+3 + 2: 5 total
+
+Maximum Design Concrete Pressure =
+
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Chart: 30" Max. Bulkhead
+Digitally signed
+by Margaretha
+Buckley
+Date:
+2025.08.11
+16:04:49-04'00'
+
+b ... Lumber (or equal) bulkhead by others: 6" min.
+
+Extra Clamps @ Bulkheads: a ... from 16" to 24" Max. Bulkhead
+Ref. sheet A016 & A017
+
+18A
+
+Ref. sheet A016 & A017
+
+A010-Increased Tensile Load Details
+Frami S Xlife Formwork System Standards
+
+Checked By:
+Date:
+
+Standard System Drawings
+
+Project:
+
+Drawn By:
+
+Extra Clamps @ Bulkheads: a ... 30" Max. Bulkhead
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+Contractor:
+
+18
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Updated Header+PE block: Released for FIELD USE
+
+No.
+
+**
+
+ARCH D
+
+4'-0"
+(121.9cm)
+
+In Zone "X1" (panel
+joints within 6'-0"
+(1.8m) of Bulkhead)
+
+Panel
+Height
+
+17B
+
+2
+
+a
+
+3'-0"
+(91.4cm)
+
+Ref. sheet A011 & A015
+
+**
+
+*
+
+Panel
+Height
+
+Extra Clamps Near Angled & 90° Corners: >12" - 24" max. wall Thickness
+
+**
+
+X1
+
+17A
+
+**
+
+Extra Clamps Near Corners: 12" MAX. Wall Thkns.
+
+17
+
+Chart: Panel Widths over 36" - 3'-6" at Corners
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A010
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+B Frami Outside Corner (O.C.)
+
+H G
+
+a
+
+E
+
+a
+
+a
+
+Frami S Xlife Panel & Job Built Filler
+Width Chart:
+
+C Frami Clamp
+
+C
+
+IMPERIAL
+
+METRIC
+
+3'-0" Panel
+
+(91.4cm)
+
+2'-6" Panel
+
+(76.2cm)
+
+2'-0" Panel
+
+(61.0cm)
+
+1'-6" Panel
+
+(45.7cm)
+
+1'-0" Panel
+
+(30.5cm)
+
+0'-6" Panel or JBF
+
+(15.2cm)
+
+5 1/2" JBF
+
+(14.0cm)
+
+5" JBF
+
+(12.70cm)
+
+4 1/2" JBF
+
+(11.4cm)
+
+4" JBF
+
+(10.2cm)
+
+3 1/2" JBF
+
+(8.9cm)
+
+3" JBF
+
+(7.6cm)
+
+2 1/2" JBF
+
+(6.4cm)
+
+2" JBF
+
+(5.1cm)
+
+1 1/2" JBF
+
+(3.8cm)
+
+F Frami Clip
+F
+D
+
+F
+
+C
+
+G
+
+H
+
+G
+
+F
+
+b
+
+C
+
+A
+
+F
+
+Panel
+Height
+
+16"
+
+3'-0"
+
+4
+
+4
+
+4
+
+4'-0"
+
+6
+
+6
+
+6
+1)
+
+6'-0"
+
+6
+
+8
+
+8 +4
+
+9'-0"
+
+10
+
+12
+
+12 + 4
+
+H
+
+1)
+
+F
+
+2'-6"
+
+a ... 12" (30.5cm) max. - min. 6" (15.24cm)
+
+D
+a ... 16" (40.6cm) shown (min. 12")
+
+b ... 8" (20.32cm) shown (ref. dim. "a" above)
+
+b ... 12" (30.5cm) shown (up to 16")
+
+A Frami S Xlife Inside Corner (I.C.)
+
+B
+E
+
+a ... 20" (50.8cm) shown (min. 16")
+b ... 16" (40.6cm) shown (up to 20")
+
+A Frami S Xlife Inside Corner (I.C.)
+
+D
+
+E
+
+A Frami S Xlife Inside Corner (I.C.)
+
+B Frami S Xlife Outside Corner (O.C.)
+
+B Frami S Xlife Outside Corner (O.C.)
+
+B Frami S Xlife Outside Corner (O.C.)
+
+C Frami Clamp
+
+C Frami Clamp
+
+C Frami Clamp
+
+D Frami Adjustable Clamp
+
+D Frami Adjustable Clamp
+
+D Frami Adjustable Clamp
+
+1)
+
+E Frami Universal Waling 0.70m + Wedge Clamp
+
+E Frami Universal Waling 0.70m + Wedge Clamp
+
+E Frami Universal Waling 0.70m + Wedge Clamp
+
+1" JBF
+
+(2.5cm)
+
+No. of Frami Clips (in
+addition to Typ.
+Clamps) needed at
+90° Outside Corner
+
+F Frami Steel Filler (2" max. see det. 14 on. A008)
+
+F Frami Steel Filler (4" max. see det. 14 on. A008)
+
+F Frami Steel Filler (4" max. see det. 14 on Sht. A008)
+
+1/2" JBF
+
+(1.3cm)
+
+G Frami S Xlife panel x 1'-6" (show) 2'-0" max.
+
+G Frami S Xlife panel x 2'-0" wide
+
+G Frami S Xlife panel x 2'-0" wide
+
+H Frami S Xlife panel x 2'-0" wide
+
+H Frami S Xlife panel x 2'-0" wide
+
+H Frami S Xlife panel x 2'-6" wide
+
+30"
+
+24"
+
+H
+
+B
+
+B
+
+No. of Clamps needed at 90°
+Outside Corner w/ wall thickness of
+up to:
+
+C
+
+2'
+
+up to 2'
+
+Enlarged Outside Corner Detail: Partial Plan
+
+2'
+
+W Wire Nail (by others)
+
+B
+
+up to 2'
+
+T Chamfer (by others)
+
+A
+
+2'
+
+H Frami S Xlife Panel
+
+A
+
+G
+
+b
+
+G Frami S Xlife Panel
+
+b
+
+T W
+
+LEGEND
+19
+
+90° Outside Corner Details
+
+20
+
+See Detail 17 to 17B on sht. A010
+
+90° Corner: 6" to 12" wall thkn.
+See Detail 17 to 17B on sht. A010
+
+90° Corner: 12" to 16" wall thkn.
+See Detail 17 to 17B on sht. A010
+
+See Detail 17 to 17B on sht. A010
+
+b
+
+G
+
+D Frami Adjustable Clamp
+
+D Frami Universal Waling 0.70m
+
+E Frami Universal Waling 1.25m
+
+E FRAMAX Univ. Waling 1.50m
+
+2'-0"
+
+C Frami Clamp + Frami CLIP
+
+H
+
+G Frami S Xlife panel x 3'-0" wide
+
+H
+
+B Frami S Xlife Outside Corner (O.C.)
+
+C Frami Clamp + Frami CLIP
+
+F Frami Steel Filler (4" COMBO)
+
+2'-0"
+
+2'-0"
+
+2'-6"
+
+A
+
+E
+
+a
+
+2'-0"
+
+F
+
+A Frami S Xlife Inside Corner (I.C.)
+
+D
+
+B Frami S Xlife Outside Corner (O.C.)
+
+a
+
+F Frami S Xlife panel x 0'-6" wide
+G Frami S Xlife panel x 3'-0" wide
+
+H Frami S Xlife panel x 2'-0" wide
+
+24 x 36
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+A002
+
+H Frami S Xlife panel x 2'-0" wide
+
+H
+B
+
+This seal applies only to the application
+design of equipment provided by Doka
+Waling attachment Note:
+USA Ltd. for the loading conditions as
+indicated herein.
+When Ganging forms (multi
+stack or 9'-0" single height) All
+Waling's should, and can-be
+Digitally
+attached to the form-rail,
+signed by
+BEFORE Fully Removing the
+Margaretha
+Buckley
+Form-Ties, stripping, and
+Date:
+re-setting the gangs by crane.
+2025.08.11
+16:05:15-04'00'
+There is a high Risk of falling
+objects and harmful injury if this
+precaution is ignored! Refer to
+Detail 20F Sht. A012.
+Date:
+
+a ... 30" (76.2 cm)
+
+A Frami S Xlife Inside Corner (I.C.)
+
+D
+
+90° Corner: 16" to 20" wall thkn.
+
+20B
+
+a ... 28" (71.1cm)
+
+a
+
+E
+
+20A
+
+c
+d
+
+3'
+
+A
+
+A
+a ... 24" (61.0cm) max. - min. 20" (50.8cm)
+
+C
+
+2'-0" max.
+
+E
+
+2'-0" max.
+
+e
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Updated CAN Details+Header+PE block: Released for FIELD USE
+Updated dynamic address block
+updated aesthetic for drawing boarder. released for field use
+
+12/12/17
+
+AAS
+
+RJM
+
+10/22/18
+
+AAS
+
+CMG
+
+3/22/19
+
+AAS
+
+CMG
+
+Date
+
+Drawn
+
+Checked
+By
+
+b ... 20" (50.8cm) shown (ref. dim. "a" above)
+Description
+
+No.
+
+Revisions
+
+a
+
+a
+
+B Frami S Xlife Outside Corner (O.C.)
+
+3'-0"
+
+H
+
+3'-0"
+
+ARCH D
+
+A Frami S Xlife Inside Corner (I.C.)
+
+G
+
+Maximum Design Concrete Pressure =
+
+C Frami Clamp
+
+Doka USA Northeast Office
+
+D Frami Adjustable Clamp
+
+C
+
+F
+
+G
+
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+F
+
+C
+
+E Frami Universal Waling 0.70m + Wedge Clamp
+
+3'-0"
+
+F Frami Steel Filler (4" max. see det. 14 on Sht. A008)
+G Frami S Xlife panel x 2'-6" wide
+
+2'-0" max.
+
+B
+
+2'-0" max.
+
+3'-0"
+
+A011-90%d Corner Details
+E
+
+Frami S Xlife Formwork System Standards
+Contractor:
+
+90° Corner: 20" to 24" wall thkn.
+See Detail 17 to 17B on sht. A010
+
+20D
+
+Standard System Drawings
+
+Project:
+
+B
+D
+
+H Frami S Xlife panel x 3'-0" wide
+
+20C
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+90° Corner: >24" & Up to 28" wall thickness
+See Detail 17 to 17B on sht. A010
+
+20E
+
+90° Corner: Up to 30" wall thickness
+See Detail 17 to 17B on sht. A010
+
+Drawn By:
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A011
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+Waling attachment Note: When Ganging forms (multi stack or 9'-0" single height) All
+Waling's should, and can-be, attached to form BEFORE Fully Removing the
+Form-Ties, stripping, and re-setting the gangs. There is a high Risk of falling objects,
+and harmful injury, if this precaution is ignored! (as shown below & FIG. 3 this detail).
+
+A007
+
+B
+
+B
+
+Enlarged Partial Side View Detail
+
+Enlarged Partial Side View Detail
+
+Frami Waler Connection
+
+Framax Waler Connection
+
+B Form-Tie (Shown in Gang Stripping Sequence)
+
+9'-0" (274.3cm) Frami S Xlife Panel Height
+
+FRAMAX univ. waling 1.50m (4'-10 5/8" Nom.)
+
+Note
+
+Frami universal waling 1.25m (4'-1" Nom.)
+
+12, 13
+A007
+
+Frami wedge clamp
+
+Frami universal waling
+0.70m (2'-3" Nom.)
+
+Fixing bolt
++ Super plate
+
+E Frami Universal waling (0.70 or 1.25m)
+F Frami Wedge Clamp
+H FRAMAX Universal Waling 1.50m
+I
+
+Universal Fixing Bolt 5-12cm
+
+A008
+A009
+
+19
+A011
+
+J Super-plate 15.0mm∅
+
+Hole (5) = 10"
+
+8
+
+16" (40.64cm) wall
+
+6
+
+14" (35.6cm) wall
+
+7
+
+10" (25.4cm) wall
+
+Hole (7) = 14"
+
+8" (20.32cm) wall
+
+Hole (8) = 16"
+
+6" (15.2cm) wall
+
+2
+
+C
+
+up to 3'
+1
+
+e
+
+A Frami S Xlife Inside Corner
+B Frami S Xlife Universal Panel (ref. chart above)
+C Frami Univ. Fixing Bolt 5-12cm + Super-plate 15.0
+D Frami Clamp (Det. 12 & 12A on A007)
+
+1
+
+3
+
+12" (30.5cm) wall
+
+Hole (6) = 12"
+
+E
+
+E
+
+5
+
+4
+
+Note: Holes are Measured &
+Counted from Side Rail of
+Form, Closest to outside
+corner face.
+
+See UFB Detail
+(Typ.)
+
+· Close off any unneeded grid
+holes in the form-facing of the
+universal panels with Frami
+plugs.
+· When steel fillers are used, it is
+also possible to handle wall
+thickness of up to 24" (61cm).
+
+Universal 3'-0"
+(91.4cm) wide:
+Panel Heights
+
+No. of Univ. Fixing
+Bolt 5-12cm +
+Super-plate 15.0
+
+3'-0"
+
+(91.4cm)
+
+2
+
+4'-0"
+
+(121.9cm)
+
+3
+
+6'-0"
+
+(182.9cm)
+
+9'-0"
+
+(274.3cm)
+
+4
+6
+
+E Frami S Xlife Panel (max. 3'-0")
+Frami Adjustable Clamp: 1/4" Job Built Filler
+(Typ. U.N.O.)
+20G
+
+9'-0" (274.3cm) Frami S Xlife Panel Height
+
+Hole (4) = 8"
+
+18" (45.7cm) wall
+
+A
+Measure
+
+20" (50.80cm) wall
+
+B
+
+b
+
+Hole (1) = 2"
+
+B
+
+1/4"
+
+3' - UNI
+
+b ... wall thickness
+inches (metric +/-)
+
+Hole (3) = 6"
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+D
+
+F
+
+Frami Clamp
+
+LEGEND
+
+8
+
+Form-Hole
+Position
+(inches)
+
+Hole (2) = 4"
+
+Form-Tie or
+Fixing Bolt +
+Super-plate (as.)
+
+a
+
+b ... 6" min. 20" max.
+
+24 x 36
+
+FIG. 3
+
+SIngle 9'-0' Form Ht. example shown
+
+a ... 6" min. - 24" max.
+
+ARCH D
+
+Partial Elevation View
+
+Waling Connection Details: Universal Frami or Framax walers - Side views, and Inside / Outside Corner partial elevations
+
+20F
+
+F
+
+Ref.
+A010
+
+Frami
+Adjustable
+Clamp
+
+UFB
+
+Univ. Fixing Bolt Connection
+
+Digitally
+signed by
+Margaretha
+Buckley
+Date:
+2025.08.11
+16:05:36-04'00'
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+A002
+
+Please refer to the Frami S Xlife
+"User Information" and "Operating
+Instructions" for additional info to
+that given in the drawings.
+Download @ www. Doka.com
+c
+d
+e
+f
+
+Date:
+
+Updated Header+PE block: Released for FIELD USE
+Updated dynamic address block
+revised typo on detail 20G fixing bolt chart- released for field use
+Revised Note in Detail 20G Per User Information Update
+Released for Field Use
+
+Description
+
+No.
+
+12/12/17
+
+AAS
+
+RJM
+
+10/22/18
+
+AAS
+
+CMG
+
+12/12/18
+
+AAS
+
+CMG
+
+6/1/20
+
+CMG
+
+TCU
+
+Date
+
+Drawn
+
+Checked
+By
+
+Revisions
+
+Maximum Design Concrete Pressure =
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Note: Frami
+Universal Form
+does not have
+Form-TIe holes.
+
+A012-90%d Corners & Universal Panel Corner Details
+Frami S Xlife Formwork System Standards
+Contractor:
+
+Universal Panel 90° Corner Plan & Elevation: wall thickness of 6" to 20" (as shown), & up to 24" with steel fillers (ref. working dwgs.)
+See Detail 17 to 17B sht. A010: Increased Tensile load Info.
+
+Standard System Drawings
+
+Project:
+
+Drawn By:
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A012
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+7
+
+1" (2.5cm) Max.
+Stripping play
+
+8" d (20.3cm)
+6
+
+3' max. - 2' min.
+
+10" d (25.4cm)
+
+3' max. to 2' min.
+
+w
+
+w
+
+E
+
+E
+
+5 12" d (30.5cm)
+
+16" d
+(40.6cm)
+
+D
+A
+
+2 18" d
+45.7cm)
+
+6"
+
+E
+WARNING: Pilaster Bolted
+in-place (90°) before pouring!
+
+D
+
+UFB
+
+Hole Position
+(measure) Point
+of Reference.
+
+24"
+
+19
+
+2' max. to 1' min.
+
+See UFB Detail
+on this sht. (Typ.)
+
+20" d
+(50.8cm)
+
+d ... Pilaster Depth
+
+A
+
+2' max. - 1' min.
+Stripping / Pouring Position Overview Detail
+
+1
+
+d
+
+3
+
+d
+
+14" d
+(35.6cm)
+
+4
+
+w ... 24" (61.0cm) - 12" (30.5cm)
+
+w ... 24" (61.0cm) - 12" (30.5cm)
+
+d ... 8" (20.3cm) - 20" (30.5cm)
+
+d ... 24" (61.0cm)
+
+A Frami S Xlife Pilaster Panel (Det. 21)
+
+A Frami S Xlife Pilaster Panel (Det. 21)
+
+B + C Frami univ. fixing bolt 5-12cm + Super-Plate 15.0
+
+(19) Outside Corner Assembly (Det. 19 on A011)
+
+D Frami Xlife panel 2'-0" max. to 1'-0" min.
+
+D Frami Xlife panel 2'-0" max. to 1'-0" min.
+
+E Frami S Xlife panel > 6" (with-out FILLER or J.B.F.)
+
+E Frami S Xlife panel > 6" (with-out FILLER or J.B.F.)
+
+Pilaster Form Hole Connection Diagram & Dims. (Plan-View)
+
+5
+
+1
+
+5
+
+Pilaster Form Detail: Max. 24" Depth
+
+21C
+
+1
+
+Ref. Detail 21
+
+d
+3'-0" Form Ht.
+
+d
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+w
+B C
+
+1
+
+1
+
+4'-0" Form Ht.
+
+24 x 36
+
+6'-0" Form Ht.
+
+5
+
+9'-0" Form Ht.
+
+3'-0" (91.4cm)
+Elevation View
+
+WARNING:
+Pilaster Bolted
+in-place (90°) before
+pouring! (TYP)
+
+1
+
+Measure or
+(Hole Number)
+
+7
+5
+
+ARCH D
+
+Digitally
+signed by
+Margaretha
+Buckley
+Date:
+2025.08.11
+16:05:59-04'00'
+
+A
+
+D
+Date:
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+A002
+
+Hole Position Point
+of Reference (Det. 21)
+
+c
+d
+e
+
+Pilaster Heights:
+Imperial (Metric)
+
+Qty. of Universal Fixing Bolt
+5-12cm + Super-plate 15.0 per
+Closed Gang (Pouring
+Position)
+
+f
+
+Released for FIELD USE: Updated Details 21, 21A & 21C to eliminate crosstie at pilaster width. Omitted Detail 21B. Header+PE blocks.
+Updated Header & PE stamp: Released for Field Use
+Updated dynamic address block
+updated 3D aesthetic for detail 21. released for field use
+
+Description
+
+No.
+
+12/12/17
+
+AAS
+
+RJM
+
+1/15/18
+
+AAS
+
+RJM
+
+10/22/18
+
+AAS
+
+CMG
+
+3/22/19
+
+AAS
+
+CMG
+
+Date
+
+Drawn
+
+Checked
+By
+
+Revisions
+
+D
+4'-0" (121.9cm)
+Elevation View
+
+6'-0" (182.9cm)
+Elevation View
+
+9'-0" (274.3cm)
+Elevation View
+
+B C
+
+Partial ISO View:
+9'-0" Pilaster Form Ht.
+
+3'-0" (91.4cm)
+
+4 Total (2 per single)
+
+4'-0" (121.9cm)
+
+4 Total (2 per single)
+
+6'-0" (182.9cm)
+
+6 Total (3 per single)
+
+9'-0" (274.3cm)
+
+8 Total ( 4 per single)
+
+UFB
+
+Maximum Design Concrete Pressure =
+
+Pilaster Form Overview Details
+
+d
+
+21A
+
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Standard System Drawings
+
+Project:
+
+Universal Fixing Bolt Connection
+Detail & Hardware Chart
+
+Pilaster Detail: Up to 20" Depth
+Ref. Detail 21
+
+A013-Pilaster Details
+Frami S Xlife Formwork System Standards
+
+Drawn By:
+
+d
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+
+Contractor:
+
+21
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A013
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+1" min - 4" max. Filler
+(sht. A008 & A009) (Typ.)
+
+B
+
+E
+
+2" max. Filler
+(sht. A008 & A009) (Typ.)
+
+E
+
+2'-6" to 3'-0"
+
+3' max.
+
+1'-6" max.
+
+3'-0" min.
+
+3' max.
+
+3' max.
+
+E
+
+3' max.
+
+3'-0"
+
+Ws10 Steel waler x 6'-0" length
+C
+
+D
+
+C
+
+B
+
+3' max.
+
+A
+
+D
+
+D
+
+D
+
+3' max.
+
+A
+
+C
+
+3' max.
+
+3' max.
+Pilaster
+
+B
+
+a
+
+Frami universal waling 1.25m (4'-1" Nom.)
+
+A
+
+B
+
+Pilaster
+
+D
+
+C
+
+a
+a
+
+Fixing bolt
++ Super plate
+
+a ... 20" (50.8cm) max. - 8" min. (20.3cm)
+
+a ... 30" max. (76.2cm) - 20" min. (50.8cm)
+
+a ... 28" max. (71.1cm) - 26" min. (66.0cm)
+
+A Frami S Xlife Inside Corner (I.C.)
+
+A Frami S Xlife Inside Corner (I.C.)
+
+A Frami S Xlife PILASTER Panel
+
+B Frami Clamp OR Adjustable Clamp
+
+B FORM-TIE MUST BE ON INSIDE CORNER LOCATION
+
+B FORM-TIE MUST BE ON PILASTER LOCATION
+
+C Frami S Xlife panel x 3'-0" max. (2'-6" min.)
+
+C Frami S Xlife panel x 1'-6" wide
+
+C Frami Steel Filler (2" each side of 3'-0") or JBF
+
+D FORM-TIE MUST BE ON INSIDE CORNER LOCATION
+
+D FORM-TIE LOCATION CLOSEST TO CORNER
+
+D Form-Tie MUST BE on waling 1.25m
+
+E Frami Universal Waling 0.70 + Wedge Clamp
+
+E WS10 WALING x 6'-0" (Ref. Det. 22D)
+
+E Frami Universal Waling 1.25m
+
+22
+
+T-Wall w/ Inside Corners: Up to 20" (50.8cm)
+
+T-Wall w/ Inside Corners: Up to 30" (76.2cm)
+
+22A
+
+Ref. Detail 20F sht. A012
+
+Ref. Det. 22D
+
+22B
+
+Frami wedge clamp
+
+Frami universal waling
+0.70m (2'-3" Nom.)
+
+Frami
+Adjustable
+Clamp
+
+T-Wall w/ Pilaster Forms: 26" to 28" (66cm to 71cm)
+
+Form-Tie or
+Fixing Bolt +
+Super-plate (as.)
+
+Frami Clamp
+
+LEGEND
+
+Ref. Detail 20F sht. A012
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+E
+E
+G
+
+3' max.
+
+3'-0" min.
+
+3' max.
+B
+
+D
+
+B
+
+Frami S Xlife Panel & Job
+Built Filler Width Chart:
+
+D
+F
+
+A
+
+a
+
+Pilaster
+
+Pilaster
+
+24 x 36
+
+3' max.
+
+C
+ARCH D
+
+B Form-TIe (Shown in GangStripping Sequence)
+
+9'-0" (274.3cm) Frami S Xlife Panel Height
+
+3' max.
+
+a ... 30" (76.2cm) max.
+A Frami S Xlife Pilaster Panel
+B Frami S Xlife Panel 0'-6" wide max.
+C FORM-TIE MUST BE ON PILASTER LOCATION
+D FORM-TIE LOCATION CLOSEST TO CORNER
+
+E Multi-purpose WS10 Waling x 6'-0"
+(see Waling attach. note)
+F Universal Fixing Bolt 5-12cm +
+Super-plate 15.0
+G CAUTION: Be aware of
+interference with the Welded Tabs
+on WS10 Waling & Form-Tie, or
+Attaching Hardware.
+Waling attachment Note: When Ganging forms (multi stack
+or 9'-0" single height) All Waling's should, and can-be
+attached to the form-rail, BEFORE Fully Removing the
+Form-Ties, stripping, and re-setting the gangs by crane.
+There is a high Risk of falling objects and harmful injury if
+this precaution is ignored! Refer to Detail 20F Sht. A012.
+
+E Multi-purpose WS10 Waling x 6'-0" (Ref. Det. 22D)
+
+22C
+
+T-Wall w/ Pilaster Forms: Up to 30" (76.2cm)
+
+22D
+Ref. Detail 22D
+
+T-Wall: Partial Elevation @ Back Face of Wall Form
+WS10 x 6'-0" waling Detail (Ref. Det. 22A & 22C)
+
+IMPERIAL
+
+METRIC
+
+3'-0" Panel
+
+(91.4cm)
+
+2'-6" Panel
+
+(76.2cm)
+
+2'-0" Panel
+
+(61.0cm)
+
+1'-6" Panel
+
+(45.7cm)
+
+1'-0" Panel
+
+(30.5cm)
+
+6" Panel / JBF
+
+(15.2cm)
+
+5 1/2" JBF
+
+(14.0cm)
+
+5" JBF
+
+(12.70cm)
+
+4 1/2" JBF
+
+(11.4cm)
+
+Digitally signed
+by Margaretha
+Buckley
+Date:
+2025.08.11
+16:06:21-04'00'
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+A002
+
+Please refer to the Frami S Xlife
+"User Information" and "Operating
+Instructions" for additional info to
+that given in the drawings.
+Download @ www. Doka.com
+c
+d
+e
+
+Date:
+
+Updated Header+PE block: Released for FIELD USE
+Updated dynamic address block and detail 23D ISO
+updated component info for 22B & 3D aesthetic for 22D. released for field use
+
+Description
+
+No.
+
+12/12/17
+
+AAS
+
+RJM
+
+10/22/18
+
+AAS
+
+CMG
+
+3/22/19
+
+AAS
+
+CMG
+
+Date
+
+Drawn
+
+Checked
+By
+
+Revisions
+
+Maximum Design Concrete Pressure =
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+4" JBF
+
+(10.2cm)
+
+3 1/2" JBF
+
+(8.9cm)
+
+3" JBF
+
+(7.6cm)
+
+2 1/2" JBF
+
+(6.4cm)
+
+2" JBF
+
+(5.1cm)
+
+1 1/2" JBF
+
+(3.8cm)
+
+A014-T-Wall Details
+
+1" JBF
+
+(2.5cm)
+
+Frami S Xlife Formwork System Standards
+
+1/2" JBF
+
+(1.3cm)
+
+Doka USA Northeast Office
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Standard System Drawings
+
+Project:
+
+Contractor:
+Drawn By:
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A014
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+6" max. Filler
+(Ref. Working Dwg.)
+
+6" max. Filler
+(Ref. Working Dwg.)
+F
+
+E
+
+6" max. Filler
+(Ref. Working Dwg.)
+
+C
+
+D
+
+A
+
+1'-0"
+
+"
+-0
+1'
+
+C
+
+2-0
+"
+
+°
+60
+
+ma
+x
+
+.
+
+B
+
+up to 3'-0"
+
+r
+ille ng
+. F rki
+ax o
+m W g.)
+6" ef. w
+(R D
+
+D
+
+up to 3'-0"
+
+2-0" max.
+
+B
+
+135
+
+6"
+(R max
+ef. . F
+W i
+Dw ork ller
+g.) ing
+
+(12.70cm)
+
+2'-0" Panel
+
+(61.0cm)
+
+4 1/2" JBF
+
+(11.4cm)
+
+1'-6" Panel
+
+(45.7cm)
+
+4" JBF
+
+(10.2cm)
+
+1'-0" Panel
+
+(30.5cm)
+
+3 1/2" JBF
+
+(8.9cm)
+
+6" Panel / JBF
+
+(15.2cm)
+
+3" JBF
+
+(7.6cm)
+
+2 1/2" JBF
+
+(6.4cm)
+
+2" JBF
+
+(5.1cm)
+
+1 1/2" JBF
+
+(3.8cm)
+
+1" JBF
+
+(2.5cm)
+
+1/2" JBF
+
+(1.3cm)
+
+D
+
+A Frami S Hinged Outside Corner
+
+to
+
+"
+
+Partial Plan Layout
+
+B Frami S Hinged INSIDE Corner
+
+3'
+
+-0
+"
+
+-0
+
+'-0
+"
+
+up
+
+3'
+
+o3
+
+5" JBF
+
+"
+-0
+3'
+
+"
+
+F
+
+to
+
+up
+t
+
+(76.2cm)
+
+to
+
+G
+
+-0
+3'
+
+3'0"
+
+to
+
+to
+
+2'-6" Panel
+
+up
+
+up to 3'-0"
+
+H
+
+Partial Plan Layout
+
+5 1/2" JBF
+
+METRIC
+(14.0cm)
+
+180
+°
+
+up
+
+up
+
+135
+° to
+
+up
+
+F
+
+Note:
+Form-TIes @ Inside corner
+(Det. 10 sht. A007) Must be
+Field cut with precision to avoid
+adjacent form-tie interference.
+
+up to 3'-0"
+
+°
+G
+
+E
+
+IMPERIAL
+
+3'-0" Panel
+
+METRIC
+(91.4cm)
+
+H (Re 6"
+f. m
+W ax
+or .
+ki Fil
+ng le
+D r
+w
+g.
+)
+
+B
+
+H
+
+up to 3'-0"
+
+G
+
+IMPERIAL
+
+E
+
+A
+
+up to 3'-0"
+
+Frami S Xlife Panel & Job Built Filler Width Chart:
+
+C Frami S Xlife Panel (Detail & working dwgs.)
+
+Partial Plan Layout
+
+D Frami Clamp (sht. A007)
+
+(Inside Hinged Corners @ Both SIdes)
+
+E Frami Universal Waling 0.70
+F Frami Wedge Clamp
+G FORM-TIE THRU HINGED INSIDE CORNER
+H Steel or J.B.F. Filler (See Sht. A008 & A009)
+
+D Frami Clamp (STAGGERED @ I.S.)
+
+Component
+
+G Form-Tie ( Det. 10 sht. A007 )
+
+24 x 36
+
+Hinged Corner: 90° - 135°: CHART 23C
+See Details 17 to 17B on sht. A010
+
+Hinged Corner: 135° - 180° : CHART 23C
+
+23B
+
+UPRIGHT (Vertical)
+Panel Height:
+Imperial (Metric)
+
+No. of Universal walings (Ref.
+Det. 23, 23A, & 23B)
+
+3'-0" (91.4cm)
+
+4 + (!) if Filler at O.S. Corner
+
+4'-0" (121.9cm)
+
+4 + (!) if Filler at O.S. Corner
+
+6'-0" (182.9cm)
+
+4 + (!) if Filler at O.S. Corner
+
+9'-0" (274.3cm)
+
+8 + (!) if Filler at O.S. Corner
+
+Chart: Qty. of Walings at O.S. or I.S. hinged corner SET, (2)
+Vertical Joints, (above) (!) sht. A008 & A009
+Upright (Vertical)
+Panel Height
+
+Panel width up
+to 2'-0" (61.0cm)
+
+A002
+
+Please refer to the Frami S Xlife
+"User Information" and "Operating
+Instructions" for additional info to
+that given in the drawings.
+Download @ www. Doka.com
+
+d
+e
+
+ARCH D
+
+@ Hinged Inside Corners
+
+Ref. Enlarged Detail & Chart
+
+Ref. Chart
+
+ENLARGED HINGED
+OUTSIDE CORNER
+
+Date:
+
+Updated Header+PE block: Released for FIELD USE
+updated frami clamp chart on detail 23C - released for field use
+Updated dynamic address block
+
+12/12/17
+
+AAS
+
+RJM
+
+8/7/2018
+
+AAS
+
+CMG
+
+10/22/18
+
+AAS
+
+CMG
+
+Date
+
+Drawn
+
+Checked
+By
+
+Panel width up to
+3'-0" (91.4cm)
+Description
+
+Revisions
+
+4**
+
+4*
+
+4**
+
+6**
+
+Doka USA Headquarters
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Phone: (888) DokaUSA
+
+Maximum Design Concrete Pressure =
+
+Partial Elevation
+
+@ Hinged Outside Corners
+
+Digitally
+signed by
+Margaretha
+Buckley
+Date:
+2025.08.11
+16:06:42-04'00'
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+No.
+
+4'-0" (121.9cm)
+
+23C
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+c
+
+3'-0" (91.4cm)
+
+Partial Elevation
+
+LEGEND
+
+See Details 17 to 17B on sht. A010
+
+9'-0" Frami S Xlife Panel Height
+
+See Details 17 to 17B on sht. A010
+
+23A
+
+Partial 9'-0" Frami S Xlife Panel Height
+
+Hinged Corner: 60° - 90°: CHARTS 23C
+
+9'-0" Frami S Xlife Panel Height
+
+23
+
+6'-0" (182.9cm)
+
+6**
+
+8**
+
+9'-0" (274.3cm)
+
+8**
+
+12**
+
+Standard System Drawings
+
+Project:
+
+A015-Hinged (Angled) Corner Details
+
+Chart: Qty. of Frami Clamps at Inside or Outside Hinged
+corner SET (2) Vertical Joints, (above)
+sht. A010
+
+*
+
+Frami S Xlife Formwork System Standards
+Contractor:
+Drawn By:
+
+At Angled Corners (Ref. Harware Charts this detail)
+
+Checked By:
+
+See Details 17 to 17B on sht. A010
+
+d
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A015
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+D
+
+F
+
+D
+
+C
+
+D
+
+F
+
+F
+D
+
+up to 3'-0"
+
+E
+See Detail
+19 on sht.
+A011
+
+up to 3'-0"
+
+A
+
+6" (15.2cm) to
+18" (45.7cm)
+See Det. A007
+
+B
+
+up to 3'-0"
+
+2' max.
+
+E
+
+6" min. - 24" max.
+in 2" increments
+
+B
+
+See UFB
+Detail
+
+3' - UNI
+
+A
+
+up to 3'-0"
+
+SEE CHART
+30" (76.2cm) Max.
+
+up to 3'-0"
+
+15.2cm min. to
+61cm max. in
+15.2cm increments
+
+C
+
+F
+
+E
+
+B
+
+A
+
+B
+
+E
+
+up to 3'-0"
+
+A
+
+See Detail 19
+on sht. A011
+A Frami Outside Corner: See Chart below
+
+A Frami Outside Corner: See Chart below
+
+A Stop-End Waler Tie: See Chart below
+
+B Frami S Xlife Universal Panel 3'-0" wide
+
+B Frami S Xlife Panel: 6" min. - 24" max.
+
+B Lumber Bulkhead by others: min. 6 3/4"
+
+C Univ. Fixing Bolt 5 -12cm + Super-plate 15.0 (ref. UFB det.)
+
+D Frami S Xlife panel: 12" min.- 3'-0" max.
+
+D Frami S Xlife panel: 12" min.- 3'-0" max.
+
+D Frami S Xlife panel: 12" min.- 3'-0" max.
+
+E Form-Tie Location Closest to Bulkhead:sht. A007
+
+E Form-Tie Location Closest to Bulkhead: sht. A007
+
+E Form-Tie Location Closest to Bulkhead: sht. A007
+
+F Frami Clamp (sht. A007)
+
+F Frami Clamp (sht. A007)
+
+B
+A
+
+F Frami Clamp (sht. A007)
+
+C
+
+Welded plate on Framax
+Universal Waling 1.50m
+MUST always be to the
+OUTSIDE of the Fixing
+bolt conneciton.
+
+D
+
+No. of Clamps needed at 90° Outside
+Corner w/ wall thickness of up to:
+
+8
+
+E
+
+B
+
+Panel Height:
+Imperial (Metric)
+
+16"
+
+3'-0" (91.4cm)
+
+4
+
+4'-0" (121.9cm)
+
+Measure
+
+Typ. Universal Waling Connection Detail
+Enlarged Plan View
+
+A Universal Waling: See Chart below
+
+1
+
+6
+
+Panel Ht.
+(upright pos.)
+
+Stop-End Waler
+tie 15-45cm
+
+3'-0" (91.4cm)
+
+1 *)
+
+4'-0"
+(121.9cm)
+
+2
+
+24"
+4
+
+1) No. of
+
+6'-0"
+(182.9cm)
+
+2
+
+Frami Clips
+needed at 90°
+Outside Corner
+
+9'-0"
+(274.3cm)
+
+3
+
+6
+
+6'-0" (182.9cm)
+
+6
+
+8
+
+9'-0" (274.3cm)
+
+10
+
+12
+
+Clamps & Clips Chart @ Outside Conrners: Ref. Det. 19 on A011
+
+Stop-end Waler tie 15-45 cm.
+
+Panel
+Width
+(horiz. pos.)
+
+Stop-End
+Waler tie
+15-45cm
+
+6" to 2'-6"
+(15.2cm) to
+(76.2cm)
+
+1
+
+3'-0"
+
+2
+
+*)
+
+*) Footings or
+grade-beam formwork
+(single panels 3'-0" or
+4'-0"), at least (2)
+stop-end Waler-ties must
+be used.
+
+B Lumber Bulkhead by others: min. 6"
+C Univ. Fixing Bolt 5 -12cm + Super-plate 15.0
+
+C
+25B
+
+D Frami S Xlife panel: 12" min.- 3'-0" max.
+
+Note: Holes are Measured &
+Counted from Side Rail of
+Form, Closest to outside
+corner face.
+
+E Form-Tie Location Closest to Bulkhead: sht. A007
+
+ARCH D
+
+24 x 36
+
+F Frami Clamp (sht. A007)
+
+Up to 40.6cm
+wall thickness
+
+Up to 61cm
+Wall thickness
+
+Up to 71.1cm
+Wall thickness
+
+Up to 76.2cm
+Wall thickness
+
+Up to 16" Wall
+thickness
+
+Up to 24" Wall
+thickness
+
+Up to 28" Wall
+thickness
+
+Up to 30" Wall
+thickness
+
+3 Frami
+Universal
+Walings 0.70m
+6 Universal
+Fixing Bolts +
+Super-plate
+15.0
+
+5 Frami
+Universal
+Walings 1.25m
+10 Universal
+Fixing Bolts +
+Super-plate
+15.0
+
+4 FRAMAX
+Universal
+Walings 1.50m
+8 Universal
+Fixing Bolts +
+Super-plate
+15.0
+
+5 FRAMAX
+Universal
+Walings 1.50m
+10 Universal
+Fixing Bolts +
+Super-plate
+15.0
+
+UFB
+
+Panel Height:
+Imperial (Metric)
+3'-0" (91.4cm)
+4'-0" (121.9cm)
+
+3
+
+6'-0" (182.9cm)
+9'-0" (274.3cm)
+
+Universal Waling Chart: Frami & FRAMAX
+
+25
+
+Universal Waling: Up to 30" wall thickness
+See Detail 18 & 18A on sht. A010
+
+Form-Hole Position
+(inches)
+
+Frami Clamp
+4
+
+See Detail 18 & 18A on sht. A010
+
+A002
+
+b ... wall thickness inches
+(metric +/-)
+
+Hole (1) = 2"
+
+20" (50.80cm) wall
+
+Hole (2) = 4"
+
+18" (45.7cm) wall
+
+Hole (3) = 6"
+
+16" (40.64cm) wall
+
+Hole (4) = 8"
+
+c
+
+Hole (5) = 10"
+
+e
+
+4
+
+4
+
+6
+
+Hole (7) = 14"
+
+8" (20.32cm) wall
+
+6
+
+8
+
+Hole (8) = 16"
+
+6" (15.2cm) wall
+
+Updated dynamic address block
+Removed 30" column from 25B
+
+Description
+
+12/12/17
+
+AAS
+
+RJM
+
+10/22/18
+
+AAS
+
+CMG
+
+2/13/23
+
+ME9
+
+TMC
+
+Date
+
+Drawn
+
+Checked
+By
+
+Revisions
+
+Maximum Design Concrete Pressure =
+
+12" (30.5cm) wall
+10" (25.4cm) wall
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Updated Header+PE block: Released for FIELD USE
+
+No.
+
+14" (35.6cm) wall
+
+Hole (6) = 12"
+
+Connections @ Universal Panel & Outside Corner
+
+25A
+
+Stop-End Waler Tie: 6" to 18" wall thkns.
+
+d
+
+@ Universal Panel : Detail 25A
+
+2
+
+See Detail 18 & 18A on sht. A010
+
+25C
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+Univ. Fixing Bolt Connection
+
+Univ. Fixing Bolt 5-12cm
++ Super-plate 15.0
+
+Outside Corners: Up to 24" wall thickness
+
+Doka USA Northeast Office
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Project:
+Digitally
+signed by
+Margaretha
+Buckley
+Date:
+2025.08.11
+16:07:07-04'00' Contractor:
+
+Connection Position / Wall thickness: Universal Panel
+
+Drawn By:
+
+Universal Panel + Outside Corner: Up to 24"
+
+Checked By:
+
+See Detail 18 & 18A on sht. A010
+Date:
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Standard System Drawings
+A016-Bulkhead Details
+Frami S Xlife Formwork System Standards
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A016
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+2'-0"
+
+13
+
+1'-6"
+
+F
+
+2'-0"
+
+B
+C
+
+B
+C
+
+D
+
+See Detail 25 & 25D on sht. A016 for Partail Plan Assembly
+
+26A
+
+9"
+
+9"
+
+2
+
+9"
+Bulkhead: 9'-0" Form Height - Up to 16" wall thkns.
+
+B
+
+D
+
+2
+
+2
+
+3'-0"
+
+B
+
+A
+
+B
+
+1'-0'' to 3'-0"
+
+1'-0'' to 3'-0"
+
+1'-0'' to 3'-0"
+B
+
+26
+
+7
+
+6
+
+3'-6"
+
+A
+
+2'-0"
+
+F
+
+F
+
+1'-0'' to 3'-0"
+
+11
+
+9
+
+9
+
+9'-0" Ht.
+
+2'-0"
+
+1'-0'' to 3'-0"
+
+2'-6"
+
+1'-0'' to 3'-0"
+
+9'-0" Ht.
+
+9'-0" Ht.
+
+4'-0"
+
+9'-0" Ht.
+
+9'-0" Ht.
+
+17
+9'-0" Ht.
+
+17
+
+17
+
+Bulkhead: 9'-0" Form Height - Up to 24" wall thickness
+See Detail 25 & 25D on sht. A016 for Partail Plan Assembly
+
+26B
+
+Bulkhead: 9'-0" Form Height - Up to 28" wall thickness
+See Detail 25 & 25D on sht. A016 for Partail Plan Assembly
+
+Frami S Xlife Panel & Job Built Filler
+Width Chart:
+
+2'-0"
+
+9'-0" Ht.
+
+2'-0"
+
+9'-0" Ht.
+
+9'-0" Ht.
+
+17
+
+9'-0" Ht.
+
+A Frami S Universal Waling 0.70m
+
+IMPERIAL
+
+8
+
+1'-0'' to 3'-0"
+
+1'-0'' to 3'-0"
+
+2'-0"
+
+3'-0"
+
+13
+
+2'-0"
+
+3'-0" Panel
+2'-6" Panel
+
+(76.2cm)
+
+2'-0" Panel
+
+(61.0cm)
+
+E Stop-End Waler Tie
+
+1'-6" Panel
+
+(45.7cm)
+
+F Lumber Bulkhead by others, min. 6"
+
+1'-0" Panel
+
+(30.5cm)
+
+0'-6" Panel or JBF
+
+(15.2cm)
+
+Panel Height:
+Imperial
+
+Panel Height:
+Metric
+
+3'-0"
+
+(91.4cm)
+
+4'-0"
+
+(121.9cm)
+
+6'-0"
+
+(182.9cm)
+
+D FRAMAX UNIV. WALING 1.50m
+
+LEGEND
+d
+e
+
+Updated Header+PE block: Released for FIELD USE
+Updated dynamic address block
+
+1'-0'' to 3'-0"
+5
+D
+
+B
+
+B
+
+Description
+
+No.
+
+F
+
+9'-0"
+
+3'-0"
+
+F
+
+E
+
+(274.3cm)
+
+12/12/17
+
+AAS
+
+RJM
+
+10/22/18
+
+AAS
+
+CMG
+
+Date
+
+Drawn
+
+Checked
+By
+
+Revisions
+
+Maximum Design Concrete Pressure =
+
+1'-0'' to 3'-0"
+E
+
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+2
+
+Standard System Drawings
+
+1'-0"
+
+Project:
+
+2
+
+26C
+
+Bulkhead: 9'-0" Form Height - Up to 30" wall thickness
+See Detail 25 & 25D on sht. A016 for Partail Plan Assembly
+
+26D
+
+Bulkhead: 9'-0" Form Height - Up to 18" wall thkns.
+See Detail 25 & 25D on sht. A016 for Partail Plan Assembly
+
+Digitally signed
+by Margaretha
+Buckley
+Date:
+2025.08.11
+16:07:28-04'00'
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+A002
+
+Please refer to the Frami S Xlife
+"User Information" and "Operating
+Instructions" for additional info to
+that given in the drawings.
+Download @ www. Doka.com
+
+A017-Bulkhead Elevation Details
+Frami S Xlife Formwork System Standards
+Contractor:
+Drawn By:
+Checked By:
+
+Date:
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+D
+
+9"
+
+ARCH D
+
+C Frami S Universal Waling 1.25m
+
+METRIC
+(91.4cm)
+
+9
+
+1'-6"
+
+24 x 36
+
+5
+
+B Univ. Fixing Bolt 5-12cm + Super-plate 15.0mm∅
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A017
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+F
+E
+
+E
+
+A Frami S Xlife Universal Panel: 3'-0" (91.4cm) width
+
+a ... 8" ( 20.3 cm) max.
+
+a ... 2" ( 5cm) max.
+
+A Frami S Xlife Panel: 1'-0" (30.5cm) max width
+
+A Frami S Xlife Panel: 3'-0" (91.4cm) max width
+
+B Frami Universal Waling 1.25m
+
+B min. 3x4 (Nom.) Dimensional Lumber: by others
+
+C Frami Wedge Clamp
+
+C Frami Adjustable Clamp
+
+D Frami Form-Tie: See sheet A007
+
+D Frami Form-Tie: See sheet A007
+
+F Frami S Xlife Panel 1'-0" (30.5cm) min.
+
+Overlap using Frami S Xlife Panel
+
+27A
+
+Overlap using Lumber: by others
+
+B Frami Form-Tie: See Det. 10 on sheet A007
+C Wall bracing for existing wall by others. - Min.
+Required SWL Design: 1,200 psf. (57.5 kN/m²)
+
+E Horizontal Water Seal: by others
+
+Number of 15mm∅ Form-TIe Req'd per Ht:
+
+Form-Tie position
+"X"
+
+3'-0"
+(91.4cm)
+Ht.
+
+4'-0"
+(121.9cm)
+Ht.
+
+6'-0"
+(182.9cm)
+Ht.
+
+9'-0"
+(274.3cm)
+Ht.
+
+Form-Tie position
+"X"
+
+3'-0"
+(91.4cm)
+Ht.
+
+4'-0"
+(121.9cm)
+Ht.
+
+6'-0"
+(182.9cm)
+Ht.
+
+9'-0"
+(274.3cm)
+Ht.
+
+up to 6" (15.2 cm)
+
+2
+
+2
+
+3
+
+4
+
+up to 6" (15.2 cm)
+
+2
+
+2
+
+3
+
+4
+
+up to 10" (25.4cm)
+max.
+
+2
+
+2
+
+4
+
+6
+
+up to 10" (25.4cm)
+max.
+
+2
+
+2
+
+4
+
+6
+
+27B
+
+Overlap using Frami Universal Panels
+
+27C
+
+T-Wall using Frami Universal Panels
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+b
+
+a
+
+B
+C
+
+Up to 3'
+
+F
+
+B Frami Form-Tie: See Det. 10 on sheet A007
+
+Number of 15mm∅ Form-TIe Req'd per Ht:
+
+E Horizontal Water Seal: by others
+
+27
+
+A Frami S Xlife Universal Panel: 3'-0" (91.4cm) width
+
+E
+
+B
+
+C
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+Up to 3'
+
+F
+
+A002
+
+b
+E
+
+a
+
+A
+
+Please refer to the Frami S Xlife
+"User Information" and "Operating
+Instructions" for additional info to
+that given in the drawings.
+Download @ www. Doka.com
+
+a
+A
+c
+
+Up to 3'
+
+6"
+
+Digitally
+signed by
+Margaretha
+Buckley
+Date:
+2025.08.11
+16:07:51-04'00'
+
+Up to 3'
+
+d
+
+Date:
+
+Updated Header+PE block+Detail 27E component error: Released for FIELD USE
+Updated dynamic address block
+
+12/12/17
+
+AAS
+
+RJM
+
+10/22/18
+
+AAS
+
+CMG
+
+Date
+
+Drawn
+
+Checked
+By
+
+24 x 36
+
+G
+
+a ... 2" (5cm) min. - 4" (10.2cm) max.
+
+a ... 2" (5cm) min.
+
+a ... 2" (5cm) min.
+
+b ... 2" (5cm) min. - 4" (10.2cm) max.
+
+b ... 2" (5cm)
+Description
+
+ARCH D
+
+No.
+
+A Frami S Xlife Panel: 3'-0" (30.5cm) max width
+
+A Frami S Xlife Panel: 3'-0" (30.5cm) max width
+
+A Frami S Xlife Panel: 3'-0" (30.5cm) max width
+
+Revisions
+
+Maximum Design Concrete Pressure =
+
+B min. 3x4 (Nom.) Dimensional Lumber: by others
+
+B 4" max. Dimensional Lumber: by others
+
+B 2" (5cm) max. Dimensional Lumber: by others
+
+C Frami Universal Waling 0.75m + (2) Wedge Clamp
+(Qty. of waling per 9'-0": Ref. Working Dwgs.)
+
+C Frami Universal Waling 0.75m + (2) Wedge Clamp
+(Qty. of waling per 9'-0": Ref. Working Dwgs.)
+
+C 4" min. Dimensional Lumber overlap: by others
+
+E Frami Form-Tie: See sheet A007
+
+E Frami Form-Tie: See sheet A007
+
+F Wall bracing for existing wall by others.
+
+F Wall bracing for existing wall by others.
+
+Doka USA Northeast Office
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+D Frami Adjustable Clamp
+E Frami Form-Tie: See sheet A007
+
+Standard System Drawings
+
+Project:
+
+A018-Overlap Details
+
+F Wall bracing for existing wall by others.
+
+Frami S Xlife Formwork System Standards
+
+G Frami S Xlife Panel: 0'-6" (15.2cm) wide
+Contractor:
+
+27D
+
+T-Wall using Lumber: by others
+
+27E
+
+Corners using Frami Panel + Lumber
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+27F
+
+Corners using Lumber: by others
+
+Drawn By:
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A018
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+A
+
+D
+
+D
+
+A
+
+A
+
+D
+
+E
+
+Frami Clamp
+
+Frami Profile
+Connector +
+Super-Plate 15.0
+
+Fixing bolt
+w/ Super plate
+
+F
+E F
+
+B
+
+C
+
+B
+on FRAME PROFILE
+
+C
+
+on RAIL
+
+E F
+
+on FRAME PROFILE
+
+LEGEND
+
+on RAIL
+
+B
+C Frami Clamp
+A Frami Universal Waling 1.25m
+
+D Framax Waling 1.50m
+
+B Frami Wedge Clamp
+
+E Univ. Fixing Bolt 5-12cm
+
+C Frami Clamp
+
+F Super-plate 15.0
+
+Partial Side View at Stacking Form Joint (Horiz.)
+
+28
+
+Partial Side View at Stacking Form Joint (Horiz.)
+
+Panel Stacking Detail: Frami
+
+28A
+
+Standard FRAMI Components
+
+Panel Stacking Detail: Framax
+Universal Waling 1.50m (4'-11")
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+H
+
+H
+
+F
+
+F
+
+G
+
+G
+
+Digitally
+signed by
+Margaretha
+Buckley
+Date:
+2025.08.11
+16:08:17-04'00'
+
+E F
+
+E F
+
+F
+
+G
+
+P
+E
+F
+
+G
+G
+on FRAME PROFILE
+
+H
+on RAIL
+
+on FRAME PROFILE
+
+C
+
+A002
+
+c
+
+C
+
+G WS10 x 6'-0" (1.82m) waling
+24 x 36
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+on RAIL
+
+C Frami Clamp
+
+E Universal Fixing Bolt 5-12cm (Be aware of Welded
+Tabs on Ws10 Waling and hardware connection or
+Form-Tie interference)
+
+d
+
+C Frami Clamp
+F Super-plate 15.0
+P Frami Profile
+Connector
+
+F Super-plate 15.0 (Be aware of Welded Tabs on
+Ws10 Waling and hardware connection or Form-Tie
+interference)
+
+ARCH D
+
+Date:
+
+Partial Side View at Stacking Form Joint (Horiz.)
+
+H Dbl. C5 Channel x 10'-0"
+(U.N.O as 16'-0" (4.87m)
+length (see working dwgs.)
+NOTE:
+One Dbl. C5 assembly per
+EACH PANEL
+[1'-6" (45.7cm) min. to 3'-0"
+(76.2cm)]
+up to a 9'-0" (2.74m) wide
+gang!
+
+Partial Side View at Stacking Form Joint (Horiz.)
+
+e
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Updated Header+PE block: Released for FIELD USE
+Updated dynamic address block
+updated cell block aesthetic for all. released for field use
+
+Description
+
+No.
+
+12/12/17
+
+AAS
+
+RJM
+
+10/22/18
+
+AAS
+
+CMG
+
+3/22/19
+
+AAS
+
+CMG
+
+Date
+
+Drawn
+
+Checked
+By
+
+Revisions
+
+Maximum Design Concrete Pressure =
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Standard System Drawings
+
+Project:
+
+A019-Form-Gang Elevation & Stacking Details
+Frami S Xlife Formwork System Standards
+Contractor:
+
+28B
+
+Panel Stacking Detail: WS10
+Doka WS10 Waling x 6'-0"
+
+28C
+
+Panel Stacking Detail: DBL. C5 Channel Assembly (OPTIONAL)
+Stacking Detail w/ Double C5 Channel assembly is OPTIONAL
+
+Drawn By:
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A019
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+3'-0"
+
+2'-0"
+
+24
+
+24
+
+8
+
+28
+
+28
+
+8
+
+28
+
+28
+
+8
+
+32
+
+32
+
+8
+
+36
+
+36
+
+16
+
+36
+
+36
+
+4'-0" (121.9cm)
+
+8
+
+40
+
+40
+
+6'-0" (182.9cm)
+
+4
+
+10'-0" (3.05 m)
+
+4
+
+11'-0" (3.35m)
+
+4
+
+12'-0" (3.65 m)
+
+4
+
+13'-0" (3.96 m)
+
+4
+
+14'-0" (4.26 m)
+
+4
+
+15'-0" (4.57 m)
+
+4
+
+4
+4
+4
+4
+4
+
+4
+
+4
+
+A
+
+4
+
+17'-0" (5.18 m)
+
+4
+
+18'-0" (5.48 m)
+
+8
+
+4
+
+4
+
+4
+
+4
+
+Elevation "A - A"
+
+6'-0"
+
+4'-0"
+
+3'-0" (91.4cm)
+
+24
+
+8
+
+32
+
+16
+
+48
+
+16
+
+4
+4
+
+9'-0" (274.3cm)
+
+16
+
+44
+
+44
+
+16
+
+44
+
+44
+
+Plan View (up to 24" x 24")
+
+8
+
+48
+
+48
+
+Example: 18" x 18" column
+
+4
+
+Standard Panels & Outside Corners for column dims:
+up to 24"x24" max.
+
+A Frami S Xlife Panel (max. 2'-0")
+B Frami S outside corner
+
+a ... 3/4"
+
+C Super-plate 15.0
+
+8
+
+Outside Corners (B)
+9'-0"
+
+Table for Columns w/ Universal Panels: See Conn. Detail
+
+B Frami universal fixing bolt 5-12cm
+
+16
+
+Xlife panels (A)
+
+Form Height
+(H): Imperial
+(Metric)
+
+Example: 16" x 30" column
+A Frami S Xlife Universal panel
+
+4
+
+Table for Clamps & Clips
+
+C
+
+16'-0" (4.8 m)
+
+3'-0"
+
+Frami Clip (D) ONLY @
+24"x24" (61cmx61cm) column
+
+4'-0"
+
+Frami
+Clamp (C)
+
+6'-0"
+
+Super-p
+late
+15.0 (D)
+
+9'-0"
+
+Univ.
+Fix. Bolt
+(C)
+
+9'-0" (2.74 m)
+
+Xlife Universal panels (A)
+
+Frami
+Clamp
+(B)
+
+Form Height (H):
+Imperial (Metric)
+
+(20mm)
+
+D Chamfer by others
+
+A Frami S frontal triangular ledge 3/4"
+
+C Frami clamp
+
+(or triangular chamfer)
+
+D Frami Clip
+
+Elevation "C - C"
+
+B Frami universal fixing bolt 5-12cm
+Plan View (up to 32" x 32")
+
+C Super-plate 15.0
+D Frami S Xlife Universal panel
+E Frami S Xlife Universal panel
+
+UFB
+
+Fixing Bolt Connection
+SPECIFIC TO THIS COLUMN DESIGN
+
+4'-0"
+
+4'-0"
+
+2
+2
+
+2
+
+8'-0" (2.44 cm)
+
+2
+
+2
+
+4
+
+2
+
+8
+8
+
+4
+
+2
+
+10'-0" (3.05 m)
+
+3'-0"
+
+2
+
+2
+
+7'-0" (2.13 m)
+
+24 x 36
+
+6'-0"
+
+2
+
+6'-0" (1.83 m)
+
+B
+
+9'-0"
+
+2
+
+4'-0" (1.22 m)
+
+9'-0" (2.74 m)
+
+3'-0"
+
+2
+2
+
+2
+
+2
+
+8
+
+2
+
+Super-plate
+15.0 (E)
+
+6'-0"
+
+Univ. Fix.
+Bolt (D)
+
+9'-0"
+
+Xlife panels (B)
+
+Frami
+Clamp (C)
+
+Xlife Universal panels (A)
+
+3'-0" (0.91 m)
+
+8
+
+8
+
+12
+
+12
+
+16
+
+16
+
+20
+
+20
+
+24
+
+24
+
+24
+
+24
+
+28
+
+11'-0" (3.35m)
+12'-0" (3.65 m)
+
+4
+2
+
+4
+
+2
+2
+
+2
+
+16
+
+32
+
+32
+
+2
+
+8
+
+32
+
+32
+
+13'-0" (3.96 m)
+
+2
+
+2
+
+8
+
+2
+
+36
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+A002
+
+c
+d
+e
+
+g
+
+14'-0" (4.26 m)
+
+B Frami S Xlife Panel (max. 2'-0")
+
+Plan View (up to 28" (71.1cm)
+
+Elevation "B - B"
+
+4
+
+15'-0" (4.57 m)
+
+2
+
+16'-0" (4.8 m)
+
+2
+
+2
+
+17'-0" (5.18 m)
+
+2
+
+4
+
+18'-0" (5.48 m)
+
+4
+
+C Frami universal fixing bolt 5-12cm
+D Super-plate 15.0
+
+2
+
+2
+
+2
+
+2
+2
+
+4
+
+2
+
+2
+
+2
+
+2
+
+4
+
+4
+
+2
+
+Updated PDF in Header to As noted - Released for Field Use
+Revised max. panel to 2'-0" (instead of 3') for detail 29A- released for field use
+Updated dynamic address block
+Updated detail 29A with Dynamic visibility showing up to 24" w/ standard forms or
+36"x36" using Universal panels.
+
+Column Using Xlife Universal Panels and Xlife Standard Panels
+
+12/12/17
+
+AAS
+
+RJM
+
+3/5/18
+
+AAS
+
+CMG
+
+8/6/2018
+
+AAS
+
+DP
+
+10/22/18
+
+AAS
+
+CMG
+
+11/3/20
+
+AAS
+
+CMG
+
+Date
+
+Drawn
+
+Checked
+By
+
+Revisions
+
+40
+
+40
+
+8
+
+40
+
+40
+
+A Frami bracket 60 (floor and railing planking provided at site)
+
+16
+
+44
+
+44
+
+B Handrail clamp S (railing provided at site)
+
+16
+
+48
+
+48
+
+C Board for screwing the floor planking (by Contractor)
+
+8
+
+48
+
+48
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+
+Note:
+Where the two floor planking units meet, a board
+must be screwed onto the underside.
+
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+29C
+
+Column Overview Information
+
+Standard System Drawings
+
+Project:
+
+A020-Column Details
+Frami S Xlife Formwork System Standards
+Contractor:
+Drawn By:
+
+29B
+
+Description
+
+36
+
+16
+
+Table for Columns w/ Universal Panels & Standard Panels
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Updated Header+PE block: Released for FIELD USE
+
+Maximum Design Concrete Pressure =
+
+A Frami S Xlife Universal panel
+
+Digitally
+signed by
+Margaretha
+Buckley
+Date:
+2025.08.11
+16:08:38-04'00'
+
+Date:
+
+No.
+
+Example: 16" x 24" column: 28" (71.1cm) Max.
+
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+To obtain the highest possible
+DIMENSIONAL ACCURACY, the panels
+must be pushed apart (i.e. towards the
+outside face of column) while being
+assembled.
+
+28
+
+2
+
+g
+
+To achieve EXACT plumbing & alignment
+of the COLUMN formwork, the ideal
+arrangement of the panel struts is as
+illustrated here.
+
+f
+
+Detail 20G Sht. A012: Fixing
+Bolt Conn. (Det. 29 Sim.)
+ARCH D
+
+Column (up to 24" x 24") Using Outside Corners and Xlife Standard Panels
+
+Column Using Xlife Universal Panels
+
+Form
+Height
+(H)
+
+29
+
+29A
+
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A020
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+a
+
+Ht. of
+Bias-Cut
+Corner I
+
+Frami
+Panel
+Ht.
+
+No. of
+Clamps
+(Framax)
+
+1.35m
+
+3'-0"
+
+4
+
+Filler Note:
+When possible, do not
+place Fillers (steel or
+
+Galv.
+
+1.35m
+
+4'-0"
+
+4
+
+Galv.
+
+lumber J.B.F.) directly
+3 1/4" Ht.
+
+b
+
+a ... 1 1/8"
+Plan View
+
+2.70m
+2.70m
+
+b ... 2 1/4"
+Enlarged Corner Detail
+(Ref. Details 32A & 32B)
+
+A Framax S Bias-Cut
+Corner I (B.C.C.)
+
+6'-0"
+
+6
+
+9'-0"
+
+6
+
+Framax Clamp Qty. Chart
+
+D Frami Profile Adapter
+
+4 1/2" Ht.
+
+next to the Bias-Cut
+
+Profile
+
+1 lbs.
+
+Corners (B.C.C.).
+
+1.3 lbs.
+
+Frami Tie
+Adapter
+
+F Frami Tie-Adapter for Bias-Cut Corner I
+
+Adapter
+
+E Framax Quick-Acting Clamp RU
+B Framax Stripping
+Spindle I w/ Ratchet
+
+C Steel Form-facing
+Working Drawing Example - Plane View
+FRAMI S XLIFE
+PANEL (TYP.)
+
+With the Bias-Cut Corner I, the
+entire Shaft Formwork unit is
+detached from the wall, in one
+piece, before being lifted and
+reset by crane for next floor lift.
+
+lbs.
+
+1.35m
+
+388
+
+2.70m
+
+207
+
+Frami Clamping Adapter Detail
+for Bias-cut Corner
+
+E Frami Panel Shoe
+
+· Maximum influence
+Bias-Cut
+Corner I
+(galvanized)
+
+32A
+
+width 6' or at least 2
+pieces per side.
+· The Frami panel shoe
+provides increased
+stability on shaft
+platforms.
+
+Partial Elevation
+
+Galv.
+
+Frami Tying Adapter
+
+(Tie thru Frami Only)
+Detail for Bias-cut Corner
+
+A Coupling Bolt
+
+OPERATING ORDER:
+
+B Bias-Cut Corner I (B.C.C.)
+
+1) Pull out the Coupling Bolt (A).
+
+C Hex. Bolt M16 15x45
+
+2) Maneuver the B.C.C. into place so that it is flush with the one below it.
+
+(or 5/8"∅ x 1 3/4")
+
+3) Push the Coupling Bolt (A) back into position.
+
+Length: 8"
+
+4) Bolt the B.C.C. together w/(2) Hex. Bolts (C).
+7.3 lbs.
+
+Framax Quick Acting Clamp RU
+
+CLICK link below for animated video
+https://player.vimeo.com/video/256373947
+
+Detail @ Bott. of Form w/ Frami Panel Shoe (shaft only)
+
+32
+
+32B
+
+Frami S Xlife Bias-cut (Stripping ) Corner & Shaft Formwork Overview (Ref. Details 32A to 32F this sht.)
+
+32C
+
+Stacking Bias-Cut Corner Details
+This seal applies only to the application
+design of equipment provided by Doka
+USA Ltd. for the loading conditions as
+indicated herein.
+
+A Framax Stripping
+Spindle I w/ Ratchet
+
+24 x 36
+
+C Centering Stud of B.C.C.
+
+OPERATING ORDER:
+1) Pull out the U-Bolt (B) from the stripping Spindle (A).
+2) Place the Stripping Spindle on the center stud of the
+
+ARCH D
+
+· The Shaft
+A Tie-Rod 15.0mm∅
+B
+
+Weldable Coupler 15.0∅
+
+C Change-Over Lever
+
+OPERATING ORDER:
+1) Screw a Tie-Rod (A) into the Weldable
+Coupler 15 (B) of the Ratchet.
+SETTING POSITION:
+
+Using a Ratchet
+
+Bias-Cut Corner
+
+2) Shift the Change-Over Lever (C) into the "L"
+
+3) Twist the Stripping Spindle clockwise until fully engaged.
+
+position.
+
+4) Position the Ratchet between the holes in the Push-Rod
+
+3) Turn the Ratchet CLOCKWISE.
+12.1 lbs.
+
+(E).
+5) Fix the Stripping Spindle (A) with the U-Bolt (B).
+
+Framax Stripping Spindle
+w/ Ratchet
+
+CLICK link below for animated video
+https://player.vimeo.com/video/256374622
+32D
+
+Mounting Framax Stripping Spindle I
+
+Formwork may
+ONLY be
+RESET using
+LIFTING
+HOOKS.
+
+A002
+
+Please refer to the Frami S Xlife
+"User Information" and "Operating
+Instructions" for additional info to
+that given in the drawings.
+Download @ www. Doka.com
+c
+d
+e
+
+angle ... Max. 15°
+
+STRIPPING:
+4) Shift the Change-Over lever into the "R"
+
+A Frami Lifting Hook
+
+Updated dynamic address block
+added animation video links for details 32C & 32D. released for field use
+
+Description
+
+position.
+
+B Four-part Lifting chain or Equal by others.
+
+5) Turn the Ratchet ANTI-CLOCKWISE.
+
+Maximum Design Concrete Pressure =
+
+Operating the Bias-Cut Corner
+
+32F
+
+Resetting by Crane
+
+AAS
+
+RJM
+
+10/22/18
+
+AAS
+
+CMG
+
+3/22/19
+
+AAS
+
+CMG
+
+Date
+
+Drawn
+
+Checked
+By
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+· For achieving a better Center of
+
+Standard System Drawings
+
+Project:
+
+A021-Bias-Cut Corner l & Shaft Formwork Details
+Frami S Xlife Formwork System Standards
+Contractor:
+
+32E
+
+12/12/17
+
+Revisions
+
+4,400 lbs with (4) Frami Lifting hooks.
+
+Gravity of Picking (eg. Large
+Gangs), a Lifting Beam, or Bracket
+may be used.
+
+Date:
+
+Updated Header+PE block: Released for FIELD USE
+
+No.
+
+MAX. PERMITTED WEIGHT OF
+THE SHAFT FORMWORK
+(SINGLE LIFTING UNIT):
+
+Digitally
+signed by
+Margaretha
+Buckley
+Date:
+2025.08.11
+16:09:13-04'00'
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+Using a Formwork Hammer
+
+D Ratchet
+E Push-Rod
+
+B U-Bolt
+
+Warning!
+· The Crane
+Hook on the
+Bias-Cut
+Corner I is NOT
+allowed to be
+used for
+LIFTING the
+SHAFTFORMWORK.
+
+Drawn By:
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A021
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+NOTICE
+Position the lifting hooks so that they cannot slip sideways.
+·
+over inter-panel joints
+·
+over cross profiles (single panels incorporated in the horizontal)
+·
+in corner-tie pockets (e.g. gangs with only
+two panels joined together longside vertically
+·
+or secure with bolts
+Frami S Xlife Panel
+Frami S Xlife Universal Panel
+
+Gang-form - Two panels longside vertical:
+Variant 1:
+β
+
+B
+
+B
+
+Before repositioning the formwork, take into account the center-of -gravity
+position of the formwork half.
+
+Variant 2:
+β
+
+· Choose a suitable position for the lifting hooks.
+· Adjust the lifting chain by shortening one of the lengths of chain.
+
+B
+
+B
+
+Use bolts to secure the lifting hooks so that they cannot slide from side to
+side:
+
+1. Insert hexagon bolts M18 into the cross boreholes of the frame profile
+and secure them with hexagon nuts M18.
+
+A Frami lifting hook
+B Corner-tie pocket
+
+C Hexagon bolt DIN 933 M18x50 8x8 galv.
+D Hexagon nut DIN 934 M18 8 galv.
+E Panel joint
+F Cross profile
+Follow the additional directions in the Operating
+Instructions!
+
+33A
+
+Securing the Lifting Hooks Against Slipping Sideways
+
+Generally applicable rules are described in these
+operating instructions.
+
+Gang-form - Three (or more) panels longside vertical:
+β
+
+Compliance is also required with additional
+instructions set out in the User information booklet
+for the formwork system used!
+
+Lifting by Crane - Wall Formwork
+
+Note:
+The positions of the lifting hooks as shown here also apply for gangs
+incorporating vertically stacked panels.
+Single Panel:
+Panel width of up to 2'-0"
+
+E
+
+Use lifting beam for repositioning large gang-forms.
+
+E
+
+LEGEND
+
+Panel width over 2'-0"
+β
+
+This seal applies only to the application design of equipment
+provided by Doka USA Ltd. for the loading conditions as
+indicated herein.
+
+B
+
+B
+Digitally signed
+by Margaretha
+Buckley
+Date:
+2025.08.11
+16:09:58-04'00'
+
+The position of the pairs of bolts depends on the center-of-gravity position.
+Gang-form - Two panels longside horizontal (vertically stacked):
+β
+
+2. Place the lifting hooks on the frame profile, between the two bolts.
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+A002
+
+Panel 8'-0"x9'-0"
+F
+
+F
+
+0
+
+Released for Field Use
+
+6/1/20
+
+CMG
+
+TCU
+
+Date
+
+Drawn
+
+Checked
+By
+
+24 x 36
+
+β
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Description
+
+No.
+
+ARCH D
+
+Revisions
+
+Maximum Design Concrete Pressure =
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Standard System Drawings
+
+Project:
+
+A022-Lifting by Crane-Wall & Column Formwork
+Frami S Xlife Formwork System Standards
+Contractor:
+
+33B
+
+Position of the Lifting Hooks
+Lifting by Crane - Wall Formwork
+
+33C
+
+Securing the Lifting Hooks Against Slipping Sideways
+Lifting by Crane - Column Formwork
+
+Drawn By:
+Checked By:
+
+NORTH AMERICA
+Eide Melissa
+Ciuckys Tadas
+
+Project - Sheet No.
+
+413-006285-A022
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/13/2022
+10/30/2023
+Date Issued:
+
+8/11/2025
+
+4'
+6' Panel (typ.)
+
+3'
+
+3'
+9' Panel (typ.)
+
+15 3/4" 15 3/4"
+
+6'-4 1/2"
+
+15 3/4" 15 3/4"
+
+3' Panel (typ.)
+
+3'
+
+3' Panel (typ.)
+9"
+
+9"
+
+Plumbing Strut Bracing Clip
+Spacing
+Spacing
+
+Bracing Clip
+Spacing
+
+4' Panel (typ.)
+
+Plumbing Strut Bracing Clip
+Spacing
+Spacing
+
+3'
+
+Plumbing Strut Bracing Clip
+Spacing
+Spacing
+
+3' Panel (typ.)
+
+3' Panel (typ.)
+
+3"3"
+
+2'-6"
+
+3"3"
+
+3' Panel (typ.)
+3'
+
+3' Panel (typ.)
+
+3"3"
+
+2'-6"
+
+3"3"
+
+3' Panel (typ.)
+3'
+
+3' Panel (typ.)
+
+Plumbing Strut
+Spacing
+
+9"
+
+9"
+
+4' Panel (typ.)
+
+A Plumbing strut 340 IB EF
+9"
+
+9"
+
+(or Plumbing Strut 260 EB)
+
+9"
+
+9"
+
+E
+
+A Plumbing Strut 260 EB
+
+1'-9"
+
+A Adjusting Strut 120 IB
+
+B
+
+3'-0" Max.
+Pour Height
+
+or Plumbing Strut 260 IB
+
+A
+
+B Strut head EB
+C Strut Shoe EB
+
+0.7k
+
+1.4k
+1.8k
+
+α=45°
+
+C
+
+Anchor by Contr.
+
+1.4k
+
+D Frami bracing clip
+
+4'-0"
+Max. Pour Height
+
+D
+
+C Strut Shoe EB
+Anchor by Contr.
+
+A
+
+D Frami bracing clip.
+Anchor by Contr.
+
+D
+
+0.3k
+
+0.7k
+
+C
+
+α=30°
+2.4k
+
+1.2k
+
+Anchor by Contr.
+
+Anchor by Contr.
+
+E Walkway bracket 60
+
+D Frami bracing clip.
+
+B
+
+B Strut head EB
+
+Anchor by Contr.
+
+A
+
+D
+
+E Walkway bracket 60
+
+1.5k
+
+0.5k
+
+C
+
+B
+
+A
+
+D
+
+0.8k
+
+30°
+
+1.5k
+
+D Frami bracing clip.
+
+Strut 260 EB)
+
+3'-9"
+
+1'-9"
+
+1'-9"
+
+5'-0" Max. Pour Height
+
+5'-6"
+
+E
+
+(or Strut Shoe EB if used with
+
+C
+
+2.3k
+
+30°
+
+4'-6"
+
+3'-9"
+
+9"
+
+Anchor by Contr.
+
+6'-0" Max. Pour Height
+
+9"
+
+B
+
+1.7k
+
+2.5k
+
+4k
+
+Anchor by Contr.
+
+6'-9"
+
+3'-1"
+
+Single Sided - Pour HT. up to 3'-0"
+
+23B
+
+7'-0"
+
+Single Sided - Pour HT. up to 4'-0"
+
+23C
+
+7'-0"
+
+Single Sided - Pour HT. up to 5'-0"
+
+23D
+
+Single Sided - Pour HT. up to 6'-0"
+This seal applies only to the application design of equipment
+provided by Doka USA Ltd. for the loading conditions as
+indicated herein.
+
+B
+
+A
+
+F
+E
+
+C Frami Bracing
+Clip
+
+D
+
+24 x 36
+
+C Prop shoe EB
+
+C Prop shoe EB
+
+1'-9"
+
+Strut Shoe EB: 260 IB
+
+Digitally signed
+by Margaretha
+Buckley
+Date:
+2025.08.11
+16:10:17-04'00'
+
+D Anchor by
+Contractor
+See loads for
+respective pour
+height on this page
+
+E
+
+C
+
+ARCH D
+
+B Frami S bracing head EB
+
+B Frami S bracing head EB
+
+6' Panel (typ.)
+
+9' Panel (typ.)
+
+23A
+
+A Plumbing strut 340 IB EF
+
+Prop Shoe EB: 340
+
+A Plumbing Strut 260 / Panel Strut 120
+
+Maximum Design Concrete Pressure =
+
+B Panel Strut 340 (Per Working Dwg.)
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+
+C Strut Shoe EB
+
+Cylinder Compressive
+Spacing as
+strength of Concrete: min. described on Ref.
+3,000 PSI
+Det. 23A thru 23D
+
+D Prop Shoe EB
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+A023
+
+E Anchor By Contr.
+
+Release for Field Use
+
+Note: Connecting Hardware for Detail 23G
+components should come attached to brace on
+delivery (Strut 120, 260, or 340, ) .
+
+a
+
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Revised and Resubmitted for Field Use
+
+10/16/23
+
+CEH
+
+MRB
+
+03/27/24
+
+CEH
+
+MRB
+
+Standard System Drawings
+
+Project:
+
+A023-Single sided pedestals and grade beams
+Frami S Xlife Formwork System Standards
+Contractor:
+
+23E
+
+Doka Strut & Prop Shoe EB
+Ref. Det. 23A thru 23D
+
+23F
+
+Bracing Clip
+
+Drawn By:
+Checked By:
+
+Ref. Det. 23A thru 23D
+No.
+
+Description
+
+Revisions
+
+Date
+
+Drawn
+
+Checked
+By
+
+NORTH AMERICA
+Hernandez Cesar
+Buckley Margaretha
+
+Project - Sheet No.
+
+413-006285-A023
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/11/2023
+4/8/2024
+Date Issued:
+
+8/11/2025
+
+A Adjusting Strut 120 IB
+
+B Strut head EB
+
+B Strut head EB
+
+E
+
+C Strut Shoe EB
+
+B
+A
+
+B
+
+D Frami bracing clip
+
+C
+
+Location as shown
+
+36" Sqr.
+
+A
+
+E Frami S Univ. 3'-0" x 3'-0", 3'-0" x 4'-0",
+
+D
+
+3'-0" x 6'-0"
+
+2'-8" Max.
+
+Two per panel located at 6" max
+from each structure corner
+Anchor by Contr.
+
+D
+
+E Frami S 3'-0" x 3'-0", 3'-0" x 4'-0"
+
+G Super-plate 15.0
+Important Notes:
+
+F
+
+Notes:
+
+3'-0" shown
+up to 6'-0" pour Ht.
+
+D
+
+F
+0.5k
+
+0.3k
+
+For taller columns / higher
+pressure, see User Guide Frami
+Wall Formwork (Chapter : 90
+degree corners)
+
+2)
+
+No Plumbing struts needed for
+Pedestals equal or larger than
+2ft wide, up-to 4ft height, and
+without walkway brackets.
+
+4 Sided Column/Pedestal - Pour HT up to 6'
+
+Notes:
+
+E
+
+B
+
+G
+
+A
+
+·
+·
+·
+
+F
+
+A
+D
+C
+
+G
+
+0.5k
+
+0.5k
+
+1)
+
+For taller columns / higher
+pressure, see User Guide Frami
+Wall Formwork (Chapter : 90
+degree corners)
+
+D
+C
+
+No Plumbing struts needed for
+Pedestals equal or larger than
+2ft wide, up-to 4ft height, and
+without walkway brackets.
+
+4 Sided Column/Pedestal - Pour HT up to 9'
+
+E
+
+2'-8" Max.
+
+A
+
+2)
+
+0.3k
+
+24B
+
+B
+
+2 bracing clips per panel
+1 strut per side nearest center of panel
+Max plan dim. 2'-8" square
+
+3'-0" shown
+up to 4'-0" pour Ht.
+
+E
+
+1)
+
+24A
+
+D Frami bracing clip
+
+G
+
+B
+
+0.3k
+
+Location as shown
+
+F Frami universal fixing bolt 5-12cm
+
+G
+
+C
+
+B
+E
+
+Anchor by Contr.
+
+3'-0" x 6'-0", 3'-0" x 9'-0"
+
+G Frami clamp
+
+F
+
+C Strut Shoe EB
+
+E Frami S Univ. 3'-0" x 3'-0", 3'-0" x 4'-0",
+
+D
+
+F Frami S outside corner
+
+Anchor by Contr.
+
+Anchor by Contr.
+
+2'-8" Max
+
+Anchor by Contr.
+
+B Strut head EB
+
+D Frami bracing clip
+2'-8" Max
+
+C
+
+Adjusting Strut 220 IB w/ Panel 4'-0" ht.
+
+Strut Shoe EB
+
+3'-0" shown
+up to 9'-0" pour Ht.
+
+C
+
+Anchor by Contr.
+
+C
+
+A
+
+A Adjusting Strut 120 IB w/ Panel 3'-0" ht.
+
+2'-8" Max.
+
+E
+
+A Adjusting Strut 120 IB
+
+1.2k
+
+24C
+
+0.7k
+
+0.2k
+1.2k
+
+4 Sided Column/Pedestal - Pour HT up to 4' - Loosen panels
+
+B
+
+1'-0"
+
+This seal applies only to the application design of equipment
+provided by Doka USA Ltd. for the loading conditions as
+indicated herein.
+
+5'-10" Max
+
+C
+
+A
+
+2'-10" Max
+
+B
+1'-0"
+
+D
+
+Digitally signed
+by Margaretha
+Buckley
+Date:
+2025.08.11
+16:10:45-04'00'
+
+4'-0"
+
+C
+
+2'-10" Max
+
+5'-10" Max
+
+D
+
+A
+1'-0"
+
+4'-0"
+
+For general safety notes, and
+standard details, please refer to
+sheet(s):
+
+A024
+
+1'-0"
+
+Please refer to the Corresponding "User
+Information" & "Operating Instructions" for
+additional information: @ www.Doka.com
+
+Release for Field Use
+
+A Windmill Plate
+
+A Windmill Plate
+
+Important Notes:
+
+Important Notes:
+a
+
+·
+·
+·
+
+C Frami Panel (3'-0" wide)
+D Frami bracing clip
+
+Panel ribs run Horizontal
+2 bracing clips per panel
+Max plan dim. 2'-10" square
+@ 2" increments
+
+Two per panel located at 4" max
+
+C
+
+A
+
+D Frami bracing clip
+
+MRB
+
+04/30/24
+
+CEH
+
+MRB
+
+Date
+
+Drawn
+
+Checked
+By
+
+Panel ribs run vertical
+2 bracing clips per panel
+Max plan dim. 5'-10" square
+@ 2" increments
+
+1'-0" max from each structure
+
+A
+
+0.7k
+
+4'-0" Max.
+pour Ht.
+
+D
+
+Description
+
+No.
+
+C
+
+A
+
+B
+
+Revisions
+
+Maximum Design Concrete Pressure =
+
+Anchor by Contr.
+
+B
+
+B
+
+D
+
+C Frami Panel (6'-0" Long)
+
+corner.
+
+3'-0" Max.
+pour Ht.
+
+ARCH D
+
+C
+
+·
+·
+·
+
+CEH
+
+Two per panel located at
+
+from each structure corner
+Anchor by Contr.
+
+B Frami Clip
+
+D
+
+1.2k
+
+1000(48 kN/m²) P.S.F.(U.O.N.)
+
+Doka USA Northeast Office
+3'-0" Max.
+pour Ht.
+
+24 x 36
+
+B Frami Clip
+
+Revised and Resubmitted for Field Use
+
+10/16/23
+
+251 Monroe Ave.
+Kenilworth, New Jersey 07033
+Phone: (201) 641-6500
+Fax: (201) 329-6229
+
+Standard System Drawings
+
+Project:
+
+1.4k
+
+A024 - 4 sided Low Columns & Pedestals
+Frami S Xlife Formwork System Standards
+Contractor:
+
+24D
+
+4 Sided Column/Pedestal - Pour HT up to 4' w/ Windmill plate
+
+24E
+
+4 Sided Column/Pedestal - Pour HT up to 3' w/ Windmill plate
+
+Drawn By:
+Checked By:
+
+NORTH AMERICA
+Hernandez Cesar
+Buckley Margaretha
+
+Project - Sheet No.
+
+413-006285-A024
+
+Date Drawn:
+Date Checked:
+Revision:
+
+10/11/2023
+5/1/2024
+Date Issued:
+
+8/11/2025
+
+
