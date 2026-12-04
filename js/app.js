@@ -104,7 +104,7 @@
     undoStack = []; redoStack = []; U.sel = null; U.chain = null;
     $('proj-name').value = S.name;
     if (!S.settings.stacking) S.settings.stacking = 'h';
-    $('set-pressure').value = S.settings.pressure; $('set-wind').value = S.settings.wind; $('set-stack').value = S.settings.stacking; $('set-walkway').value = S.settings.walkway || 'none'; $('set-crane').value = S.settings.crane || 'hand'; $('set-colform').value = S.settings.colForm || 'oc';
+    $('set-pressure').value = S.settings.pressure; $('set-wind').value = S.settings.wind; $('set-stack').value = S.settings.stacking; $('set-walkway').value = S.settings.walkway || 'none'; $('set-crane').value = S.settings.crane || 'hand'; $('set-colform').value = S.settings.colForm || 'oc'; $('set-corecorner').value = S.settings.coreCorner || 'ic';
     changed(); fitView();
   }
 
@@ -453,7 +453,7 @@
         var p0 = { x: f.a.x + dd.x * it.x, y: f.a.y + dd.y * it.x };
         var p1 = { x: p0.x + dd.x * it.w, y: p0.y + dd.y * it.w };
         var pts = [p0, p1, { x: p1.x + f.n.x * D, y: p1.y + f.n.y * D }, { x: p0.x + f.n.x * D, y: p0.y + f.n.y * D }];
-        var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'filler' ? FILLER_COLOR : IC_COLOR;
+        var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'filler' || it.kind === 'bias' ? FILLER_COLOR : IC_COLOR;
         poly(gWalls, pts, { fill: col, stroke: '#0a1020', 'stroke-width': 0.8, 'data-wall': rw.id, class: 'wall' });
         if (it.type === 'ic') {
           // inside corner leg into the corner (drawn as a small block)
@@ -499,6 +499,13 @@
         }
         $('hint').textContent = P.calibPts.length < 2 ? 'Calibrate: click ' + (P.calibPts.length ? 'the second' : 'the first') + ' point of a known distance (snaps to line ends)' : 'Enter the real distance in the panel and press Apply';
       } else $('hint').textContent = P.doc ? 'Check the scale, then press Detect walls · drag to pan · wheel to zoom' : 'Load a PDF drawing to use as underlay';
+    } else if (U.tool === 'core') {
+      var cc = U.cursor;
+      if (U.rectFirst && cc) {
+        var ka = W2S(U.rectFirst), kb = W2S(cc);
+        el('rect', { x: Math.min(ka.x, kb.x), y: Math.min(ka.y, kb.y), width: Math.abs(ka.x - kb.x), height: Math.abs(ka.y - kb.y), fill: 'rgba(79,195,247,.08)', stroke: '#4fc3f7', 'stroke-dasharray': '6 4' }, gOver);
+        $('hint').textContent = 'Click the opposite corner: everything inside becomes one core formed as a closed box';
+      } else $('hint').textContent = 'Core box: click two corners of a rectangle around a core (walls, stubs and gaps)';
     } else if (U.tool === 'rect') {
       if (U.rectFirst && c) {
         var a = W2S(U.rectFirst), b = W2S(c);
@@ -550,7 +557,7 @@
       var ok = w <= st.maxPanelWidth;
       lg.insertAdjacentHTML('beforeend', '<div class="lg"' + (ok ? '' : ' style="opacity:.35"') + '><i style="background:' + WIDTH_COLORS[w] + '"></i>' + fmt(w) + (ok ? '' : ' (not allowed at this pressure)') + '</div>');
     });
-    lg.insertAdjacentHTML('beforeend', '<div class="lg"><i style="background:' + FILLER_COLOR + '"></i>Filler block (timber)</div><div class="lg"><i style="background:' + IC_COLOR + '"></i>Inside corner</div><div class="lg"><i style="background:' + OC_COLOR + '"></i>Outside corner</div><div class="lg"><i style="background:#ff8a3d;height:3px"></i>Strut (S), shoe at the end</div><div class="lg"><i style="background:#ce93d8;height:3px"></i>Pipe brace (P)</div><div class="lg"><i style="background:#8bc34a"></i>Walkway bracket 60 + 2\'-0" platform</div>');
+    lg.insertAdjacentHTML('beforeend', '<div class="lg"><i style="background:' + FILLER_COLOR + '"></i>Filler block / bias-cut corner (timber)</div><div class="lg"><i style="background:' + IC_COLOR + '"></i>Inside corner</div><div class="lg"><i style="background:' + OC_COLOR + '"></i>Outside corner</div><div class="lg"><i style="background:#ff8a3d;height:3px"></i>Strut (S), shoe at the end</div><div class="lg"><i style="background:#ce93d8;height:3px"></i>Pipe brace (P)</div><div class="lg"><i style="background:#8bc34a"></i>Walkway bracket 60 + 2\'-0" platform</div>');
     // selection
     var w = U.sel && wallById(U.sel);
     $('card-sel').classList.toggle('hidden', !w);
@@ -566,6 +573,9 @@
       var grp = groupOf(w.id);
       var single = grp && grp.ids.length === 1 && columnLike(w), alike = isolatedColumnWalls().length;
       $('sel-tocol').classList.toggle('hidden', !single);
+      var boxed = grp && grp.walls.length === 4 && grp.walls.every(function (x) { return x.coreBox; });
+      $('sel-closecore').classList.toggle('hidden', !grp || !!boxed);
+      $('sel-closeall').classList.toggle('hidden', !grp || !!boxed);
       $('sel-tocol-all').classList.toggle('hidden', !single || alike < 2);
       $('sel-tocol-all').textContent = '▣ Convert all ' + alike + ' short single walls to columns';
       if (grp && ae !== $('sel-cat')) {
@@ -712,14 +722,14 @@
         f.rows[row].forEach(function (it) {
           if (it.type === 'gap' || it.type === 'oc' || it.type === 'bulk' || !(it.w > 0)) return;
           var x0 = left + it.x * sc, wpx = it.w * sc;
-          var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'hpanel' ? WIDTH_COLORS[it.b] : it.type === 'filler' ? FILLER_COLOR : it.type === 'pil' ? PIL_COLOR : IC_COLOR;
+          var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'hpanel' ? WIDTH_COLORS[it.b] : it.type === 'filler' || it.kind === 'bias' ? FILLER_COLOR : it.type === 'pil' ? PIL_COLOR : IC_COLOR;
           // upright pieces inside a band are 3' panels; corners in a band are 3' corners
           var ph = band && it.type !== 'hpanel' && it.type !== 'filler' ? Math.max(hh, 36) : hh;
           if (band && it.type === 'filler' && it.cont) { el('rect', { x: x0, y: y0, width: Math.max(wpx, 1), height: hh * sc + 1, fill: col, stroke: 'none' }, es); return; }
           el('rect', { x: x0, y: y - ph * sc, width: Math.max(wpx, 1), height: ph * sc, fill: col, stroke: '#0a1020', 'stroke-width': 1 }, es);
           if (it.type === 'hpanel') el('line', { x1: x0 + 4, y1: (y + y0) / 2 + 7, x2: x0 + wpx - 4, y2: (y + y0) / 2 + 7, stroke: 'rgba(10,16,32,.45)', 'stroke-width': 1 }, es);
           if (wpx > 22 && hh * sc > 9) {
-            var lab = it.type === 'panel' ? fmt(it.w) : it.type === 'hpanel' ? fmt(it.b) + ' x ' + fmt(it.w) + ' ↔' : it.type === 'ic' ? (it.kind === 'hi' ? 'HI' : 'IC') : it.type === 'pil' ? 'PIL' : fmt(it.w);
+            var lab = it.type === 'panel' ? fmt(it.w) : it.type === 'hpanel' ? fmt(it.b) + ' x ' + fmt(it.w) + ' ↔' : it.type === 'ic' ? (it.kind === 'hi' ? 'HI' : it.kind === 'bias' ? 'BC' : 'IC') : it.type === 'pil' ? 'PIL' : fmt(it.w);
             if (it.type === 'hpanel' && wpx < 70) lab = fmt(it.w) + ' ↔';
             txt(es, x0 + wpx / 2, (y + y0) / 2, lab, { fill: '#0a1020', 'font-size': hh * sc < 14 ? 8 : 10, 'font-weight': 700 });
           }
@@ -1242,11 +1252,13 @@
     fresh.forEach(function (f) { newWall({ x: f.x1, y: f.y1 }, { x: f.x2, y: f.y2 }, f.t, h); });
     if (cols.length && !S.columns) S.columns = [];
     cols.forEach(function (c) { S.columns.push({ id: 'C' + (S.nextId++), x: c.x, y: c.y, a: c.a, b: c.b, h: h, chamfer: false }); });
+    var boxes = $('pdf-cores').checked ? closeCores(coreSeeds(), true) : 0;
     changed();
     var parts = [];
     if (fresh.length) parts.push(fresh.length + ' wall' + (fresh.length > 1 ? 's' : ''));
     if (cols.length) parts.push(cols.length + ' column' + (cols.length > 1 ? 's' : ''));
-    pdfStatus(parts.join(' and ') + ' added' + (useFill ? ' from the grey-filled concrete' : ' from line pairs') + '. Review them: Select one to edit or delete it, Undo removes them all.');
+    if (boxes) parts.push(boxes + ' core' + (boxes > 1 ? 's' : '') + ' closed as box' + (boxes > 1 ? 'es' : ''));
+    pdfStatus(parts.join(', ') + ' added' + (useFill ? ' from the grey-filled concrete' : ' from line pairs') + '. Review them: Select one to edit or delete it, Undo removes them all.');
   }
   function removePdf() {
     if (P.img) URL.revokeObjectURL(P.img);
@@ -1358,6 +1370,114 @@
     U.sel = null;
     changed();
     flash(ws.length + ' wall' + (ws.length > 1 ? 's' : '') + ' converted to column' + (ws.length > 1 ? 's' : ''));
+  }
+  // ---------- cores as closed boxes ----------
+  // A core is formed as a box: the outside and the inside run all the way round, across door openings
+  // and gaps (openings are blocked out by others). Walls and column stubs inside the core's outline are
+  // replaced by four walls; each side keeps the thickness of the wall drawn on it.
+  function pieceBox(o) {
+    if (o.a != null) return { x0: o.x - o.a / 2, x1: o.x + o.a / 2, y0: o.y - o.b / 2, y1: o.y + o.b / 2, col: o };
+    var L = Math.hypot(o.x2 - o.x1, o.y2 - o.y1), nx = -(o.y2 - o.y1) / L * o.t / 2, ny = (o.x2 - o.x1) / L * o.t / 2;
+    var xs = [o.x1 + nx, o.x1 - nx, o.x2 + nx, o.x2 - nx], ys = [o.y1 + ny, o.y1 - ny, o.y2 + ny, o.y2 - ny];
+    return { x0: Math.min.apply(null, xs), x1: Math.max.apply(null, xs), y0: Math.min.apply(null, ys), y1: Math.max.apply(null, ys), wall: o, horiz: Math.abs(o.x2 - o.x1) >= Math.abs(o.y2 - o.y1) };
+  }
+  function straightWall(w) { var dx = Math.abs(w.x2 - w.x1), dy = Math.abs(w.y2 - w.y1); return Math.min(dx, dy) <= 0.04 * Math.max(dx, dy); }
+  function coreBox(g, seedCols) {
+    var straight = straightWall;
+    if (!g.walls.every(straight)) return null;
+    var pieces = g.walls.map(pieceBox).concat((seedCols || []).map(pieceBox)), used = {};
+    g.walls.forEach(function (w) { used[w.id] = 1; });
+    (seedCols || []).forEach(function (c) { used[c.id] = 1; });
+    var bb = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+    var grow = function (b) { bb.x0 = Math.min(bb.x0, b.x0); bb.x1 = Math.max(bb.x1, b.x1); bb.y0 = Math.min(bb.y0, b.y0); bb.y1 = Math.max(bb.y1, b.y1); };
+    pieces.forEach(grow);
+    // take in the other walls and column stubs that lie inside or overlap the outline (2" tolerance)
+    var others = S.walls.filter(function (w) { return !used[w.id] && straight(w); }).map(pieceBox).concat((S.columns || []).filter(function (c) { return !used[c.id]; }).map(pieceBox));
+    for (var again = true; again;) {
+      again = false;
+      others.forEach(function (b) {
+        if (b.taken) return;
+        // overlapping the outline, or in line with it across a gap of up to 18" (a stub past a door opening)
+        var ox = Math.min(b.x1, bb.x1) - Math.max(b.x0, bb.x0), oy = Math.min(b.y1, bb.y1) - Math.max(b.y0, bb.y0);
+        var near = (ox > 1 && oy > -18) || (oy > 1 && ox > -18);
+        var edge = b.x0 - bb.x0 < 40 || bb.x1 - b.x1 < 40 || b.y0 - bb.y0 < 40 || bb.y1 - b.y1 < 40;
+        if (near && edge) { b.taken = true; pieces.push(b); grow(b); again = true; }
+      });
+    }
+    // thickness per side from the pieces that run along it
+    var side = function (name) {
+      var ts = pieces.filter(function (b) {
+        var on = name === 'L' ? b.x0 - bb.x0 < 3 : name === 'R' ? bb.x1 - b.x1 < 3 : name === 'B' ? b.y0 - bb.y0 < 3 : bb.y1 - b.y1 < 3;
+        if (!on) return false;
+        var vert = name === 'L' || name === 'R', bw = b.x1 - b.x0, bh = b.y1 - b.y0;
+        if (b.wall) return vert ? !b.horiz : b.horiz;
+        return vert ? bh >= bw - 0.5 : bw >= bh - 0.5;
+      }).map(function (b) { return (name === 'L' || name === 'R') ? b.x1 - b.x0 : b.y1 - b.y0; });
+      return ts.length ? Math.max.apply(null, ts.map(function (t) { return Math.min(t, 36); })) : 0;
+    };
+    var t = { L: side('L'), R: side('R'), B: side('B'), T: side('T') };
+    var have = ['L', 'R', 'B', 'T'].filter(function (k) { return t[k] > 0; }).length;
+    if (have < 3) return null;
+    if (!t.L) t.L = t.R; if (!t.R) t.R = t.L; if (!t.B) t.B = t.T; if (!t.T) t.T = t.B;
+    var r = function (v) { return Math.round(v * 8) / 8; };
+    t = { L: r(t.L), R: r(t.R), B: r(t.B), T: r(t.T) };
+    if (bb.x1 - bb.x0 < t.L + t.R + 12 || bb.y1 - bb.y0 < t.B + t.T + 12) return null;
+    var h = 0;
+    pieces.forEach(function (b) { h = Math.max(h, (b.wall || b.col).h || 0); });
+    return { bb: bb, t: t, h: h, walls: pieces.filter(function (b) { return b.wall; }).map(function (b) { return b.wall.id; }), cols: pieces.filter(function (b) { return b.col; }).map(function (b) { return b.col.id; }) };
+  }
+  // two parallel walls facing each other (similar length, overlapping, up to 30' apart) can be the long sides of a core
+  function coreSeeds() {
+    var gs = E.groupWalls(S.walls), seeds = gs.filter(function (g) { return g.kind === 'core'; });
+    var ws = S.walls.filter(function (w) { return straightWall(w) && !w.coreBox; }).map(function (w) {
+      var hz = Math.abs(w.x2 - w.x1) >= Math.abs(w.y2 - w.y1);
+      return { w: w, hz: hz, s0: hz ? Math.min(w.x1, w.x2) : Math.min(w.y1, w.y2), s1: hz ? Math.max(w.x1, w.x2) : Math.max(w.y1, w.y2), o: hz ? w.y1 : w.x1 };
+    });
+    ws.forEach(function (a, i) {
+      ws.forEach(function (b, j) {
+        if (j <= i || a.hz !== b.hz) return;
+        var la = a.s1 - a.s0, lb = b.s1 - b.s0, ov = Math.min(a.s1, b.s1) - Math.max(a.s0, b.s0), gap = Math.abs(a.o - b.o);
+        if (la < 48 || lb < 48 || ov < 0.8 * Math.min(la, lb) || Math.min(la, lb) < 0.6 * Math.max(la, lb) || gap < 36 || gap > 360) return;
+        seeds.push({ seed: true, ids: [a.w.id, b.w.id], walls: [a.w, b.w] });
+      });
+    });
+    return seeds;
+  }
+  function closeCoreInRect(p, q) {
+    var x0 = Math.min(p.x, q.x), x1 = Math.max(p.x, q.x), y0 = Math.min(p.y, q.y), y1 = Math.max(p.y, q.y);
+    var inR = function (b) { var cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2; return cx >= x0 && cx <= x1 && cy >= y0 && cy <= y1; };
+    var walls = S.walls.filter(function (w) { return straightWall(w) && inR(pieceBox(w)); });
+    var cols = (S.columns || []).filter(function (c) { return inR(pieceBox(c)); });
+    if (!walls.length) { flash('No walls inside that rectangle'); return; }
+    closeCores([{ seed: true, ids: walls.map(function (w) { return w.id; }), walls: walls, cols: cols }]);
+  }
+  function closeCores(groups, quiet) {
+    var done = 0;
+    if (!quiet) pushUndo();
+    groups.forEach(function (g0) {
+      // groups change as cores are closed: find this group again by one of its walls
+      var g = g0.seed ? { walls: g0.walls.filter(function (w) { return S.walls.indexOf(w) >= 0; }) } : E.groupWalls(S.walls).filter(function (x) { return x.ids.indexOf(g0.ids[0]) >= 0; })[0];
+      if (!g || (!g.walls.length && !(g0.cols || []).length) || (g.walls.length === 4 && g.walls.every(function (w) { return w.coreBox; }))) return;
+      var cb = coreBox(g, (g0.cols || []).filter(function (c) { return (S.columns || []).indexOf(c) >= 0; }));
+      if (!cb) return;
+      var rm = {}, rc = {};
+      cb.walls.forEach(function (id) { rm[id] = 1; });
+      cb.cols.forEach(function (id) { rc[id] = 1; });
+      S.walls = S.walls.filter(function (w) { return !rm[w.id]; });
+      S.columns = (S.columns || []).filter(function (c) { return !rc[c.id]; });
+      var b = cb.bb, t = cb.t;
+      var xl = b.x0 + t.L / 2, xr = b.x1 - t.R / 2, yb = b.y0 + t.B / 2, yt = b.y1 - t.T / 2;
+      [[xl, yb, xr, yb, t.B], [xr, yb, xr, yt, t.R], [xr, yt, xl, yt, t.T], [xl, yt, xl, yb, t.L]].forEach(function (q) {
+        var w = newWall({ x: q[0], y: q[1] }, { x: q[2], y: q[3] }, q[4], cb.h);
+        w.cat = 'core'; w.coreBox = true;
+      });
+      done++;
+    });
+    if (!quiet) {
+      changed();
+      flash(done ? done + ' core' + (done > 1 ? 's' : '') + ' closed as box' + (done > 1 ? 'es' : '') + ': formwork runs inside and outside across the openings' : 'No core could be closed (needs walls on at least 3 sides of a rectangle)');
+    }
+    return done;
   }
   function deleteSel() {
     if (!U.sel) return;
@@ -1516,6 +1636,9 @@
     onEnterBlur('sel-len', applyLength);
     onEnterBlur('sel-t', function () { applyProp('t', 'sel-t', 'in'); });
     onEnterBlur('sel-h', function () { applyProp('h', 'sel-h', 'ft'); });
+    $('sel-closecore').onclick = function () { var g = groupOf(U.sel); if (g) closeCores([g]); };
+    $('sel-closeall').onclick = function () { closeCores(coreSeeds()); };
+    $('set-corecorner').onchange = function () { pushUndo(); S.settings.coreCorner = this.value; changed(); };
     $('sel-tocol').onclick = function () { var w = wallById(U.sel); if (w) convertToColumns([w]); };
     $('sel-tocol-all').onclick = function () { convertToColumns(isolatedColumnWalls()); };
     $('sel-cat').onchange = function () {
@@ -1565,6 +1688,11 @@
       if (U.tool === 'wall') { if (U.snapped) chainAdd({ x: U.snapped.x, y: U.snapped.y }); }
       else if (U.tool === 'column') { if (U.snapped) placeColumn({ x: U.snapped.x, y: U.snapped.y }); }
       else if (U.tool === 'pilaster') { placePilaster(U.cursor); }
+      else if (U.tool === 'core') {
+        if (!U.rectFirst) U.rectFirst = U.cursor;
+        else { closeCoreInRect(U.rectFirst, U.cursor); U.rectFirst = null; }
+        renderOverlay();
+      }
       else if (U.tool === 'rect') {
         if (!U.rectFirst) U.rectFirst = U.snapped;
         else { placeRect(U.rectFirst, U.snapped); U.rectFirst = null; }
@@ -1602,7 +1730,7 @@
   }
   function newProject() {
     if (S.walls.length || (S.columns || []).length) pushUndo();
-    S = { name: 'New project', walls: [], columns: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h', walkway: $('set-walkway').value || 'none', crane: $('set-crane').value || 'hand', colForm: $('set-colform').value || 'oc' }, nextId: S.nextId || 1 };
+    S = { name: 'New project', walls: [], columns: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h', walkway: $('set-walkway').value || 'none', crane: $('set-crane').value || 'hand', colForm: $('set-colform').value || 'oc', coreCorner: $('set-corecorner').value || 'ic' }, nextId: S.nextId || 1 };
     $('proj-name').value = S.name; U.sel = null; U.chain = null;
     changed(); fitView(); setTab('structure'); setTool('wall');
   }

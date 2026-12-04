@@ -121,6 +121,9 @@
         formed: w.formed === 'A' || w.formed === 'B' ? w.formed : 'both', endMode: w.endMode || ['bulk', 'bulk'], pil: w.pilasters || [] };
     });
     function byId(id) { return W.filter(function (x) { return x.id === id; })[0]; }
+    // walls of a core (C-shape, box ...): their inside corners can be bias-cut timber instead of Xlife inside corners
+    var biasCore = settings.coreCorner === 'bias';
+    groupWalls(walls).forEach(function (g) { if (g.kind === 'core') g.ids.forEach(function (id) { var x = byId(id); if (x) x.core = true; }); });
 
     // --- corners and straight joints at shared endpoints ---
     var nodes = [];
@@ -141,7 +144,7 @@
       if (ang > 179) { a.w.ends[a.k] = { type: 'joint' }; b.w.ends[b.k] = { type: 'joint' }; return; }
       if (ang < 59.5) { warn('Corner of ' + Math.round(ang) + '° is sharper than 60°: hinged corners go down to 60° only. Treated as open ends.', a.w.id); return; }
       var kind = Math.abs(ang - 90) < 1 ? '90' : ang < 135 ? 'hinged' : 'hinged2';
-      var corner = { p: nd.p, walls: [a.w.id, b.w.id], t: Math.max(a.w.t, b.w.t), h: Math.max(a.w.h, b.w.h), kind: kind, angle: ang };
+      var corner = { p: nd.p, walls: [a.w.id, b.w.id], t: Math.max(a.w.t, b.w.t), h: Math.max(a.w.h, b.w.h), kind: kind, angle: ang, bias: biasCore && kind === '90' && a.w.core && b.w.core };
       if (Math.abs(a.w.h - b.w.h) > 0.1) warn('Walls meeting at a corner have different heights: the corner uses the taller one.', a.w.id);
       if (Math.abs(a.w.t - b.w.t) > 0.1) warn('Walls meeting at a corner have different thicknesses: check the corner detail.', a.w.id);
       if (kind === '90' && corner.t > 30) warn('90° corner on a wall over 30" thick: not covered by the System Standards (A011).', a.w.id);
@@ -247,7 +250,7 @@
           if (e.type === 'corner') {
             var inside = side === e.insideSide;
             ext[k] = inside ? e.extIn : e.extOut;
-            if (e.kind === '90') piece[k] = inside ? { type: 'ic', w: 12, kind: 'ic' } : { type: 'oc', w: 0, kind: 'oc' };
+            if (e.kind === '90') piece[k] = inside ? (e.corner.bias ? { type: 'ic', w: C.BIAS_LEG, kind: 'bias' } : { type: 'ic', w: 12, kind: 'ic' }) : { type: 'oc', w: 0, kind: 'oc' };
             else if (e.kind === 'hinged') piece[k] = inside ? { type: 'ic', w: 9.625, kind: 'hi' } : { type: 'oc', w: 0, kind: 'ha' };
             else piece[k] = { type: 'ic', w: 9.625, kind: 'hi' };
             kinds[k] = piece[k].type === 'oc' ? (e.kind === '90' ? 'oc90' : 'oc') : 'corner';
@@ -531,7 +534,11 @@
       stack.forEach(function (hh, row) {
         if (stack.orient[row] === 'h') { if (row > 0 && stack.orient[row - 1] === 'h') return; hh = 36; }
         if (c.kind === '90') {
-          addB('ic_' + hh, 1); addB('oc_' + hh, 1);
+          if (c.bias) {
+            // job-built bias-cut (45°) timber corner, panels clamped to it with adjustable clamps on both legs
+            addB(C.biasCornerKey(hh), 1); addB('adjclamp', 2 * C.clampsPerVerticalJoint(hh));
+          } else addB('ic_' + hh, 1);
+          addB('oc_' + hh, 1);
           var oc = C.outsideCornerClamps(hh, c.t);
           addB('clamp', oc.clamps); addB('clip', oc.clips);
           // A011 item E: universal waling 0.70m + wedge clamp over the outside corner closure
@@ -650,7 +657,7 @@
   }
 
   function bomRows(bom) {
-    var order = ['panel_', 'ic_', 'oc_', 'hi_', 'ha_', 'fb_', 'lb_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'fxwaling', 'ws10', 'fixbolt', 'stopend', 'pil_', 'upanel_', 'triledge', 'seal', 'tt', 'superplate', 'adjstrut', 'strut', 'strutheadeb', 'strutshoeeb', 'propshoe', 'pipe', 'speed', 'bracinghead', 'bracingclip', 'anchor', 'coil', 'bracket60', 'handrailclamp', 'wk_', 'liftinghook', 'chain4'];
+    var order = ['panel_', 'ic_', 'bc_', 'oc_', 'hi_', 'ha_', 'fb_', 'lb_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'fxwaling', 'ws10', 'fixbolt', 'stopend', 'pil_', 'upanel_', 'triledge', 'seal', 'tt', 'superplate', 'adjstrut', 'strut', 'strutheadeb', 'strutshoeeb', 'propshoe', 'pipe', 'speed', 'bracinghead', 'bracingclip', 'anchor', 'coil', 'bracket60', 'handrailclamp', 'wk_', 'liftinghook', 'chain4'];
     function rank(k) { for (var i = 0; i < order.length; i++) if (k.indexOf(order[i]) === 0) return i; return 99; }
     return Object.keys(bom).sort(function (a, b) {
       var r = rank(a) - rank(b);

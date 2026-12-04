@@ -239,7 +239,7 @@
         });
         var w = s1 - s0, h = t1 - t0;
         if (!(w > 0 && h > 0) || area < 0.88 * w * h) return;
-        if (Math.min(w, h) < cMin || Math.max(w, h) > cMax || Math.max(w, h) > 2.5 * Math.min(w, h)) return;
+        if (Math.min(w, h) < cMin || Math.max(w, h) > cMax || Math.max(w, h) > 3 * Math.min(w, h)) return;
         var sm = (s0 + s1) / 2, tm = (t0 + t1) / 2;
         cx = u.x * sm + n.x * tm; cy = u.y * sm + n.y * tm;
         var rot = Math.atan2(u.y, u.x) * 180 / Math.PI;

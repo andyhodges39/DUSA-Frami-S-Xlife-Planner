@@ -106,6 +106,13 @@
   A['wk_mid'] = { key: 'wk_mid', name: 'Midrail / toe-board 1x6 (site-provided), linear ft', art: '', lbs: 0, sort: 3, unit: 'LF' };
 
   // Job-built filler block (dimensional lumber / plywood), cut to width. Not a Doka article.
+  // bias-cut inside corner: job-built timber, 45° cut, takes BIAS_LEG of each inside face
+  var BIAS_LEG = 3;
+  function biasCornerKey(h) {
+    var key = 'bc_' + h;
+    if (!A[key]) A[key] = { key: key, name: 'Bias-cut inside corner ' + fmtFI(BIAS_LEG) + ' legs x ' + fmtFI(h) + ' (job-built timber)', art: '', lbs: 0, sort: h };
+    return key;
+  }
   function fillerBlockKey(w, h) {
     var key = 'fb_' + w + 'x' + h;
     if (!A[key]) A[key] = { key: key, name: 'Filler block ' + fmtFI(w) + ' x ' + fmtFI(h) + ' (job-built timber)', art: '', lbs: 0, sort: w * 1000 + h };
@@ -268,7 +275,7 @@
     PANEL_WIDTHS: PANEL_WIDTHS, PANEL_HEIGHTS: PANEL_HEIGHTS, ARTICLES: A,
     clampsPerVerticalJoint: clampsPerVerticalJoint, clampsPerHorizontalJoint: clampsPerHorizontalJoint,
     tieLevels: tieLevels, stopEndTies: stopEndTies, taperTieKey: taperTieKey, PRESSURE_CLASSES: PRESSURE_CLASSES,
-    FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, lumberKey: lumberKey, bulkheadWalings: bulkheadWalings, hingedClamps: hingedClamps, hingedWalings: hingedWalings, outsideCornerPanelMax: outsideCornerPanelMax, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
+    FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, biasCornerKey: biasCornerKey, BIAS_LEG: BIAS_LEG, lumberKey: lumberKey, bulkheadWalings: bulkheadWalings, hingedClamps: hingedClamps, hingedWalings: hingedWalings, outsideCornerPanelMax: outsideCornerPanelMax, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
     pilasterBolts: pilasterBolts, overlapTies: overlapTies, singleSidedStrut: singleSidedStrut, COLUMN_29A: COLUMN_29A, UNIV_STACKS: UNIV_STACKS, UNIV_BOLTS: UNIV_BOLTS,
     bracing: bracing, walkwaySpacing: walkwaySpacing, GANG_MAX_SF: GANG_MAX_SF, HOOK_SWL_LBS: HOOK_SWL_LBS, fmtFI: fmtFI
   };
