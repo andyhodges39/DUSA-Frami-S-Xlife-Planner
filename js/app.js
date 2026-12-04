@@ -104,7 +104,7 @@
     undoStack = []; redoStack = []; U.sel = null; U.chain = null;
     $('proj-name').value = S.name;
     if (!S.settings.stacking) S.settings.stacking = 'h';
-    $('set-pressure').value = S.settings.pressure; $('set-wind').value = S.settings.wind; $('set-stack').value = S.settings.stacking; $('set-walkway').value = S.settings.walkway || 'none'; $('set-crane').value = S.settings.crane || 'hand';
+    $('set-pressure').value = S.settings.pressure; $('set-wind').value = S.settings.wind; $('set-stack').value = S.settings.stacking; $('set-walkway').value = S.settings.walkway || 'none'; $('set-crane').value = S.settings.crane || 'hand'; $('set-colform').value = S.settings.colForm || 'oc';
     changed(); fitView();
   }
 
@@ -363,11 +363,19 @@
       poly(gWalls, rectPts(c, X, Y, -a, a, -b, b), { fill: fw ? '#26324d' : CONC, stroke: sel ? '#F5C000' : bad ? '#ff9800' : '#8fa3c7', 'stroke-width': sel ? 2.5 : 1.2, class: 'wall' });
       if (fw && rc && rc.method) {
         if (rc.method === '29A') {
-          var colA = WIDTH_COLORS[c.a] || IC_COLOR, colB = WIDTH_COLORS[c.b] || IC_COLOR;
-          poly(gWalls, rectPts(c, X, Y, -a, a, -b - D, -b), { fill: colA, stroke: '#0a1020', 'stroke-width': 0.8 });
-          poly(gWalls, rectPts(c, X, Y, -a, a, b, b + D), { fill: colA, stroke: '#0a1020', 'stroke-width': 0.8 });
-          poly(gWalls, rectPts(c, X, Y, -a - D, -a, -b, b), { fill: colB, stroke: '#0a1020', 'stroke-width': 0.8 });
-          poly(gWalls, rectPts(c, X, Y, a, a + D, -b, b), { fill: colB, stroke: '#0a1020', 'stroke-width': 0.8 });
+          var pc = function (pt) { return pt.filler ? FILLER_COLOR : WIDTH_COLORS[pt.w] || IC_COLOR; };
+          var s0 = -a;
+          rc.sides.a.forEach(function (pt) {
+            poly(gWalls, rectPts(c, X, Y, s0, s0 + pt.w, -b - D, -b), { fill: pc(pt), stroke: '#0a1020', 'stroke-width': 0.8 });
+            poly(gWalls, rectPts(c, X, Y, s0, s0 + pt.w, b, b + D), { fill: pc(pt), stroke: '#0a1020', 'stroke-width': 0.8 });
+            s0 += pt.w;
+          });
+          s0 = -b;
+          rc.sides.b.forEach(function (pt) {
+            poly(gWalls, rectPts(c, X, Y, -a - D, -a, s0, s0 + pt.w), { fill: pc(pt), stroke: '#0a1020', 'stroke-width': 0.8 });
+            poly(gWalls, rectPts(c, X, Y, a, a + D, s0, s0 + pt.w), { fill: pc(pt), stroke: '#0a1020', 'stroke-width': 0.8 });
+            s0 += pt.w;
+          });
           [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (k) { poly(gWalls, rectPts(c, X, Y, k[0] * a, k[0] * (a + D), k[1] * b, k[1] * (b + D)), { fill: OC_COLOR, stroke: '#000', 'stroke-width': 0.6 }); });
         } else {
           // pinwheel of four universal panels
@@ -594,6 +602,7 @@
       });
     });
   }
+  function sideTxt(parts) { return parts.map(function (p) { return fmt(p.w) + (p.filler ? ' filler block' : ' panel'); }).join(' + ') + ' + 2 outside corners'; }
   function renderColumnCard() {
     var c = U.sel && colById(U.sel);
     $('card-col').classList.toggle('hidden', !c);
@@ -605,7 +614,8 @@
     if (ae !== $('col-b')) $('col-b').value = fmt(c.b).replace('"', '');
     if (ae !== $('col-h')) $('col-h').value = fmt(c.h);
     $('col-ch').checked = !!c.chamfer;
-    $('col-info').innerHTML = rc && rc.method ? ((rc.method === '29A' ? 'Xlife panels + Frami S outside corners (A020 29A)' : '4 Xlife universal panels, pinwheel (A020 29)') +
+    if (ae !== $('col-form')) $('col-form').value = c.form || 'auto';
+    $('col-info').innerHTML = rc && rc.method ? ((rc.method === '29A' ? 'Xlife panels + Frami S outside corners (A020 29A)<br>Side X: ' + sideTxt(rc.sides.a) + '<br>Side Y: ' + sideTxt(rc.sides.b) : '4 Xlife universal panels, pinwheel (A020 29)') +
       '<br>Panel stack: ' + rc.rows.map(fmt).join(' + ') + '<br>Bracing: ' + (rc.bracing || '—') + '<br>Concrete pressure up to 1,650 psf') : 'Not covered by A020: see warnings.';
   }
   function applyColProp(key, id, unit) {
@@ -806,7 +816,7 @@
     var sideW = function (s) { return uni ? 36 : s + 2 * D; };
     var sc = Math.min((Wd - left - 140) / (sideW(rc.a) + sideW(rc.b) + 60), (Ht - top - 40) / H);
     var x = left;
-    [['Side X', rc.a], ['Side Y', rc.b]].forEach(function (sd) {
+    [['Side X', rc.a, rc.sides ? rc.sides.a : []], ['Side Y', rc.b, rc.sides ? rc.sides.b : []]].forEach(function (sd) {
       var s = sd[1], base = top + H * sc, y = base;
       txt(es, x, top - 14, sd[0] + ' · ' + fmt(s), { 'text-anchor': 'start', fill: '#F5C000', 'font-size': 11, 'font-weight': 700 });
       var ph = base - rc.h * sc;
@@ -821,9 +831,13 @@
           if (hh * sc > 12) txt(es, x + 18 * sc, (y + y0) / 2, 'U 3\' x ' + fmt(hh), { fill: '#0a1020', 'font-size': 10, 'font-weight': 700 });
         } else {
           el('rect', { x: x, y: y0, width: D * sc, height: hh * sc, fill: OC_COLOR, stroke: '#0a1020' }, es);
-          el('rect', { x: x + D * sc, y: y0, width: s * sc, height: hh * sc, fill: WIDTH_COLORS[s] || IC_COLOR, stroke: '#0a1020', 'stroke-width': 1 }, es);
+          var px = x + D * sc;
+          sd[2].forEach(function (pt) {
+            el('rect', { x: px, y: y0, width: pt.w * sc, height: hh * sc, fill: pt.filler ? FILLER_COLOR : WIDTH_COLORS[pt.w] || IC_COLOR, stroke: '#0a1020', 'stroke-width': 1 }, es);
+            if (hh * sc > 12 && pt.w * sc > 22) txt(es, px + pt.w * sc / 2, (y + y0) / 2, fmt(pt.w), { fill: '#0a1020', 'font-size': 10, 'font-weight': 700 });
+            px += pt.w * sc;
+          });
           el('rect', { x: x + (D + s) * sc, y: y0, width: D * sc, height: hh * sc, fill: OC_COLOR, stroke: '#0a1020' }, es);
-          if (hh * sc > 12 && s * sc > 22) txt(es, x + (D + s / 2) * sc, (y + y0) / 2, fmt(s), { fill: '#0a1020', 'font-size': 10, 'font-weight': 700 });
         }
         y = y0;
       });
@@ -959,38 +973,63 @@
       return Promise.all([render, lines, text]);
     }).then(function () {
       rebuildPdfHash();
-      pdfStatus(P.segs.length ? P.segs.length.toLocaleString('en-US') + ' line segments found on this page.' + (P.scaleNote ? ' ' + P.scaleNote : ' Check the scale.') : 'No vector lines on this page (scanned drawing?). You can still trace walls over it.', !P.segs.length);
+      $('pdf-fill').checked = !!(P.fills && P.fills.length);
+      $('pdf-fill-row').classList.toggle('dis', !(P.fills && P.fills.length));
+      pdfStatus(P.segs.length ? P.segs.length.toLocaleString('en-US') + ' line segments' + (P.fills && P.fills.length ? ' and ' + P.fills.length.toLocaleString('en-US') + ' grey-filled areas' : '') + ' found on this page.' + (P.scaleNote ? ' ' + P.scaleNote : ' Check the scale.') : 'No vector lines on this page (scanned drawing?). You can still trace walls over it.', !P.segs.length);
       fitPdf();
     });
   }
 
   function extractSegments(lib, ol, vp) {
     var O = lib.OPS, Ut = lib.Util, ctm = [1, 0, 0, 1, 0, 0], stack = [], out = [];
+    // filled areas (CAD poché): each fill keeps its rings and its fill colour, so walls can be read from the grey fill
+    var fills = [], rings = [], fillRGB = [0, 0, 0], cstack = [];
+    var toRGB = function (a) {
+      if (!a) return null;
+      if (typeof a[0] === 'string') { var h = a[0].replace('#', ''); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+      return [a[0], a[1], a[2]];
+    };
+    var FILLS = [O.fill, O.eoFill, O.fillStroke, O.eoFillStroke, O.closeFillStroke, O.closeEOFillStroke];
     for (var i = 0; i < ol.fnArray.length; i++) {
       var fn = ol.fnArray[i], args = ol.argsArray[i];
-      if (fn === O.save) stack.push(ctm.slice());
-      else if (fn === O.restore) ctm = stack.pop() || ctm;
+      if (fn === O.setFillRGBColor) fillRGB = toRGB(args) || fillRGB;
+      else if (fn === O.setFillGray) fillRGB = [args[0] * 255, args[0] * 255, args[0] * 255];
+      else if (fn === O.setFillCMYKColor) fillRGB = [255 * (1 - args[0]) * (1 - args[3]), 255 * (1 - args[1]) * (1 - args[3]), 255 * (1 - args[2]) * (1 - args[3])];
+      else if (FILLS.indexOf(fn) >= 0) {
+        if (rings.length) fills.push({ rgb: fillRGB.slice(), rings: rings, eo: fn === O.eoFill || fn === O.eoFillStroke || fn === O.closeEOFillStroke });
+        rings = [];
+      } else if (fn === O.stroke || fn === O.closeStroke || fn === O.endPath) rings = [];
+      if (fn === O.save) { stack.push(ctm.slice()); cstack.push(fillRGB.slice()); }
+      else if (fn === O.restore) { ctm = stack.pop() || ctm; fillRGB = cstack.pop() || fillRGB; }
       else if (fn === O.transform) ctm = Ut.transform(ctm, args);
       else if (fn === O.paintFormXObjectBegin) { stack.push(ctm.slice()); if (args && args[0]) ctm = Ut.transform(ctm, args[0]); }
       else if (fn === O.paintFormXObjectEnd) ctm = stack.pop() || ctm;
       else if (fn === O.constructPath) {
-        var M = Ut.transform(vp.transform, ctm), sub = args[0], co = args[1], j = 0, cur = null, start = null;
+        var M = Ut.transform(vp.transform, ctm), sub = args[0], co = args[1], j = 0, cur = null, start = null, ring = null;
+        rings = [];
+        var addPt = function (p) { if (!ring) { ring = []; rings.push(ring); } ring.push(p); };
         var ap = function (x, y) { return Ut.applyTransform([x, y], M); };
         var push = function (a, b) { if (a && b && (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) > 0.05)) out.push([a[0], a[1], b[0], b[1]]); };
         for (var q = 0; q < sub.length; q++) {
           var op = sub[q];
-          if (op === O.moveTo) { cur = start = ap(co[j], co[j + 1]); j += 2; }
-          else if (op === O.lineTo) { var p = ap(co[j], co[j + 1]); j += 2; push(cur, p); cur = p; }
-          else if (op === O.curveTo) { cur = ap(co[j + 4], co[j + 5]); j += 6; }
-          else if (op === O.curveTo2 || op === O.curveTo3) { cur = ap(co[j + 2], co[j + 3]); j += 4; }
+          if (op === O.moveTo) { cur = start = ap(co[j], co[j + 1]); j += 2; ring = null; addPt(cur); }
+          else if (op === O.lineTo) { var p = ap(co[j], co[j + 1]); j += 2; push(cur, p); cur = p; addPt(p); }
+          else if (op === O.curveTo) { cur = ap(co[j + 4], co[j + 5]); j += 6; addPt(cur); ring.curved = true; }
+          else if (op === O.curveTo2 || op === O.curveTo3) { cur = ap(co[j + 2], co[j + 3]); j += 4; addPt(cur); ring.curved = true; }
           else if (op === O.rectangle) {
             var x = co[j], y = co[j + 1], w = co[j + 2], h = co[j + 3]; j += 4;
             var r0 = ap(x, y), r1 = ap(x + w, y), r2 = ap(x + w, y + h), r3 = ap(x, y + h);
             push(r0, r1); push(r1, r2); push(r2, r3); push(r3, r0); cur = start = r0;
-          } else if (op === O.closePath) { push(cur, start); cur = start; }
+            rings.push([r0, r1, r2, r3]); ring = null;
+          } else if (op === O.closePath) { push(cur, start); cur = start; ring = null; }
         }
       }
     }
+    // grey fills only: not white, not black, not coloured
+    // walls read only the lighter concrete grey; isolated columns may be drawn a shade darker
+    var grey = function (f, lo) { var mx = Math.max(f.rgb[0], f.rgb[1], f.rgb[2]), mn = Math.min(f.rgb[0], f.rgb[1], f.rgb[2]); return mx - mn <= 16 && mx >= lo && mx <= 240; };
+    P.fills = fills.filter(function (f) { return grey(f, 110); });
+    P.colFills = fills.filter(function (f) { return grey(f, 70); });
     return out;
   }
 
@@ -1071,24 +1110,73 @@
     if (!P.segs.length) { pdfStatus('This page has no vector lines to detect walls from.', true); return; }
     var tMin = parseLen($('pdf-tmin').value, 'in'), tMax = parseLen($('pdf-tmax').value, 'in'), h = parseLen($('pdf-h').value, 'ft');
     if (!(tMin > 0 && tMax > tMin && h > 0)) { pdfStatus('Check thickness range and height', true); return; }
-    var segs = P.segs.map(function (sg) { var a = pdfToWorld(sg[0], sg[1]), b = pdfToWorld(sg[2], sg[3]); return { x1: a.x, y1: a.y, x2: b.x, y2: b.y }; });
-    var found = window.FramiDetect.detectWalls(segs, { tMin: tMin, tMax: tMax });
+    var useFill = $('pdf-fill').checked && P.fills && P.fills.length, found, cols = [];
+    if (useFill) {
+      // walls = the grey-filled areas only (A wall is formed where the drawing shows concrete poché)
+      var toWorld = function (f) { return { eo: f.eo, rings: f.rings.map(function (r) { var w = r.map(function (q) { return pdfToWorld(q[0], q[1]); }); w.curved = !!r.curved; return w; }) }; };
+      var polys = P.fills.map(toWorld);
+      cols = window.FramiDetect.detectFilledColumns((P.colFills || P.fills).map(toWorld), { cMax: Math.max(60, tMax) });
+      found = window.FramiDetect.detectFilledWalls(polys, { tMin: tMin, tMax: tMax });
+      // a short "wall" that is really one of the columns: keep it as a column
+      var inCol = function (c, x, y) { return Math.abs(x - c.x) <= c.a / 2 + 1 && Math.abs(y - c.y) <= c.b / 2 + 1; };
+      found = found.filter(function (f) { var mx = (f.x1 + f.x2) / 2, my = (f.y1 + f.y2) / 2; return !cols.some(function (c) { return inCol(c, mx, my); }); });
+      // drop columns already in the plan or lying inside a wall
+      var inWall = function (c, w) {
+        var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); if (L < 1) return false;
+        var ux = (w.x2 - w.x1) / L, uy = (w.y2 - w.y1) / L, s = (c.x - w.x1) * ux + (c.y - w.y1) * uy, d = Math.abs((c.x - w.x1) * -uy + (c.y - w.y1) * ux);
+        return s > -1 && s < L + 1 && d < w.t / 2 + 1;
+      };
+      cols = cols.filter(function (c) {
+        return !(S.columns || []).some(function (o) { return Math.hypot(o.x - c.x, o.y - c.y) < 3; }) && !found.concat(S.walls).some(function (w) { return inWall(c, w); });
+      });
+    } else {
+      var segs = P.segs.map(function (sg) { var a = pdfToWorld(sg[0], sg[1]), b = pdfToWorld(sg[2], sg[3]); return { x1: a.x, y1: a.y, x2: b.x, y2: b.y }; });
+      found = window.FramiDetect.detectWalls(segs, { tMin: tMin, tMax: tMax });
+    }
     var fresh = found.filter(function (f) {
       return !S.walls.some(function (w) {
         return (Math.hypot(w.x1 - f.x1, w.y1 - f.y1) < 1 && Math.hypot(w.x2 - f.x2, w.y2 - f.y2) < 1) || (Math.hypot(w.x1 - f.x2, w.y1 - f.y2) < 1 && Math.hypot(w.x2 - f.x1, w.y2 - f.y1) < 1);
       });
     });
-    if (!fresh.length) { pdfStatus(found.length ? 'No new walls: all detected walls are already in the plan.' : 'No walls found. Check the scale and the thickness range.', !found.length); return; }
+    if (!fresh.length && !cols.length) { pdfStatus(found.length ? 'No new walls: all detected walls are already in the plan.' : 'No walls found' + (useFill ? ' in the grey-filled areas' : '') + '. Check the scale and the thickness range.', !found.length); return; }
     pushUndo();
     fresh.forEach(function (f) { newWall({ x: f.x1, y: f.y1 }, { x: f.x2, y: f.y2 }, f.t, h); });
+    if (cols.length && !S.columns) S.columns = [];
+    cols.forEach(function (c) { S.columns.push({ id: 'C' + (S.nextId++), x: c.x, y: c.y, a: c.a, b: c.b, h: h, chamfer: false }); });
     changed();
-    pdfStatus(fresh.length + ' wall' + (fresh.length > 1 ? 's' : '') + ' added. Review them: Select a wall to edit or delete it, Undo removes them all.');
+    var parts = [];
+    if (fresh.length) parts.push(fresh.length + ' wall' + (fresh.length > 1 ? 's' : ''));
+    if (cols.length) parts.push(cols.length + ' column' + (cols.length > 1 ? 's' : ''));
+    pdfStatus(parts.join(' and ') + ' added' + (useFill ? ' from the grey-filled concrete' : ' from line pairs') + '. Review them: Select one to edit or delete it, Undo removes them all.');
   }
   function removePdf() {
     if (P.img) URL.revokeObjectURL(P.img);
-    P.doc = null; P.img = null; P.segs = []; P.hash = null; setCalib(false);
+    P.doc = null; P.img = null; P.segs = []; P.fills = []; P.colFills = []; P.hash = null; setCalib(false);
     $('pdf-ctrls').classList.add('hidden'); $('pdf-name').textContent = 'No drawing loaded. Works best with PDFs exported from CAD (vector line work).';
     pdfStatus(''); renderAll();
+  }
+  // collapse / expand buttons on the floating tool boxes, remembered per box
+  function bindCollapse() {
+    var store = {};
+    try { store = JSON.parse(localStorage.getItem('frami-collapsed') || '{}'); } catch (e) { store = {}; }
+    Array.prototype.forEach.call(document.querySelectorAll('.fpanel'), function (fp) {
+      var hdr = fp.querySelector('.fp-hdr'); if (!hdr || hdr.querySelector('.fp-tog')) return;
+      var btn = document.createElement('button');
+      btn.className = 'fp-tog'; btn.type = 'button';
+      var set = function (c) {
+        fp.classList.toggle('collapsed', c);
+        btn.textContent = c ? '▾' : '▴';
+        btn.title = c ? 'Expand this box' : 'Collapse this box';
+      };
+      hdr.appendChild(btn);
+      set(!!store[fp.id]);
+      hdr.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var c = !fp.classList.contains('collapsed'); set(c);
+        store[fp.id] = c;
+        try { localStorage.setItem('frami-collapsed', JSON.stringify(store)); } catch (err) { /* storage blocked */ }
+      });
+    });
   }
   function bindPdf() {
     $('pdf-load').onclick = function () { $('pdf-file').click(); };
@@ -1228,6 +1316,7 @@
 
   function bind() {
     bindPdf();
+    bindCollapse();
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.onclick = function () { setTab(b.dataset.tab); }; });
     document.querySelectorAll('[data-tool]').forEach(function (b) { b.onclick = function () { setTool(b.dataset.tool); }; });
     $('btn-ortho').onclick = function () { U.ortho = !U.ortho; this.classList.toggle('on', U.ortho); };
@@ -1262,6 +1351,7 @@
     $('set-stack').onchange = function () { S.settings.stacking = this.value; changed(); };
     $('set-walkway').onchange = function () { S.settings.walkway = this.value; changed(); };
     $('set-crane').onchange = function () { S.settings.crane = this.value; changed(); };
+    $('set-colform').onchange = function () { pushUndo(); S.settings.colForm = this.value; changed(); };
     $('elev-close').onclick = function () { U.sel = null; renderAll(); };
     document.querySelectorAll('#seg-ref button').forEach(function (b) { b.onclick = function () { U.ref = b.dataset.ref; document.querySelectorAll('#seg-ref button').forEach(function (x) { x.classList.toggle('act', x === b); }); }; });
     document.querySelectorAll('#seg-rref button').forEach(function (b) { b.onclick = function () { U.rref = b.dataset.ref; document.querySelectorAll('#seg-rref button').forEach(function (x) { x.classList.toggle('act', x === b); }); }; });
@@ -1306,6 +1396,7 @@
     onEnterBlur('col-a', function () { applyColProp('a', 'col-a', 'in'); });
     onEnterBlur('col-b', function () { applyColProp('b', 'col-b', 'in'); });
     onEnterBlur('col-h', function () { applyColProp('h', 'col-h', 'ft'); });
+    $('col-form').onchange = function () { var c = colById(U.sel); if (!c) return; pushUndo(); c.form = this.value; changed(); };
     $('col-ch').onchange = function () { var c = colById(U.sel); if (!c) return; pushUndo(); c.chamfer = this.checked; changed(); };
     $('col-del').onclick = deleteSel;
     $('sheet-close').onclick = closeOverlays;
@@ -1377,7 +1468,7 @@
   }
   function newProject() {
     if (S.walls.length || (S.columns || []).length) pushUndo();
-    S = { name: 'New project', walls: [], columns: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h', walkway: $('set-walkway').value || 'none', crane: $('set-crane').value || 'hand' }, nextId: S.nextId || 1 };
+    S = { name: 'New project', walls: [], columns: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h', walkway: $('set-walkway').value || 'none', crane: $('set-crane').value || 'hand', colForm: $('set-colform').value || 'oc' }, nextId: S.nextId || 1 };
     $('proj-name').value = S.name; U.sel = null; U.chain = null;
     changed(); fitView(); setTab('structure'); setTool('wall');
   }

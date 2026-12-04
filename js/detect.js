@@ -76,7 +76,7 @@
           return m !== c.i && m !== c.j && m.o > c.i.o + 0.15 && m.o < c.j.o - 0.15 &&
             Math.min(m.s1, c.s1) - Math.max(m.s0, c.s0) > span * 0.5;
         });
-        if (between) return;
+        if (between && !opts.noBetween) return;
         // keep only the stretches not already taken by a nearer partner
         var free = [[c.s0, c.s1]];
         c.i.used.concat(c.j.used).forEach(function (u) {
@@ -91,6 +91,7 @@
         var o = (c.i.o + c.j.o) / 2;
         free.forEach(function (f) {
           if (f[1] - f[0] < minLen) return;
+          if (opts.accept && !opts.accept(u, n, c.i.o, c.j.o, f[0], f[1])) return;
           c.i.used.push(f); c.j.used.push(f);
           walls.push({ u: u, n: n, o: o, s0: f[0], s1: f[1], t: Math.round(c.d * 4) / 4, key: g.key });
         });
@@ -154,5 +155,96 @@
       .map(function (w) { return { x1: r16(w.a.x), y1: r16(w.a.y), x2: r16(w.b.x), y2: r16(w.b.y), t: w.t }; });
   }
 
-  root.FramiDetect = { detectWalls: detectWalls };
+  // Walls from filled areas (concrete poché): polys = [{eo, rings: [[{x,y}...]...]}] in world inches.
+  // Pairs of parallel fill edges a wall thickness apart count only where the strip between them is filled
+  // and the far side of each edge is not, so lines elsewhere on the drawing are ignored.
+  function detectFilledWalls(polys, opts) {
+    opts = opts || {};
+    var segs = [];
+    polys.forEach(function (pl) {
+      var xs = [], ys = [];
+      pl.rings.forEach(function (r) {
+        r.forEach(function (p) { xs.push(p.x); ys.push(p.y); });
+        for (var i = 0; i < r.length; i++) {
+          var a = r[i], b = r[(i + 1) % r.length];
+          if (Math.hypot(b.x - a.x, b.y - a.y) > 0.05) segs.push({ x1: a.x, y1: a.y, x2: b.x, y2: b.y });
+        }
+      });
+      pl.box = [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)];
+    });
+    function inPoly(pl, x, y) {
+      var b = pl.box;
+      if (x < b[0] || x > b[2] || y < b[1] || y > b[3]) return false;
+      var wind = 0, cross = 0;
+      pl.rings.forEach(function (r) {
+        for (var i = 0, j = r.length - 1; i < r.length; j = i++) {
+          var a = r[j], c = r[i];
+          if ((a.y > y) !== (c.y > y)) {
+            var xi = a.x + (y - a.y) * (c.x - a.x) / (c.y - a.y);
+            if (xi > x) { cross++; wind += c.y > a.y ? 1 : -1; }
+          }
+        }
+      });
+      return pl.eo ? (cross % 2 === 1) : wind !== 0;
+    }
+    function filled(x, y) { for (var i = 0; i < polys.length; i++) if (inPoly(polys[i], x, y)) return true; return false; }
+    var accept = function (u, n, oi, oj, s0, s1) {
+      var k = Math.max(4, Math.min(40, Math.floor((s1 - s0) / 12))), inMid = 0, outI = 0, outJ = 0, om = (oi + oj) / 2;
+      for (var q = 0; q < k; q++) {
+        var sv = s0 + (s1 - s0) * (q + 0.5) / k;
+        var P = function (o) { return { x: u.x * sv + n.x * o, y: u.y * sv + n.y * o }; };
+        var m = P(om), a = P(oi - 1.5), b = P(oj + 1.5);
+        if (filled(m.x, m.y)) inMid++;
+        if (filled(a.x, a.y)) outI++;
+        if (filled(b.x, b.y)) outJ++;
+      }
+      return inMid >= 0.85 * k && outI <= 0.35 * k && outJ <= 0.35 * k;
+    };
+    return detectWalls(segs, { tMin: opts.tMin, tMax: opts.tMax, minLen: opts.minLen || 12, noBetween: true, accept: accept });
+  }
+
+  // Isolated columns: a grey-filled ring that is a rectangle (straight edges, fills >= 88% of its own
+  // oriented box), 8" to cMax on a side and no longer than 2.5 x its width. Curved rings (circles of
+  // pile caps / piers) are skipped. Returns [{x, y, a, b, rot}] in world inches, a along the ring's long edge direction.
+  function detectFilledColumns(polys, opts) {
+    opts = opts || {};
+    var cMin = opts.cMin || 8, cMax = opts.cMax || 60, out = [];
+    polys.forEach(function (pl) {
+      pl.rings.forEach(function (r) {
+        if (r.curved) return;
+        var pts = [];
+        r.forEach(function (p) { var l = pts[pts.length - 1]; if (!l || Math.hypot(p.x - l.x, p.y - l.y) > 0.05) pts.push(p); });
+        if (pts.length > 4 && Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y) <= 0.05) pts.pop();
+        if (pts.length < 4 || pts.length > 12) return;
+        var area = 0, cx = 0, cy = 0, best = null;
+        for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length]; area += a.x * b.y - b.x * a.y; }
+        area = Math.abs(area) / 2;
+        // orientation from the longest edge
+        for (i = 0; i < pts.length; i++) {
+          var p = pts[i], q = pts[(i + 1) % pts.length], L = Math.hypot(q.x - p.x, q.y - p.y);
+          if (!best || L > best.L) best = { L: L, ux: (q.x - p.x) / L, uy: (q.y - p.y) / L };
+        }
+        var u = { x: best.ux, y: best.uy }, n = { x: -u.y, y: u.x }, s0 = 1e9, s1 = -1e9, t0 = 1e9, t1 = -1e9;
+        pts.forEach(function (p) {
+          var s = p.x * u.x + p.y * u.y, t = p.x * n.x + p.y * n.y;
+          s0 = Math.min(s0, s); s1 = Math.max(s1, s); t0 = Math.min(t0, t); t1 = Math.max(t1, t);
+        });
+        var w = s1 - s0, h = t1 - t0;
+        if (!(w > 0 && h > 0) || area < 0.88 * w * h) return;
+        if (Math.min(w, h) < cMin || Math.max(w, h) > cMax || Math.max(w, h) > 2.5 * Math.min(w, h)) return;
+        var sm = (s0 + s1) / 2, tm = (t0 + t1) / 2;
+        cx = u.x * sm + n.x * tm; cy = u.y * sm + n.y * tm;
+        var rot = Math.atan2(u.y, u.x) * 180 / Math.PI;
+        rot = ((rot % 180) + 180) % 180;
+        // snap to the axes: a = size along x, b = size along y
+        var a2 = w, b2 = h;
+        if (Math.abs(rot - 90) < 45) { a2 = h; b2 = w; rot -= 90; } else if (rot > 135) rot -= 180;
+        var c = { x: cx, y: cy, a: Math.round(a2 * 2) / 2, b: Math.round(b2 * 2) / 2, rot: Math.round(rot * 10) / 10 };
+        if (!out.some(function (o) { return Math.hypot(o.x - c.x, o.y - c.y) < 2 && Math.abs(o.a - c.a) < 2 && Math.abs(o.b - c.b) < 2; })) out.push(c);
+      });
+    });
+    return out;
+  }
+
+  root.FramiDetect = { detectWalls: detectWalls, detectFilledWalls: detectFilledWalls, detectFilledColumns: detectFilledColumns };
 })(typeof window !== 'undefined' ? window : globalThis);

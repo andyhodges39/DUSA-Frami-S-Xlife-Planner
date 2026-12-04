@@ -567,25 +567,46 @@
       var a = c.a, b = c.b, h = c.h, ft = Math.ceil(h / 12 - 1e-6);
       var rc = { id: c.id, x: c.x, y: c.y, a: a, b: b, h: h, method: null, rows: [], bracing: null };
       out.columns.push(rc);
-      var sides29A = [6, 12, 18, 24];
       var even = function (v) { return Math.abs(v / 2 - Math.round(v / 2)) < 0.01; };
-      if (sides29A.indexOf(a) >= 0 && sides29A.indexOf(b) >= 0 && h <= 108 + 1e-6) rc.method = '29A';
-      else if (a <= 32 && b <= 32 && a >= 6 && b >= 6 && even(a) && even(b) && ft <= 18) rc.method = '29';
+      // a column side = Xlife panels (largest first) + a filler block for any rest under 6", closed by outside corners
+      var sideParts = function (sz) {
+        var parts = [], rest = sz;
+        C.PANEL_WIDTHS.forEach(function (pw) { while (rest >= pw - 1e-6) { parts.push({ w: pw }); rest -= pw; } });
+        rest = Math.round(rest * 2) / 2;
+        if (rest > 0) parts.push({ w: rest, filler: true });
+        return parts;
+      };
+      var univOK = a <= 32 && b <= 32 && a >= 6 && b >= 6 && even(a) && even(b) && ft <= 18;
+      var form = c.form && c.form !== 'auto' ? c.form : (settings.colForm || 'oc');
+      if (form === 'univ' && univOK) rc.method = '29';
+      else if (Math.min(a, b) >= 6) rc.method = '29A';
       if (!rc.method) {
-        if (a > 32 || b > 32) warn('Column ' + c.id + ' is over 32" x 32": form it as four walls instead (A020 covers up to 32").', null);
-        else if (ft > 18) warn('Column ' + c.id + ' is taller than 18\'-0": not covered by the A020 tables.', null);
-        else warn('Column ' + c.id + ': sides must be on the 2" grid for universal panels (A020 detail 29).', null);
+        warn('Column ' + c.id + ' has a side under 6": too small for Xlife panels (A020).', null);
         return;
       }
+      if (form === 'univ' && !univOK) warn('Column ' + c.id + ' (' + C.fmtFI(a) + ' x ' + C.fmtFI(b) + ', ' + C.fmtFI(h) + '): universal panels need sides 6" to 32" on the 2" grid and up to 18\'-0" (A020 29), so it is formed with panels + outside corners instead.', null);
       if (rc.method === '29A') {
-        // Xlife panels (side width) + Frami S outside corners at all four corners
-        var st = chooseStack(h, 'v', 36);
+        // Xlife panels (side width) + Frami S outside corners at all four corners (A020 29A)
+        var pa = sideParts(a), pb = sideParts(b);
+        rc.sides = { a: pa, b: pb };
+        var std = [6, 12, 18, 24];
+        if (std.indexOf(a) < 0 || std.indexOf(b) < 0 || h > 108 + 1e-6) warn('Column ' + c.id + ' (' + C.fmtFI(a) + ' x ' + C.fmtFI(b) + ', ' + C.fmtFI(h) + '): panels + outside corners outside the A020 29A table (single 6"-24" panel per side, up to 9\'-0"). Have Doka engineering check the clamping.', null);
+        var st = chooseStack(h, 'v', 36) || [108, 108];
         st.forEach(function (hh, row) {
-          addB('panel_' + a + 'x' + hh, 2); addB('panel_' + b + 'x' + hh, 2); addB('oc_' + hh, 4);
+          [pa, pb].forEach(function (parts) {
+            parts.forEach(function (pt) {
+              if (pt.filler) { addB(C.fillerBlockKey(pt.w, hh), 2); addB('adjclamp', 2 * C.clampsPerVerticalJoint(hh)); }
+              else { addB('panel_' + pt.w + 'x' + hh, 2); panelCount += 2; }
+            });
+            // panel-to-panel joints inside a side
+            var joints = parts.filter(function (pt) { return !pt.filler; }).length - 1;
+            if (joints > 0) addB('clamp', 2 * joints * C.clampsPerVerticalJoint(hh));
+          });
+          addB('oc_' + hh, 4);
           addB('clamp', C.COLUMN_29A.clamps[hh]);
-          if (Math.max(a, b) === 24) addB('clip', C.COLUMN_29A.clips[hh]);
+          if (pa.concat(pb).some(function (pt) { return !pt.filler && pt.w >= 24; })) addB('clip', C.COLUMN_29A.clips[hh]);
           if (row > 0) addB('clamp', 8);
-          rc.rows.push(hh); panelCount += 4;
+          rc.rows.push(hh);
         });
       } else {
         // four universal panels in a pinwheel, fixing bolts + Super plates at the hole grid
