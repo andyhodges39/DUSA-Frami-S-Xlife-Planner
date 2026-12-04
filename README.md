@@ -25,8 +25,8 @@ Open `index.html` in a browser. There's no build step and no server.
 
 ## Source data
 
-All panel sizes, rules and article numbers come from *User Information Framed formwork Frami S Xlife*, 999803214 – 01/2026 (en-US), which is included in this repository.
-The PE-stamped *Frami S Xlife System Standards* (sheets A000–A024) are also in the repository as a reference. The extra clamps near corners and bulkheads come from sheet A010.
+All panel sizes, rules and article numbers come from *User Information Framed formwork Frami S Xlife*, 999803214 – 01/2026 (en-US), which is included in this repository under [`docs/reference/`](docs/reference/) as the original PDF and a searchable text version.
+The PE-stamped *Frami S Xlife System Standards* (sheets A000–A024) are also in [`docs/reference/`](docs/reference/) as a reference. The extra clamps near corners and bulkheads come from sheet A010.
 The rules live in `js/catalog.js`. The layout and material logic is in `js/engine.js`.
 
 ## Not yet covered
@@ -43,5 +43,6 @@ Tie quantities are simplified estimates. Check every plan against the User Infor
 - `js/detect.js`: wall detection from PDF line work
 - `js/sheets.js`: System Standards sheet list and how each sheet is used
 - `sheets/`: sheet images rendered from the stamped PDF
+- `docs/reference/`: the User Information and System Standards PDFs, with text versions
 - `js/app.js`: drawing, views, PDF import and export
 - `lib/`: pdf.js 3.11.174 (Apache-2.0), used to read PDF drawings in the browser
