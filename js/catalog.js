@@ -114,12 +114,12 @@
   // 9'-0" panels (6 clamps RU). One stripping spindle I with ratchet per corner.
   var BIAS_LEG = 12;
   function biasLeg() { return BIAS_LEG; }
-  A['bc_270'] = { key: 'bc_270', name: 'Framax S bias-cut corner I 2.70m', art: '', lbs: 0, sort: 6 };
-  A['bc_135'] = { key: 'bc_135', name: 'Framax S bias-cut corner I 1.35m', art: '', lbs: 0, sort: 5 };
-  A['bc_spindle'] = { key: 'bc_spindle', name: 'Framax stripping spindle I with ratchet', art: '', lbs: 0, sort: 4 };
-  A['bc_ruclamp'] = { key: 'bc_ruclamp', name: 'Framax quick-acting clamp RU', art: '', lbs: 7.3, sort: 3 };
-  A['bc_profad'] = { key: 'bc_profad', name: 'Frami profile adapter for bias-cut corner I', art: '', lbs: 1.3, sort: 2 };
-  A['bc_tiead'] = { key: 'bc_tiead', name: 'Frami tie-adapter for bias-cut corner I', art: '', lbs: 1, sort: 1 };
+  A['bc_270'] = { key: 'bc_270', name: 'Framax S bias-cut corner I 2.70m', art: '588527000', lbs: 388, sort: 6 };
+  A['bc_135'] = { key: 'bc_135', name: 'Framax S bias-cut corner I 1.35m', art: '588528000', lbs: 207, sort: 5 };
+  A['bc_spindle'] = { key: 'bc_spindle', name: 'Framax stripping spindle I with ratchet', art: '588653000', lbs: 12.1, sort: 4 };
+  A['bc_ruclamp'] = { key: 'bc_ruclamp', name: 'Framax quick-acting clamp RU', art: '588153400', lbs: 6.8, sort: 3 };
+  A['bc_profad'] = { key: 'bc_profad', name: 'Frami profile adapter for bias-cut corner I', art: '588491000', lbs: 1.3, sort: 2 };
+  A['bc_tiead'] = { key: 'bc_tiead', name: 'Frami tie-adapter for bias-cut corner I', art: '588492000', lbs: 1, sort: 1 };
   function biasCornerKey(h) { return h <= 48 + 1e-6 ? 'bc_135' : 'bc_270'; }
   function biasCornerClamps(h) { return h <= 48 + 1e-6 ? 4 : 6; }
   function fillerBlockKey(w, h) {
