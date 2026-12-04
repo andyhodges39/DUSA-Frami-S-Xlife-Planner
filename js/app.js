@@ -1392,14 +1392,19 @@
     var grow = function (b) { bb.x0 = Math.min(bb.x0, b.x0); bb.x1 = Math.max(bb.x1, b.x1); bb.y0 = Math.min(bb.y0, b.y0); bb.y1 = Math.max(bb.y1, b.y1); };
     pieces.forEach(grow);
     // take in the other walls and column stubs that lie inside or overlap the outline (2" tolerance)
-    var others = S.walls.filter(function (w) { return !used[w.id] && straight(w); }).map(pieceBox).concat((S.columns || []).filter(function (c) { return !used[c.id]; }).map(pieceBox));
+    var others = S.walls.filter(function (w) { return !used[w.id] && !w.coreBox && straight(w); }).map(pieceBox).concat((S.columns || []).filter(function (c) { return !used[c.id]; }).map(pieceBox));
     for (var again = true; again;) {
       again = false;
       others.forEach(function (b) {
         if (b.taken) return;
         // overlapping the outline, or in line with it across a gap of up to 18" (a stub past a door opening)
         var ox = Math.min(b.x1, bb.x1) - Math.max(b.x0, bb.x0), oy = Math.min(b.y1, bb.y1) - Math.max(b.y0, bb.y0);
-        var near = (ox > 1 && oy > -18) || (oy > 1 && ox > -18);
+        var bw = b.x1 - b.x0, bh = b.y1 - b.y0, along = function (vert) { return b.wall ? (vert ? !b.horiz : b.horiz) : true; };
+        // across a gap: a stub or wall continuing a side, or a wall capping the open end
+        var capY = b.wall && b.horiz && bw >= 0.6 * (bb.x1 - bb.x0), capX = b.wall && !b.horiz && bh >= 0.6 * (bb.y1 - bb.y0);
+        var near = (ox > 1 && oy > 1) ||
+          (ox > 1 && oy > -18 && ((along(true) && (b.x0 - bb.x0 < 40 || bb.x1 - b.x1 < 40)) || capY)) ||
+          (oy > 1 && ox > -18 && ((along(false) && (b.y0 - bb.y0 < 40 || bb.y1 - b.y1 < 40)) || capX));
         var edge = b.x0 - bb.x0 < 40 || bb.x1 - b.x1 < 40 || b.y0 - bb.y0 < 40 || bb.y1 - b.y1 < 40;
         if (near && edge) { b.taken = true; pieces.push(b); grow(b); again = true; }
       });
@@ -1424,7 +1429,7 @@
     if (bb.x1 - bb.x0 < t.L + t.R + 12 || bb.y1 - bb.y0 < t.B + t.T + 12) return null;
     var h = 0;
     pieces.forEach(function (b) { h = Math.max(h, (b.wall || b.col).h || 0); });
-    return { bb: bb, t: t, h: h, walls: pieces.filter(function (b) { return b.wall; }).map(function (b) { return b.wall.id; }), cols: pieces.filter(function (b) { return b.col; }).map(function (b) { return b.col.id; }) };
+    return { have: have, area: (bb.x1 - bb.x0) * (bb.y1 - bb.y0), bb: bb, t: t, h: h, walls: pieces.filter(function (b) { return b.wall; }).map(function (b) { return b.wall.id; }), cols: pieces.filter(function (b) { return b.col; }).map(function (b) { return b.col.id; }) };
   }
   // two parallel walls facing each other (similar length, overlapping, up to 30' apart) can be the long sides of a core
   function coreSeeds() {
@@ -1451,16 +1456,23 @@
     if (!walls.length) { flash('No walls inside that rectangle'); return; }
     closeCores([{ seed: true, ids: walls.map(function (w) { return w.id; }), walls: walls, cols: cols }]);
   }
-  function closeCores(groups, quiet) {
+  function closeCores(seeds, quiet) {
     var done = 0;
     if (!quiet) pushUndo();
-    groups.forEach(function (g0) {
-      // groups change as cores are closed: find this group again by one of its walls
-      var g = g0.seed ? { walls: g0.walls.filter(function (w) { return S.walls.indexOf(w) >= 0; }) } : E.groupWalls(S.walls).filter(function (x) { return x.ids.indexOf(g0.ids[0]) >= 0; })[0];
-      if (!g || (!g.walls.length && !(g0.cols || []).length) || (g.walls.length === 4 && g.walls.every(function (w) { return w.coreBox; }))) return;
-      var cb = coreBox(g, (g0.cols || []).filter(function (c) { return (S.columns || []).indexOf(c) >= 0; }));
-      if (!cb) return;
-      var rm = {}, rc = {};
+    var live = function (w) { return S.walls.indexOf(w) >= 0 && !w.coreBox; };
+    seeds = seeds.map(function (g0) {
+      return { walls: g0.walls ? g0.walls.slice() : [], cols: g0.cols || [] };
+    });
+    // best box first: walls on all 4 sides beats 3 sides, then the tighter box (so neighbouring cores never merge)
+    for (var guard = 0; guard < 200; guard++) {
+      var best = null;
+      seeds.forEach(function (sd) {
+        if (!sd.walls.length || !sd.walls.every(live)) return;
+        var cb = coreBox({ walls: sd.walls }, sd.cols.filter(function (c) { return (S.columns || []).indexOf(c) >= 0; }));
+        if (cb && (!best || cb.have > best.have || (cb.have === best.have && cb.area < best.area))) best = cb;
+      });
+      if (!best) break;
+      var cb = best, rm = {}, rc = {};
       cb.walls.forEach(function (id) { rm[id] = 1; });
       cb.cols.forEach(function (id) { rc[id] = 1; });
       S.walls = S.walls.filter(function (w) { return !rm[w.id]; });
@@ -1472,7 +1484,7 @@
         w.cat = 'core'; w.coreBox = true;
       });
       done++;
-    });
+    }
     if (!quiet) {
       changed();
       flash(done ? done + ' core' + (done > 1 ? 's' : '') + ' closed as box' + (done > 1 ? 'es' : '') + ': formwork runs inside and outside across the openings' : 'No core could be closed (needs walls on at least 3 sides of a rectangle)');
@@ -1636,7 +1648,11 @@
     onEnterBlur('sel-len', applyLength);
     onEnterBlur('sel-t', function () { applyProp('t', 'sel-t', 'in'); });
     onEnterBlur('sel-h', function () { applyProp('h', 'sel-h', 'ft'); });
-    $('sel-closecore').onclick = function () { var g = groupOf(U.sel); if (g) closeCores([g]); };
+    $('sel-closecore').onclick = function () {
+      var g = groupOf(U.sel); if (!g) return;
+      var mine = function (sd) { return sd.walls.some(function (w) { return g.ids.indexOf(w.id) >= 0; }); };
+      closeCores([g].concat(coreSeeds().filter(mine)));
+    };
     $('sel-closeall').onclick = function () { closeCores(coreSeeds()); };
     $('set-corecorner').onchange = function () { pushUndo(); S.settings.coreCorner = this.value; changed(); };
     $('sel-tocol').onclick = function () { var w = wallById(U.sel); if (w) convertToColumns([w]); };
