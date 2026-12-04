@@ -1010,7 +1010,14 @@
       sec('Cores', cores.map(function (g) { return g.name + ' (' + g.ids.join(', ') + ')'; }).join(' · '), wallsOf(cores), []);
       sec('Shearwalls', shears.map(function (g) { return g.name + ' (' + g.ids.join(', ') + ')'; }).join(' · '), wallsOf(shears), []);
     }
-    sec('Columns', colNote, [], colSet);
+    // one section per column size (column type): one set of formwork reused on all columns of the type,
+    // or a set for every column when reuse is off
+    types.forEach(function (t) {
+      var r0 = t.rep, n = t.cols.length;
+      sec('Columns ' + t.name + ': ' + fmt(r0.a) + ' x ' + fmt(r0.b) + ' x ' + fmt(r0.h),
+        n + ' column' + (n > 1 ? 's' : '') + ' (' + t.cols.slice(0, 12).map(function (c) { return c.id; }).join(', ') + (n > 12 ? ', … ' + (n - 12) + ' more' : '') + ')' + (reuse && n > 1 ? ' · one set, reused on each' : ''),
+        [], reuse ? [r0] : t.cols);
+    });
     return out;
   }
   function renderMaterial() {
