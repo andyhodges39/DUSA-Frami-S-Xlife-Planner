@@ -1360,16 +1360,30 @@
         if (inCol(c, mx, my)) return false;
         var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); if (L < 1) return false;
         var ux = (w.x2 - w.x1) / L, uy = (w.y2 - w.y1) / L, g = 2;
+        if (Math.abs(ux) < 0.02 || Math.abs(uy) < 0.02) {
+          // straight along an axis: the column (2" bigger all round) overlaps the wall's rectangle
+          var hz = Math.abs(uy) < 0.02, h2 = w.t / 2;
+          var wx0 = hz ? Math.min(w.x1, w.x2) : w.x1 - h2, wx1 = hz ? Math.max(w.x1, w.x2) : w.x1 + h2;
+          var wy0 = hz ? w.y1 - h2 : Math.min(w.y1, w.y2), wy1 = hz ? w.y1 + h2 : Math.max(w.y1, w.y2);
+          return c.x - c.a / 2 - g < wx1 && c.x + c.a / 2 + g > wx0 && c.y - c.b / 2 - g < wy1 && c.y + c.b / 2 + g > wy0;
+        }
         return [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]].some(function (k) {
           var x = c.x + k[0] * (c.a / 2 + g), y = c.y + k[1] * (c.b / 2 + g);
           var s = (x - w.x1) * ux + (y - w.y1) * uy, d = Math.abs((x - w.x1) * -uy + (y - w.y1) * ux);
           return s > -g && s < L + g && d < w.t / 2 + g;
         });
       };
+      var asWall = [];
       cols = cols.filter(function (c) {
         var own = found.filter(function (f) { return inCol(c, (f.x1 + f.x2) / 2, (f.y1 + f.y2) / 2); });
-        return !(own.length && found.some(function (w) { return own.indexOf(w) < 0 && touches(c, w); }));
+        if (!found.some(function (w) { return own.indexOf(w) < 0 && touches(c, w); })) return true;
+        // part of a wall: a wall piece made from the rectangle (long side = length) replaces any piece found there
+        own.forEach(function (f) { f.drop = true; });
+        var hz = c.a >= c.b, L2 = Math.max(c.a, c.b) / 2;
+        asWall.push(hz ? { x1: c.x - L2, y1: c.y, x2: c.x + L2, y2: c.y, t: c.b, partOfWall: true } : { x1: c.x, y1: c.y - L2, x2: c.x, y2: c.y + L2, t: c.a, partOfWall: true });
+        return false;
       });
+      found = found.filter(function (f) { return !f.drop; }).concat(asWall);
       found = found.filter(function (f) { var mx = (f.x1 + f.x2) / 2, my = (f.y1 + f.y2) / 2; return !cols.some(function (c) { return inCol(c, mx, my); }); });
       // drop columns already in the plan or lying inside a wall
       var inWall = function (c, w) {
@@ -1395,7 +1409,7 @@
       var single = {};
       E.groupWalls(S.walls.concat(tmp)).forEach(function (g) { if (g.ids.length === 1) single[g.ids[0]] = 1; });
       fresh = fresh.filter(function (f, i) {
-        if (!single['_f' + i] || !columnLike(tmp[i])) return true;
+        if (f.partOfWall || !single['_f' + i] || !columnLike(tmp[i])) return true;
         var c = wallAsColumn(tmp[i]);
         if (!(S.columns || []).some(function (o) { return Math.hypot(o.x - c.x, o.y - c.y) < 3; })) cols.push(c);
         return false;
