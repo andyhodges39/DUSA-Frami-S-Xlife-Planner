@@ -1374,16 +1374,36 @@
         });
       };
       var asWall = [];
+      // the rectangle at the end of a wall is its return: the wall runs on to the middle of the rectangle and
+      // the return runs from the wall's centre line to the far side of the rectangle, so the two meet as an
+      // L corner and the concrete at the corner is covered
+      var returnPiece = function (c, w) {
+        var hzW = Math.abs(w.y2 - w.y1) < 0.02 * Math.hypot(w.x2 - w.x1, w.y2 - w.y1), vtW = Math.abs(w.x2 - w.x1) < 0.02 * Math.hypot(w.x2 - w.x1, w.y2 - w.y1);
+        var cx0 = c.x - c.a / 2, cx1 = c.x + c.a / 2, cy0 = c.y - c.b / 2, cy1 = c.y + c.b / 2;
+        if (hzW && (c.x > Math.max(w.x1, w.x2) - c.a / 2 - 2 || c.x < Math.min(w.x1, w.x2) + c.a / 2 + 2)) {
+          var endR = Math.abs(c.x - Math.max(w.x1, w.x2)) < Math.abs(c.x - Math.min(w.x1, w.x2));
+          if (endR) { if (w.x1 > w.x2) w.x1 = c.x; else w.x2 = c.x; } else { if (w.x1 < w.x2) w.x1 = c.x; else w.x2 = c.x; }
+          var far = Math.abs(cy0 - w.y1) > Math.abs(cy1 - w.y1) ? cy0 : cy1;
+          if (Math.abs(far - w.y1) > w.t / 2 + 1) return { x1: c.x, y1: w.y1, x2: c.x, y2: far, t: c.a, partOfWall: true };
+        } else if (vtW && (c.y > Math.max(w.y1, w.y2) - c.b / 2 - 2 || c.y < Math.min(w.y1, w.y2) + c.b / 2 + 2)) {
+          var endT = Math.abs(c.y - Math.max(w.y1, w.y2)) < Math.abs(c.y - Math.min(w.y1, w.y2));
+          if (endT) { if (w.y1 > w.y2) w.y1 = c.y; else w.y2 = c.y; } else { if (w.y1 < w.y2) w.y1 = c.y; else w.y2 = c.y; }
+          var farX = Math.abs(cx0 - w.x1) > Math.abs(cx1 - w.x1) ? cx0 : cx1;
+          if (Math.abs(farX - w.x1) > w.t / 2 + 1) return { x1: w.x1, y1: c.y, x2: farX, y2: c.y, t: c.b, partOfWall: true };
+        }
+        var hz = c.a >= c.b, L2 = Math.max(c.a, c.b) / 2;
+        return hz ? { x1: c.x - L2, y1: c.y, x2: c.x + L2, y2: c.y, t: c.b, partOfWall: true } : { x1: c.x, y1: c.y - L2, x2: c.x, y2: c.y + L2, t: c.a, partOfWall: true };
+      };
       cols = cols.filter(function (c) {
         var own = found.filter(function (f) { return inCol(c, (f.x1 + f.x2) / 2, (f.y1 + f.y2) / 2); });
-        if (!found.some(function (w) { return own.indexOf(w) < 0 && touches(c, w); })) return true;
-        // part of a wall: a wall piece made from the rectangle (long side = length) replaces any piece found there
+        var host = found.filter(function (w) { return own.indexOf(w) < 0 && touches(c, w); })[0];
+        if (!host) return true;
+        // part of a wall: a wall piece made from the rectangle replaces any piece found there
         own.forEach(function (f) { f.drop = true; });
-        var hz = c.a >= c.b, L2 = Math.max(c.a, c.b) / 2;
-        asWall.push(hz ? { x1: c.x - L2, y1: c.y, x2: c.x + L2, y2: c.y, t: c.b, partOfWall: true } : { x1: c.x, y1: c.y - L2, x2: c.x, y2: c.y + L2, t: c.a, partOfWall: true });
+        asWall.push(returnPiece(c, host));
         return false;
       });
-      found = found.filter(function (f) { return !f.drop; }).concat(asWall);
+      found = found.filter(function (f) { return !f.drop; }).concat(asWall.filter(Boolean));
       found = found.filter(function (f) { var mx = (f.x1 + f.x2) / 2, my = (f.y1 + f.y2) / 2; return !cols.some(function (c) { return inCol(c, mx, my); }); });
       // drop columns already in the plan or lying inside a wall
       var inWall = function (c, w) {
