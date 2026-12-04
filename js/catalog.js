@@ -242,10 +242,12 @@
   var GANG_MAX_SF = 270, HOOK_SWL_LBS = 1100;
 
   // ---- imperial formatting ----
+  function roundIn(v) { return Math.ceil(v - 0.5 - 1e-9); }
   function fmtFI(inches) {
     // 108 -> 9'-0"   6 -> 6"
     var neg = inches < 0; inches = Math.abs(inches);
-    var r = Math.round(inches * 16) / 16;
+    // whole inches: up to and including 1/2" rounds down, over 1/2" rounds up (pieces under 1" keep 1/16")
+    var r = inches >= 1 ? roundIn(inches) : Math.round(inches * 16) / 16;
     var ft = Math.floor(r / 12 + 1e-9);
     var inch = r - ft * 12;
     var whole = Math.floor(inch + 1e-9);
@@ -284,7 +286,7 @@
     PANEL_WIDTHS: PANEL_WIDTHS, PANEL_HEIGHTS: PANEL_HEIGHTS, ARTICLES: A,
     clampsPerVerticalJoint: clampsPerVerticalJoint, clampsPerHorizontalJoint: clampsPerHorizontalJoint,
     tieLevels: tieLevels, stopEndTies: stopEndTies, taperTieKey: taperTieKey, PRESSURE_CLASSES: PRESSURE_CLASSES,
-    FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, biasCornerKey: biasCornerKey, biasCornerClamps: biasCornerClamps, BIAS_LEG: BIAS_LEG, biasLeg: biasLeg, lumberKey: lumberKey, bulkheadWalings: bulkheadWalings, hingedClamps: hingedClamps, hingedWalings: hingedWalings, outsideCornerPanelMax: outsideCornerPanelMax, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
+    FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, biasCornerKey: biasCornerKey, roundIn: roundIn, biasCornerClamps: biasCornerClamps, BIAS_LEG: BIAS_LEG, biasLeg: biasLeg, lumberKey: lumberKey, bulkheadWalings: bulkheadWalings, hingedClamps: hingedClamps, hingedWalings: hingedWalings, outsideCornerPanelMax: outsideCornerPanelMax, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
     pilasterBolts: pilasterBolts, overlapTies: overlapTies, singleSidedStrut: singleSidedStrut, COLUMN_29A: COLUMN_29A, UNIV_STACKS: UNIV_STACKS, UNIV_BOLTS: UNIV_BOLTS,
     bracing: bracing, walkwaySpacing: walkwaySpacing, GANG_MAX_SF: GANG_MAX_SF, HOOK_SWL_LBS: HOOK_SWL_LBS, fmtFI: fmtFI
   };

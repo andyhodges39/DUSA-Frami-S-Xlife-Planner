@@ -1337,7 +1337,10 @@
     }
     if (!fresh.length && !cols.length) { pdfStatus(found.length ? 'No new walls: all detected walls are already in the plan.' : 'No walls found' + (useFill ? ' in the grey-filled areas' : '') + '. Check the scale and the thickness range.', !found.length); return; }
     pushUndo();
-    fresh.forEach(function (f) { newWall({ x: f.x1, y: f.y1 }, { x: f.x2, y: f.y2 }, f.t, h); });
+    // detected sizes go to whole inches (1/2" and under rounds down, over 1/2" rounds up)
+    var RI = C.roundIn;
+    fresh.forEach(function (f) { newWall({ x: RI(f.x1), y: RI(f.y1) }, { x: RI(f.x2), y: RI(f.y2) }, RI(f.t), h); });
+    cols.forEach(function (c) { c.x = RI(c.x); c.y = RI(c.y); c.a = RI(c.a); c.b = RI(c.b); });
     if (cols.length && !S.columns) S.columns = [];
     cols.forEach(function (c) { S.columns.push({ id: 'C' + (S.nextId++), x: c.x, y: c.y, a: c.a, b: c.b, h: h, chamfer: false }); });
     var boxes = $('pdf-cores').checked ? closeCores(coreSeeds(), true) : 0;
@@ -1585,7 +1588,9 @@
         if (cb && (!best || cb.have > best.have || (cb.have === best.have && cb.area < best.area))) best = cb;
       });
       if (!best) break;
-      var cb = best, b = cb.bb, t = cb.t;
+      var cb = best, t = cb.t, RI = C.roundIn;
+      var b = { x0: RI(cb.bb.x0), y0: RI(cb.bb.y0), x1: RI(cb.bb.x1), y1: RI(cb.bb.y1) };
+      t = { L: RI(t.L), R: RI(t.R), B: RI(t.B), T: RI(t.T) };
       // the drawn walls stay as they are (Structure tab); the box replaces them for forming
       var core = { id: 'K' + (S.nextId++), absW: cb.walls.slice(), absC: cb.cols.slice(), walls: [] };
       var xl = b.x0 + t.L / 2, xr = b.x1 - t.R / 2, yb = b.y0 + t.B / 2, yt = b.y1 - t.T / 2;
