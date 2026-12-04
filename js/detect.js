@@ -210,47 +210,102 @@
   function detectFilledColumns(polys, opts) {
     opts = opts || {};
     var cMin = opts.cMin || 8, cMax = opts.cMax || 60, out = [];
+    function clean(r) {
+      var pts = [];
+      r.forEach(function (p) { var l = pts[pts.length - 1]; if (!l || Math.hypot(p.x - l.x, p.y - l.y) > 0.05) pts.push(p); });
+      if (pts.length > 3 && Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y) <= 0.05) pts.pop();
+      // drop points that lie on a straight edge (CAD polylines often carry extra vertices)
+      for (var pass = 0; pass < 2 && pts.length > 3; pass++) {
+        pts = pts.filter(function (p, i) {
+          var a = pts[(i + pts.length - 1) % pts.length], b = pts[(i + 1) % pts.length];
+          var cr = (p.x - a.x) * (b.y - a.y) - (p.y - a.y) * (b.x - a.x), L = Math.hypot(b.x - a.x, b.y - a.y);
+          return !(L > 0 && Math.abs(cr) / L < 0.25);
+        });
+      }
+      return pts;
+    }
+    function areaOf(pts) {
+      var area = 0;
+      for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length]; area += a.x * b.y - b.x * a.y; }
+      return Math.abs(area) / 2;
+    }
+    // a column when pts (a ring, or the hull of several) is a rectangle that the filled area covers
+    function tryRect(pts, area, maxCover) {
+      if (pts.length < 4 || pts.length > 12) return false;
+      var best = null, i;
+      // orientation from the longest edge
+      for (i = 0; i < pts.length; i++) {
+        var p = pts[i], q = pts[(i + 1) % pts.length], L = Math.hypot(q.x - p.x, q.y - p.y);
+        if (!best || L > best.L) best = { L: L, ux: (q.x - p.x) / L, uy: (q.y - p.y) / L };
+      }
+      var u = { x: best.ux, y: best.uy }, n = { x: -u.y, y: u.x }, s0 = 1e9, s1 = -1e9, t0 = 1e9, t1 = -1e9;
+      pts.forEach(function (p) {
+        var s = p.x * u.x + p.y * u.y, t = p.x * n.x + p.y * n.y;
+        s0 = Math.min(s0, s); s1 = Math.max(s1, s); t0 = Math.min(t0, t); t1 = Math.max(t1, t);
+      });
+      var w = s1 - s0, h = t1 - t0;
+      if (!(w > 0 && h > 0) || area < 0.88 * w * h || area > maxCover * w * h) return false;
+      if (Math.min(w, h) < cMin || Math.max(w, h) > cMax || Math.max(w, h) > 3 * Math.min(w, h)) return false;
+      var sm = (s0 + s1) / 2, tm = (t0 + t1) / 2;
+      var cx = u.x * sm + n.x * tm, cy = u.y * sm + n.y * tm;
+      var rot = Math.atan2(u.y, u.x) * 180 / Math.PI;
+      rot = ((rot % 180) + 180) % 180;
+      // snap to the axes: a = size along x, b = size along y
+      var a2 = w, b2 = h;
+      if (Math.abs(rot - 90) < 45) { a2 = h; b2 = w; rot -= 90; } else if (rot > 135) rot -= 180;
+      var c = { x: cx, y: cy, a: Math.round(a2 * 2) / 2, b: Math.round(b2 * 2) / 2, rot: Math.round(rot * 10) / 10 };
+      if (!out.some(function (o) { return Math.hypot(o.x - c.x, o.y - c.y) < 2 && Math.abs(o.a - c.a) < 2 && Math.abs(o.b - c.b) < 2; })) out.push(c);
+      return true;
+    }
+    function hull(P) {
+      P = P.slice().sort(function (a, b) { return a.x - b.x || a.y - b.y; });
+      var cr = function (o, a, b) { return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); };
+      var lo = [], up = [];
+      P.forEach(function (p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 1e-9) lo.pop(); lo.push(p); });
+      P.slice().reverse().forEach(function (p) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 1e-9) up.pop(); up.push(p); });
+      return lo.slice(0, -1).concat(up.slice(0, -1));
+    }
+    // 1) single rings that are rectangles
+    var rest = [];
     polys.forEach(function (pl) {
       pl.rings.forEach(function (r) {
         if (r.curved) return;
-        var pts = [];
-        r.forEach(function (p) { var l = pts[pts.length - 1]; if (!l || Math.hypot(p.x - l.x, p.y - l.y) > 0.05) pts.push(p); });
-        if (pts.length > 4 && Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y) <= 0.05) pts.pop();
-        // drop points that lie on a straight edge (CAD polylines often carry extra vertices)
-        for (var pass = 0; pass < 2 && pts.length > 4; pass++) {
-          pts = pts.filter(function (p, i) {
-            var a = pts[(i + pts.length - 1) % pts.length], b = pts[(i + 1) % pts.length];
-            var cr = (p.x - a.x) * (b.y - a.y) - (p.y - a.y) * (b.x - a.x), L = Math.hypot(b.x - a.x, b.y - a.y);
-            return !(L > 0 && Math.abs(cr) / L < 0.25);
-          });
-        }
-        if (pts.length < 4 || pts.length > 12) return;
-        var area = 0, cx = 0, cy = 0, best = null;
-        for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length]; area += a.x * b.y - b.x * a.y; }
-        area = Math.abs(area) / 2;
-        // orientation from the longest edge
-        for (i = 0; i < pts.length; i++) {
-          var p = pts[i], q = pts[(i + 1) % pts.length], L = Math.hypot(q.x - p.x, q.y - p.y);
-          if (!best || L > best.L) best = { L: L, ux: (q.x - p.x) / L, uy: (q.y - p.y) / L };
-        }
-        var u = { x: best.ux, y: best.uy }, n = { x: -u.y, y: u.x }, s0 = 1e9, s1 = -1e9, t0 = 1e9, t1 = -1e9;
-        pts.forEach(function (p) {
-          var s = p.x * u.x + p.y * u.y, t = p.x * n.x + p.y * n.y;
-          s0 = Math.min(s0, s); s1 = Math.max(s1, s); t0 = Math.min(t0, t); t1 = Math.max(t1, t);
-        });
-        var w = s1 - s0, h = t1 - t0;
-        if (!(w > 0 && h > 0) || area < 0.88 * w * h) return;
-        if (Math.min(w, h) < cMin || Math.max(w, h) > cMax || Math.max(w, h) > 3 * Math.min(w, h)) return;
-        var sm = (s0 + s1) / 2, tm = (t0 + t1) / 2;
-        cx = u.x * sm + n.x * tm; cy = u.y * sm + n.y * tm;
-        var rot = Math.atan2(u.y, u.x) * 180 / Math.PI;
-        rot = ((rot % 180) + 180) % 180;
-        // snap to the axes: a = size along x, b = size along y
-        var a2 = w, b2 = h;
-        if (Math.abs(rot - 90) < 45) { a2 = h; b2 = w; rot -= 90; } else if (rot > 135) rot -= 180;
-        var c = { x: cx, y: cy, a: Math.round(a2 * 2) / 2, b: Math.round(b2 * 2) / 2, rot: Math.round(rot * 10) / 10 };
-        if (!out.some(function (o) { return Math.hypot(o.x - c.x, o.y - c.y) < 2 && Math.abs(o.a - c.a) < 2 && Math.abs(o.b - c.b) < 2; })) out.push(c);
+        var pts = clean(r);
+        if (pts.length < 3) return;
+        if (!tryRect(pts, areaOf(pts), 1.02)) rest.push(pts);
       });
+    });
+    // 2) columns drawn as several pieces (CAD exports often fill a rectangle as two or more triangles,
+    //    sometimes twice over): pieces that touch are grouped, duplicates dropped, and the group is a
+    //    column when its outline is a rectangle that the pieces fill
+    var seen = {}, pcs = [];
+    rest.forEach(function (pts) {
+      var key = pts.map(function (p) { return Math.round(p.x * 4) + ',' + Math.round(p.y * 4); }).sort().join(';');
+      if (seen[key]) return; seen[key] = 1;
+      var xs = pts.map(function (p) { return p.x; }), ys = pts.map(function (p) { return p.y; });
+      var bx = [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)];
+      if (bx[2] - bx[0] > cMax * 1.5 || bx[3] - bx[1] > cMax * 1.5) return;
+      pcs.push({ pts: pts, box: bx, area: areaOf(pts) });
+    });
+    var par = pcs.map(function (_, i) { return i; });
+    var find = function (i) { while (par[i] !== i) i = par[i] = par[par[i]]; return i; };
+    var idx = pcs.map(function (_, i) { return i; }).sort(function (i, j) { return pcs[i].box[0] - pcs[j].box[0]; });
+    for (var ii = 0; ii < idx.length; ii++) {
+      var A = pcs[idx[ii]];
+      for (var jj = ii + 1; jj < idx.length; jj++) {
+        var B = pcs[idx[jj]];
+        if (B.box[0] > A.box[2] + 0.25) break;
+        if (B.box[1] <= A.box[3] + 0.25 && B.box[3] >= A.box[1] - 0.25) par[find(idx[ii])] = find(idx[jj]);
+      }
+    }
+    var groups = {};
+    pcs.forEach(function (pc, i) { var r = find(i); (groups[r] = groups[r] || []).push(pc); });
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k];
+      if (g.length < 2 || g.length > 16) return;
+      var all = [], area = 0;
+      g.forEach(function (pc) { all = all.concat(pc.pts); area += pc.area; });
+      tryRect(clean(hull(all)), area, 1.02);
     });
     return out;
   }

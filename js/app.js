@@ -639,7 +639,7 @@
       var ok = w <= st.maxPanelWidth;
       lg.insertAdjacentHTML('beforeend', '<div class="lg"' + (ok ? '' : ' style="opacity:.35"') + '><i style="background:' + WIDTH_COLORS[w] + '"></i>' + fmt(w) + (ok ? '' : ' (not allowed at this pressure)') + '</div>');
     });
-    lg.insertAdjacentHTML('beforeend', '<div class="lg"><i style="background:' + FILLER_COLOR + '"></i>Filler block / bias-cut corner (timber)</div><div class="lg"><i style="background:' + IC_COLOR + '"></i>Inside corner</div><div class="lg"><i style="background:' + OC_COLOR + '"></i>Outside corner</div><div class="lg"><i style="background:#ff8a3d;height:3px"></i>Strut (S), shoe at the end</div><div class="lg"><i style="background:#ce93d8;height:3px"></i>Pipe brace (P)</div><div class="lg"><i style="background:#8bc34a"></i>Walkway bracket 60 + 2\'-0" platform</div>');
+    lg.insertAdjacentHTML('beforeend', '<div class="lg"><i style="background:' + FILLER_COLOR + '"></i>Filler block (timber)</div><div class="lg"><i style="background:' + BIAS_COLOR + '"></i>Bias-cut corner I (Framax S)</div><div class="lg"><i style="background:' + IC_COLOR + '"></i>Inside corner</div><div class="lg"><i style="background:' + OC_COLOR + '"></i>Outside corner</div><div class="lg"><i style="background:#ff8a3d;height:3px"></i>Strut (S), shoe at the end</div><div class="lg"><i style="background:#ce93d8;height:3px"></i>Pipe brace (P)</div><div class="lg"><i style="background:#8bc34a"></i>Walkway bracket 60 + 2\'-0" platform</div>');
     // selection
     var w = U.sel && wallById(U.sel);
     // a wall not shown in this tab (a closed core's piece on Formwork, or its box on Structure) has no card here
@@ -1214,6 +1214,7 @@
     var grey = function (f, lo) { var mx = Math.max(f.rgb[0], f.rgb[1], f.rgb[2]), mn = Math.min(f.rgb[0], f.rgb[1], f.rgb[2]); return mx - mn <= 16 && mx >= lo && mx <= 240; };
     P.fills = fills.filter(function (f) { return grey(f, 110); });
     P.colFills = fills.filter(function (f) { return grey(f, 70); });
+    P.allFills = fills;
     return out;
   }
 
