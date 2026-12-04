@@ -193,7 +193,13 @@
       if (L <= 0.01) return items;
       var fr = fillRun(L, maxW);
       fr.warnings.forEach(function (m) { items.warn = m; });
-      var seq = fr.items;
+      // largest panels first out from each end, smaller ones toward the middle, so the runs from the two
+      // corners meet mid-wall at the small panels and the one job-built filler. Both faces of a wall between
+      // two corners get the same run, so their joints and ties line up across the wall.
+      var pan = fr.items.filter(function (i) { return i.type !== 'filler'; }), fil = fr.items.filter(function (i) { return i.type === 'filler'; });
+      var lft = [], rgt = [], sl = 0, sr = 0;
+      pan.forEach(function (i) { if (sl <= sr) { lft.push(i); sl += i.w; } else { rgt.push(i); sr += i.w; } });
+      var seq = lft.concat(fil, rgt.reverse());
       // panels next to a bulkhead must be 1'-0" min. (A016 detail 25C): keep fillers and 6" panels away from it
       if (rightKind === 'bulk' && seq.length > 1) {
         var big = seq.filter(function (i) { return i.type === 'panel' && i.w >= 12; });
@@ -205,13 +211,6 @@
       if (leftKind === 'bulk' && seq.length > 1 && !(seq[0].type === 'panel' && seq[0].w >= 12)) {
         var b1 = seq.filter(function (i) { return i.type === 'panel' && i.w >= 12; })[0];
         if (b1) seq = [b1].concat(seq.filter(function (i) { return i !== b1; }));
-      }
-      // next to a corner, put the remainder filler mid-run instead of beside it, on both the outside and the
-      // inside face, so the joints of the two faces line up across the wall (A011)
-      var nearCorner = function (k) { return k === 'oc90' || k === 'corner'; };
-      if ((nearCorner(leftKind) || nearCorner(rightKind)) && seq.length > 2 && seq[seq.length - 1].type === 'filler') {
-        var fl = seq.pop(), mid = Math.floor(seq.length / 2);
-        seq.splice(mid, 0, fl);
       }
       var x = x0;
       seq.forEach(function (it) { it.x = x; x += it.w; items.push(it); });
@@ -697,7 +696,7 @@
   }
 
   // Group walls that touch (shared ends, T-walls) into structures. A group with two or more corners
-  // is a core (C-shape, box, ...); a straight or L-shaped group is a shearwall. w.cat ('core'/'shear')
+  // is a core (C-shape, box, ...); a long run is foundation walls; a straight or L-shaped group is a shearwall. w.cat ('core'/'shear'/'foundation')
   // on any wall of the group overrides that.
   function groupWalls(walls) {
     var W = walls.filter(function (w) { return Math.hypot(w.x2 - w.x1, w.y2 - w.y1) > 1; });
@@ -727,13 +726,21 @@
       var r = find(i);
       if (!map[r]) { map[r] = { ids: [], walls: [], corners: 0, cat: null }; groups.push(map[r]); }
       map[r].ids.push(w.id); map[r].walls.push(w); map[r].corners += corners[i];
-      if (!map[r].cat && (w.cat === 'core' || w.cat === 'shear')) map[r].cat = w.cat;
+      if (!map[r].cat && (w.cat === 'core' || w.cat === 'shear' || w.cat === 'foundation')) map[r].cat = w.cat;
     });
-    var nc = 0, ns = 0;
+    var nc = 0, ns = 0, nf = 0;
     groups.forEach(function (g) {
-      g.auto = g.corners >= 2 ? 'core' : 'shear';
+      // a long run of wall (perimeter / foundation walls: over 160' in all, or over 50' across) is not a
+      // core: it is formed inside and outside as drawn, never closed as a box, no bias-cut corners
+      var total = 0, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      g.walls.forEach(function (w) {
+        total += Math.hypot(w.x2 - w.x1, w.y2 - w.y1);
+        x0 = Math.min(x0, w.x1, w.x2); x1 = Math.max(x1, w.x1, w.x2); y0 = Math.min(y0, w.y1, w.y2); y1 = Math.max(y1, w.y1, w.y2);
+      });
+      g.length = total;
+      g.auto = g.corners >= 1 && (total > 160 * 12 || Math.max(x1 - x0, y1 - y0) > 50 * 12) ? 'foundation' : g.corners >= 2 ? 'core' : 'shear';
       g.kind = g.cat || g.auto;
-      g.name = g.kind === 'core' ? 'Core ' + (++nc) : 'Shearwall ' + (++ns);
+      g.name = g.kind === 'core' ? 'Core ' + (++nc) : g.kind === 'foundation' ? 'Foundation walls ' + (++nf) : 'Shearwall ' + (++ns);
     });
     return groups;
   }
