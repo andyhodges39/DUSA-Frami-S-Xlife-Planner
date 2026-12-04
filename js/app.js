@@ -1208,6 +1208,10 @@
       return Promise.all([render, lines, text]);
     }).then(function () {
       rebuildPdfHash();
+      // grey fills in the title block (logos, stamps) don't count: a sheet whose walls are drawn as plain
+      // line pairs then reads its walls from the lines
+      var inDwg = drawingArea(), fillIn = function (f) { return f.rings.every(function (r) { return r.every(function (q) { return inDwg(q[0], q[1]); }); }); };
+      P.fills = (P.fills || []).filter(fillIn); P.colFills = (P.colFills || []).filter(fillIn);
       $('pdf-fill').checked = !!(P.fills && P.fills.length);
       $('pdf-fill-row').classList.toggle('dis', !(P.fills && P.fills.length));
       pdfStatus(P.segs.length ? P.segs.length.toLocaleString('en-US') + ' line segments' + (P.fills && P.fills.length ? ' and ' + P.fills.length.toLocaleString('en-US') + ' grey-filled areas' : '') + ' found on this page.' + (P.scaleNote ? ' ' + P.scaleNote : ' Check the scale.') : 'No vector lines on this page (scanned drawing?). You can still trace walls over it.', !P.segs.length);
