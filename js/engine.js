@@ -530,7 +530,7 @@
         res.gangs = { maxW: Math.floor(gw / 6) * 6, count: res.faces.reduce(function (a, f) { return a + Math.ceil(f.len / Math.max(6, Math.floor(gw / 6) * 6)); }, 0) };
       }
     });
-    if (settings.crane === 'crane' && W.length) { addB('liftinghook', 2); addB('chain4', 1); }
+    if (settings.crane === 'crane' && W.length) { addB('liftinghook', 2); }
 
     // --- corners ---
     out.corners.forEach(function (c) {
@@ -565,7 +565,7 @@
       });
     });
     // inside shaft formwork with bias-cut corners is stripped and reset in one piece (UI p. 42, A021):
-    // 4 Frami lifting hooks + one Doka 4-part chain 3.20m per shaft (max. 4,400 lbs per shaft unit)
+    // 4 Frami lifting hooks per shaft (max. 4,400 lbs per shaft unit); the lifting chain is not listed
     (function () {
       var par = {}, find = function (x) { while (par[x] !== x) x = par[x] = par[par[x]]; return x; };
       out.corners.forEach(function (c) {
@@ -576,7 +576,7 @@
       var roots = {};
       Object.keys(par).forEach(function (id) { roots[find(id)] = 1; });
       var shafts = Object.keys(roots).length;
-      if (shafts) { addB('liftinghook', 4 * shafts); addB('chain4', shafts); }
+      if (shafts) { addB('liftinghook', 4 * shafts); }
     })();
 
     // --- T-walls: two inside corners per junction (A014) ---
