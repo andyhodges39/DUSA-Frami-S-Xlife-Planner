@@ -664,5 +664,47 @@
     });
   }
 
-  root.FramiEngine = { compute: compute, chooseStack: chooseStack, bandRun: bandRun, fillRun: fillRun, bomRows: bomRows };
+  // Group walls that touch (shared ends, T-walls) into structures. A group with two or more corners
+  // is a core (C-shape, box, ...); a straight or L-shaped group is a shearwall. w.cat ('core'/'shear')
+  // on any wall of the group overrides that.
+  function groupWalls(walls) {
+    var W = walls.filter(function (w) { return Math.hypot(w.x2 - w.x1, w.y2 - w.y1) > 1; });
+    var par = W.map(function (_, i) { return i; });
+    var find = function (i) { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
+    var join = function (i, j) { par[find(i)] = find(j); };
+    var corners = W.map(function () { return 0; });
+    var pts = [];
+    W.forEach(function (w, i) { pts.push({ p: { x: w.x1, y: w.y1 }, i: i, d: { x: w.x2 - w.x1, y: w.y2 - w.y1 } }, { p: { x: w.x2, y: w.y2 }, i: i, d: { x: w.x1 - w.x2, y: w.y1 - w.y2 } }); });
+    pts.forEach(function (a, ia) {
+      pts.forEach(function (b, ib) {
+        if (ib <= ia || a.i === b.i || !near(a.p, b.p)) return;
+        join(a.i, b.i);
+        var c = dot(a.d, b.d) / (len(a.d) * len(b.d));
+        if (c > -0.9998) corners[a.i]++;
+      });
+      // T-wall: this end on the face of another wall
+      W.forEach(function (o, j) {
+        if (j === a.i) return;
+        var L = Math.hypot(o.x2 - o.x1, o.y2 - o.y1), ux = (o.x2 - o.x1) / L, uy = (o.y2 - o.y1) / L;
+        var vx = a.p.x - o.x1, vy = a.p.y - o.y1, sv = vx * ux + vy * uy, dd = Math.abs(ux * vy - uy * vx);
+        if (sv > EPS && sv < L - EPS && dd <= o.t / 2 + EPS) { join(a.i, j); corners[a.i]++; }
+      });
+    });
+    var map = {}, groups = [];
+    W.forEach(function (w, i) {
+      var r = find(i);
+      if (!map[r]) { map[r] = { ids: [], walls: [], corners: 0, cat: null }; groups.push(map[r]); }
+      map[r].ids.push(w.id); map[r].walls.push(w); map[r].corners += corners[i];
+      if (!map[r].cat && (w.cat === 'core' || w.cat === 'shear')) map[r].cat = w.cat;
+    });
+    var nc = 0, ns = 0;
+    groups.forEach(function (g) {
+      g.auto = g.corners >= 2 ? 'core' : 'shear';
+      g.kind = g.cat || g.auto;
+      g.name = g.kind === 'core' ? 'Core ' + (++nc) : 'Shearwall ' + (++ns);
+    });
+    return groups;
+  }
+
+  root.FramiEngine = { compute: compute, groupWalls: groupWalls, chooseStack: chooseStack, bandRun: bandRun, fillRun: fillRun, bomRows: bomRows };
 })(typeof window !== 'undefined' ? window : globalThis);

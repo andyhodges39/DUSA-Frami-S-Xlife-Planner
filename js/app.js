@@ -111,6 +111,7 @@
   // ---------- model changes ----------
   function changed() {
     U.result = E.compute(S.walls, S.settings, S.columns || []);
+    U.groups = E.groupWalls(S.walls);
     save();
     renderAll();
   }
@@ -309,6 +310,7 @@
       if (fw) renderFaces(rw);
     });
     renderColumns(fw);
+    renderGroupLabels();
     if (fw) res.corners.forEach(function (c) {
       // outside corner marker at the outer corner point
       var ws = c.walls.map(wallById);
@@ -352,6 +354,15 @@
       poly(gWalls, rectPts(base, F.d, o, pl.w / 2, pl.w / 2 + D, 0, deep), { fill: PIL_COLOR, stroke: '#0a1020', 'stroke-width': 0.8 });
       poly(gWalls, rectPts(base, F.d, o, -pl.w / 2, pl.w / 2, pl.d, pl.d + D), { fill: WIDTH_COLORS[pl.w] || IC_COLOR, stroke: '#0a1020', 'stroke-width': 0.8 });
       if (pl.d > 20) [-1, 1].forEach(function (k) { poly(gWalls, rectPts(base, F.d, o, k * pl.w / 2, k * (pl.w / 2 + D), pl.d, pl.d + D), { fill: OC_COLOR, stroke: '#000', 'stroke-width': 0.6 }); });
+    });
+  }
+  function groupOf(id) { return (U.groups || []).filter(function (g) { return g.ids.indexOf(id) >= 0; })[0]; }
+  function renderGroupLabels() {
+    (U.groups || []).forEach(function (g) {
+      var x0 = Infinity, y1 = -Infinity, x1 = -Infinity;
+      g.walls.forEach(function (w) { x0 = Math.min(x0, w.x1, w.x2); x1 = Math.max(x1, w.x1, w.x2); y1 = Math.max(y1, w.y1 + w.t / 2, w.y2 + w.t / 2); });
+      var m = W2S({ x: (x0 + x1) / 2, y: y1 });
+      txt(gWalls, m.x, m.y - 30, g.name, { fill: g.kind === 'core' ? '#4fc3f7' : '#a5d6a7', 'font-size': 12, 'font-weight': 800, 'letter-spacing': 1, 'pointer-events': 'none', stroke: '#0a1020', 'stroke-width': 3, 'paint-order': 'stroke' });
     });
   }
   function renderColumns(fw) {
@@ -552,6 +563,12 @@
       if (ae !== $('sel-h')) $('sel-h').value = fmt(w.h);
       $('card-sel').querySelector('.card-hdr').textContent = 'SELECTED WALL · ' + w.id;
       if (ae !== $('sel-formed')) $('sel-formed').value = w.formed || 'both';
+      var grp = groupOf(w.id);
+      if (grp && ae !== $('sel-cat')) {
+        $('sel-cat').value = grp.cat || 'auto';
+        $('sel-cat').options[0].textContent = 'Auto: ' + (grp.auto === 'core' ? 'core' : 'shearwall');
+        $('sel-group').textContent = grp.name + ' · walls ' + grp.ids.join(', ');
+      }
       renderWallExtras(w, rw);
       $('sel-info').innerHTML = rw.stack ? ('Panel stack: ' + stackLabel(rw) + (rw.bracing ? (rw.bracing.single ? '<br>Bracing: ' + rw.bracing.count + ' × ' + rw.bracing.label : '<br>Bracing (A005): ' + rw.bracing.count + ' × ' + rw.bracing.label.split(' + ')[0] + ' @ ' + fmt(rw.bracing.influence) + ' max o/c') + (rw.bracing.pipes ? ', ' + rw.bracing.pipes + ' × pipe brace 22\'-40\' @ ' + fmt(rw.bracing.pipeInfluence) : '') : '') + (rw.walkway ? '<br>Walkway (A004): bracket 60 @ ' + fmt(rw.walkway.spacing) + ' o/c, ' + rw.walkway.faces.reduce(function (a, f) { return a + f.pos.length; }, 0) + ' brackets' : '') + (rw.gangs ? '<br>Crane gangs (A022): ' + rw.gangs.count + ' gangs, max ' + fmt(rw.gangs.maxW) + ' wide' : '') + '<br>Ties: ' + rw.ties + (rw.bulkheads && rw.bulkheads.length ? '<br>Bulkheads: ' + rw.bulkheads.length + ' × lumber + ' + (rw.bulkheads[0].method === 'walings' ? 'universal walings' : 'stop-end waler ties') : '')) : '';
       if (rw.overlaps && rw.overlaps.length) $('sel-info').insertAdjacentHTML('beforeend', '<br>Overlap ends (A018): ' + rw.overlaps.length + ', ' + rw.overlaps[0].rows.map(function (r) { return r.ties; }).reduce(function (x, y) { return x + y; }, 0) + ' extra ties each, water seal by others');
@@ -853,38 +870,71 @@
       ['Working platform (A004)', /^(bracket60|handrailclamp|wk_)/], ['Crane handling (A022)', /^(liftinghook|chain4)/]];
     return groups.map(function (g) { return { name: g[0], rows: rows.filter(function (r) { return g[1].test(r.key); }) }; }).filter(function (g) { return g.rows.length; });
   }
+  // material sections: cores, shearwalls, columns (or each structure separately, or the project total)
+  function matSections() {
+    var mode = U.matView || 'cat', out = [], groups = U.groups || E.groupWalls(S.walls), cols = S.columns || [];
+    var wallsOf = function (gs) { var ids = {}; gs.forEach(function (g) { g.ids.forEach(function (id) { ids[id] = 1; }); }); return S.walls.filter(function (w) { return ids[w.id]; }); };
+    var sec = function (name, note, walls, columns) {
+      if (!walls.length && !columns.length) return;
+      var r = E.compute(walls, S.settings, columns);
+      out.push({ name: name, note: note, r: r, rows: E.bomRows(r.bom) });
+    };
+    if (mode === 'total') { out.push({ name: 'Project total', note: '', r: U.result, rows: E.bomRows(U.result.bom) }); return out; }
+    var cores = groups.filter(function (g) { return g.kind === 'core'; }), shears = groups.filter(function (g) { return g.kind === 'shear'; });
+    if (mode === 'each') {
+      cores.concat(shears).forEach(function (g) { sec(g.name, 'walls ' + g.ids.join(', '), wallsOf([g]), []); });
+    } else {
+      sec('Cores', cores.map(function (g) { return g.name + ' (' + g.ids.join(', ') + ')'; }).join(' · '), wallsOf(cores), []);
+      sec('Shearwalls', shears.map(function (g) { return g.name + ' (' + g.ids.join(', ') + ')'; }).join(' · '), wallsOf(shears), []);
+    }
+    sec('Columns', cols.map(function (c) { return c.id + ' ' + fmt(c.a) + ' x ' + fmt(c.b); }).join(' · '), [], cols);
+    return out;
+  }
   function renderMaterial() {
-    var r = U.result, rows = E.bomRows(r.bom);
+    var r = U.result;
     var pc = C.PRESSURE_CLASSES.filter(function (p) { return p.psf === S.settings.pressure; })[0];
-    $('mat-sub').textContent = S.name + ' · ' + new Date().toLocaleDateString('en-US') + ' · concrete pressure ' + pc.psf + ' psf · wind ' + S.settings.wind + ' psf · ' + r.stats.walls + ' walls, ' + Math.round(r.stats.formArea).toLocaleString('en-US') + ' sq ft formwork';
+    $('mat-sub').textContent = S.name + ' · ' + new Date().toLocaleDateString('en-US') + ' · concrete pressure ' + pc.psf + ' psf · wind ' + S.settings.wind + ' psf · ' + r.stats.walls + ' walls, ' + (r.stats.columns || 0) + ' columns, ' + Math.round(r.stats.formArea).toLocaleString('en-US') + ' sq ft formwork';
+    $('mat-view').value = U.matView || 'cat';
     var tb = $('mat-table').querySelector('tbody'); tb.innerHTML = '';
-    var total = 0;
-    bomGroups(rows).forEach(function (g) {
-      tb.insertAdjacentHTML('beforeend', '<tr class="grp"><td colspan="5">' + g.name + '</td></tr>');
-      g.rows.forEach(function (x) {
-        total += x.total;
-        tb.insertAdjacentHTML('beforeend', '<tr><td>' + x.qty + '</td><td>' + (x.art || '—') + '</td><td>' + esc(x.name) + '</td><td class="r">' + (x.lbs ? x.lbs.toFixed(2) : '—') + '</td><td class="r">' + (x.lbs ? Math.round(x.total).toLocaleString('en-US') : '—') + '</td></tr>');
+    var total = 0, secs = matSections();
+    secs.forEach(function (sc) {
+      var st = 0;
+      if (secs.length > 1 || sc.name !== 'Project total') tb.insertAdjacentHTML('beforeend', '<tr class="sec"><td colspan="5">' + esc(sc.name) + '<span>' + Math.round(sc.r.stats.formArea).toLocaleString('en-US') + ' sq ft' + (sc.note ? ' · ' + esc(sc.note) : '') + '</span></td></tr>');
+      bomGroups(sc.rows).forEach(function (g) {
+        tb.insertAdjacentHTML('beforeend', '<tr class="grp"><td colspan="5">' + g.name + '</td></tr>');
+        g.rows.forEach(function (x) {
+          st += x.total;
+          tb.insertAdjacentHTML('beforeend', '<tr><td>' + x.qty + '</td><td>' + (x.art || '—') + '</td><td>' + esc(x.name) + '</td><td class="r">' + (x.lbs ? x.lbs.toFixed(2) : '—') + '</td><td class="r">' + (x.lbs ? Math.round(x.total).toLocaleString('en-US') : '—') + '</td></tr>');
+        });
       });
+      if (secs.length > 1) tb.insertAdjacentHTML('beforeend', '<tr class="sub"><td colspan="4">' + esc(sc.name) + ' weight</td><td class="r">' + Math.round(st).toLocaleString('en-US') + ' lbs</td></tr>');
+      total += st;
     });
-    if (!rows.length) tb.innerHTML = '<tr><td colspan="5" class="muted">Draw walls in the Structure tab to get a material list.</td></tr>';
-    $('mat-table').querySelector('tfoot').innerHTML = '<tr><td colspan="4">Total weight</td><td class="r">' + Math.round(total).toLocaleString('en-US') + ' lbs</td></tr>';
+    if (!secs.length) tb.innerHTML = '<tr><td colspan="5" class="muted">Draw walls in the Structure tab to get a material list.</td></tr>';
+    $('mat-table').querySelector('tfoot').innerHTML = '<tr><td colspan="4">Total weight' + (secs.length > 1 ? ' (all sections)' : '') + '</td><td class="r">' + Math.round(total).toLocaleString('en-US') + ' lbs</td></tr>';
     var wb = $('wall-table').querySelector('tbody'); wb.innerHTML = '';
     r.walls.forEach(function (w) {
       var f = function (face) { return face ? fmt(face.len) + ' · ' + face.items.filter(function (i) { return i.type === 'panel'; }).length + ' panels' : ''; };
-      wb.insertAdjacentHTML('beforeend', '<tr><td>' + w.id + '</td><td>' + fmt(w.L) + '</td><td>' + fmt(w.t) + '</td><td>' + fmt(w.h) + '</td><td>' + (w.stack ? stackLabel(w) : '—') +
+      var g = groupOf(w.id);
+      wb.insertAdjacentHTML('beforeend', '<tr><td>' + w.id + '</td><td>' + (g ? g.name : '') + '</td><td>' + fmt(w.L) + '</td><td>' + fmt(w.t) + '</td><td>' + fmt(w.h) + '</td><td>' + (w.stack ? stackLabel(w) : '—') +
         '</td><td>' + f(w.faces[0]) + '</td><td>' + f(w.faces[1]) + '</td><td>' + (w.ties || 0) + '</td><td>' + (w.bracing ? w.bracing.count + ' × ' + w.bracing.label : '') + '</td></tr>');
     });
   }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function csvExport() {
-    var r = U.result, rows = E.bomRows(r.bom);
     var q = function (s) { return '"' + String(s).replace(/"/g, '""') + '"'; };
-    var lines = [[q('Frami S Xlife material list'), q(S.name)].join(','), [q('Concrete pressure'), q(S.settings.pressure + ' psf'), q('Wind'), q(S.settings.wind + ' psf')].join(','), '',
-      ['Qty', 'Article #', 'Description', 'Unit weight [lbs]', 'Total weight [lbs]'].map(q).join(',')];
-    var tot = 0;
-    rows.forEach(function (x) { tot += x.total; lines.push([x.qty, q(x.art), q(x.name), x.lbs.toFixed(2), x.total.toFixed(1)].join(',')); });
-    lines.push(['', '', q('Total'), '', tot.toFixed(1)].join(','));
-    download((S.name || 'project').replace(/[^\w\- ]+/g, '') + ' - material list.csv', '﻿' + lines.join('\r\n'), 'text/csv');
+    var lines = [[q('Frami S Xlife material list'), q(S.name)].join(','), [q('Concrete pressure'), q(S.settings.pressure + ' psf'), q('Wind'), q(S.settings.wind + ' psf')].join(','), ''];
+    var tot = 0, secs = matSections();
+    secs.forEach(function (sc) {
+      var st = 0;
+      lines.push([q(sc.name), q(sc.note || '')].join(','));
+      lines.push(['Qty', 'Article #', 'Description', 'Unit weight [lbs]', 'Total weight [lbs]'].map(q).join(','));
+      sc.rows.forEach(function (x) { st += x.total; lines.push([x.qty, q(x.art), q(x.name), x.lbs.toFixed(2), x.total.toFixed(1)].join(',')); });
+      lines.push(['', '', q(sc.name + ' total'), '', st.toFixed(1)].join(','), '');
+      tot += st;
+    });
+    if (secs.length > 1) lines.push(['', '', q('Total, all sections'), '', tot.toFixed(1)].join(','));
+    download((S.name || 'project').replace(/[^\w\- ]+/g, '') + ' - material list.csv', '\ufeff' + lines.join('\r\n'), 'text/csv');
   }
   function download(name, content, type) {
     var a = document.createElement('a');
@@ -1392,6 +1442,13 @@
     onEnterBlur('sel-len', applyLength);
     onEnterBlur('sel-t', function () { applyProp('t', 'sel-t', 'in'); });
     onEnterBlur('sel-h', function () { applyProp('h', 'sel-h', 'ft'); });
+    $('sel-cat').onchange = function () {
+      var g = groupOf(U.sel); if (!g) return; pushUndo();
+      var v = this.value === 'auto' ? undefined : this.value;
+      g.ids.forEach(function (id) { var w = wallById(id); if (w) { if (v) w.cat = v; else delete w.cat; } });
+      changed();
+    };
+    $('mat-view').onchange = function () { U.matView = this.value; renderMaterial(); };
     $('sel-formed').onchange = function () { var w = wallById(U.sel); if (!w) return; pushUndo(); w.formed = this.value === 'both' ? undefined : this.value; changed(); };
     onEnterBlur('col-a', function () { applyColProp('a', 'col-a', 'in'); });
     onEnterBlur('col-b', function () { applyColProp('b', 'col-b', 'in'); });

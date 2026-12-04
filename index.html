@@ -261,6 +261,11 @@
           <div class="muted" id="mat-sub"></div>
         </div>
         <div class="spacer"></div>
+        <select id="mat-view" class="sel" title="How the material list is split">
+          <option value="cat">Cores / Shearwalls / Columns</option>
+          <option value="each">Each core and shearwall separately</option>
+          <option value="total">Project total only</option>
+        </select>
         <button class="hbtn xls" id="btn-csv2">Export XLS (CSV)</button>
         <button class="hbtn pdf" id="btn-print2">Print / PDF</button>
       </div>
@@ -271,7 +276,7 @@
       </table>
       <h3>Walls</h3>
       <table id="wall-table">
-        <thead><tr><th>Wall</th><th>Length</th><th>Thickness</th><th>Pour height</th><th>Panel stack</th><th>Face A</th><th>Face B</th><th>Ties</th><th>Bracing</th></tr></thead>
+        <thead><tr><th>Wall</th><th>Structure</th><th>Length</th><th>Thickness</th><th>Pour height</th><th>Panel stack</th><th>Face A</th><th>Face B</th><th>Ties</th><th>Bracing</th></tr></thead>
         <tbody></tbody>
       </table>
       <div class="disclaimer">
@@ -313,6 +318,8 @@
         <label class="prop">Length<span class="inp"><input id="sel-len"><i>ft-in</i></span></label>
         <label class="prop">Thickness<span class="inp"><input id="sel-t"><i>in</i></span></label>
         <label class="prop">Pour height<span class="inp"><input id="sel-h"><i>ft-in</i></span></label>
+        <label class="prop">Structure<select id="sel-cat" class="sel" title="Groups the material list (Material list tab). Applies to all connected walls."><option value="auto">Auto</option><option value="core">Core</option><option value="shear">Shearwall</option></select></label>
+        <div class="muted small" id="sel-group"></div>
         <label class="prop">Formed faces<select id="sel-formed" class="sel"><option value="both">Both faces (tied)</option><option value="A">Face A only: single-sided (A023)</option><option value="B">Face B only: single-sided (A023)</option></select></label>
         <div id="sel-ends"></div>
         <div id="sel-pils"></div>
