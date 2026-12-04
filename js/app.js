@@ -1567,14 +1567,6 @@
       seeds.forEach(function (sd) {
         if (!sd.walls.length || !sd.walls.every(live)) return;
         var cb = coreBox({ walls: sd.walls }, sd.cols.filter(function (c) { return freeCols().indexOf(c) >= 0; }));
-        // two facing walls never join two separate cores (e.g. two C-shapes facing each other) into one box
-        if (cb && sd.pair) {
-          var cg = {};
-          E.groupWalls(freeWalls()).forEach(function (g, gi) { if (g.kind === 'core') g.ids.forEach(function (id) { cg[id] = gi; }); });
-          var hit = {};
-          cb.walls.forEach(function (id) { if (cg[id] != null) hit[cg[id]] = 1; });
-          if (Object.keys(hit).length > 1) return;
-        }
         if (cb && mustInclude && !cb.walls.some(function (id) { return mustInclude.indexOf(id) >= 0; })) return;
         if (cb && (!best || cb.have > best.have || (cb.have === best.have && cb.area < best.area))) best = cb;
       });
