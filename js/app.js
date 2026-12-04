@@ -282,10 +282,42 @@
     $('zoom-lbl').textContent = Math.round(s * 100) + '%';
   }
 
+  // Plan outline of a wall. At an L corner each face runs to where it meets the other wall's matching face:
+  // the outer face to the outer corner, the inner face to the inner corner, so corners are square and full.
   function wallPolygon(rw) {
-    if (rw.faces.length !== 2) return null;
-    var A = rw.faces[0], B = rw.faces[1];
-    return [A.a, A.b, B.b, B.a];
+    var w = wallById(rw.id);
+    if (!w) return null;
+    var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); if (L < 1) return null;
+    var d = { x: (w.x2 - w.x1) / L, y: (w.y2 - w.y1) / L }, n = { x: -d.y, y: d.x }, h = w.t / 2;
+    var inter = function (p, u, q, v) { var den = u.x * v.y - u.y * v.x; if (Math.abs(den) < 1e-9) return null; var t = ((q.x - p.x) * v.y - (q.y - p.y) * v.x) / den; return t; };
+    // per end k, per side s (+1/-1): distance along the wall axis from the end point (outward positive)
+    var ext = [{ 1: 0, '-1': 0 }, { 1: 0, '-1': 0 }];
+    [0, 1].forEach(function (k) {
+      var P = k === 0 ? { x: w.x1, y: w.y1 } : { x: w.x2, y: w.y2 }, out = k === 0 ? { x: -d.x, y: -d.y } : d;
+      var o = S.walls.filter(function (x) {
+        if (x === w) return false;
+        var near = function (qx, qy) { return Math.hypot(qx - P.x, qy - P.y) < 1; };
+        return near(x.x1, x.y1) || near(x.x2, x.y2);
+      });
+      if (o.length !== 1) return;
+      o = o[0];
+      var oL = Math.hypot(o.x2 - o.x1, o.y2 - o.y1); if (oL < 1) return;
+      var od = { x: (o.x2 - o.x1) / oL, y: (o.y2 - o.y1) / oL }, on = { x: -od.y, y: od.x };
+      if (Math.abs(d.x * od.y - d.y * od.x) < 0.05) return; // straight joint
+      // direction from the corner into the other wall
+      var into = Math.hypot(o.x1 - P.x, o.y1 - P.y) < 1 ? od : { x: -od.x, y: -od.y };
+      [1, -1].forEach(function (sd) {
+        var fp = { x: P.x + n.x * sd * h, y: P.y + n.y * sd * h };
+        var outer = (n.x * sd * into.x + n.y * sd * into.y) < 0;
+        var ts = [1, -1].map(function (so) { return inter(fp, out, { x: P.x + on.x * so * o.t / 2, y: P.y + on.y * so * o.t / 2 }, od); }).filter(function (t) { return t != null; });
+        if (ts.length === 2) ext[k][sd] = outer ? Math.max(ts[0], ts[1]) : Math.min(ts[0], ts[1]);
+      });
+    });
+    var pt = function (k, sd) {
+      var P = k === 0 ? { x: w.x1, y: w.y1 } : { x: w.x2, y: w.y2 }, out = k === 0 ? -1 : 1, e = ext[k][sd];
+      return { x: P.x + d.x * out * e + n.x * sd * h, y: P.y + d.y * out * e + n.y * sd * h };
+    };
+    return [pt(0, 1), pt(1, 1), pt(1, -1), pt(0, -1)];
   }
 
   function renderWalls() {
