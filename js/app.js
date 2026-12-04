@@ -1455,7 +1455,7 @@
   }
   function removePdf() {
     if (P.img) URL.revokeObjectURL(P.img);
-    P.doc = null; P.img = null; P.segs = []; P.fills = []; P.colFills = []; P.hash = null; setCalib(false);
+    P.doc = null; P.img = null; P.segs = []; P.fills = []; P.colFills = []; P.allFills = []; P.hash = null; P.scaleNote = ''; setCalib(false);
     $('pdf-ctrls').classList.add('hidden'); $('pdf-name').textContent = 'No drawing loaded. Works best with PDFs exported from CAD (vector line work).';
     pdfStatus(''); renderAll();
   }
@@ -1975,6 +1975,8 @@
     if (S.walls.length || (S.columns || []).length) pushUndo();
     S = { name: 'New project', walls: [], columns: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h', walkway: $('set-walkway').value || 'none', crane: $('set-crane').value || 'hand', colForm: $('set-colform').value || 'oc', coreCorner: $('set-corecorner').value || 'ic' }, nextId: S.nextId || 1 };
     $('proj-name').value = S.name; U.sel = null; U.chain = null;
+    // a new project starts without a drawing: the old PDF is unloaded until a new one is loaded
+    if (P.doc || P.img) removePdf();
     changed(); fitView(); setTab('structure'); setTool('wall');
   }
   function closeOverlays() { document.querySelectorAll('.overlay').forEach(function (o) { o.classList.remove('show'); }); }
