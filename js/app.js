@@ -1495,6 +1495,66 @@
     P.segs = P.segs.filter(function (s) { return inDwg(s[0], s[1]) && inDwg(s[2], s[3]); });
     try { detectFromPdf0(); } finally { P.fills = P0.fills; P.colFills = P0.colFills; P.segs = P0.segs; }
   }
+  // the same wall found twice (outline and hatch of one wall, a little different in thickness) is one wall:
+  // two straight pieces on the same line that overlap along most of the shorter one become one piece
+  // covering both. Left as two, they formed on top of each other once a core box came off.
+  function mergeDuplicates(list) {
+    var axis = function (w) {
+      var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); if (L < 1) return null;
+      if (Math.abs(w.y2 - w.y1) < 0.02 * L) return { hz: true, c: (w.y1 + w.y2) / 2, a: Math.min(w.x1, w.x2), b: Math.max(w.x1, w.x2) };
+      if (Math.abs(w.x2 - w.x1) < 0.02 * L) return { hz: false, c: (w.x1 + w.x2) / 2, a: Math.min(w.y1, w.y2), b: Math.max(w.y1, w.y2) };
+      return null;
+    };
+    var out = list.slice(), again = true;
+    while (again) {
+      again = false;
+      for (var i = 0; i < out.length && !again; i++) for (var j = i + 1; j < out.length && !again; j++) {
+        var p = out[i], q = out[j], A = axis(p), B = axis(q);
+        if (!A || !B || A.hz !== B.hz || p.partOfWall !== q.partOfWall) continue;
+        if (Math.abs(A.c - B.c) > Math.max(p.t, q.t) / 2) continue;
+        var ov = Math.min(A.b, B.b) - Math.max(A.a, B.a);
+        if (ov < 0.5 * Math.min(A.b - A.a, B.b - B.a)) continue;
+        var lo = Math.min(A.c - p.t / 2, B.c - q.t / 2), hi = Math.max(A.c + p.t / 2, B.c + q.t / 2), c = (lo + hi) / 2;
+        var a = Math.min(A.a, B.a), b = Math.max(A.b, B.b);
+        var m = A.hz ? { x1: a, y1: c, x2: b, y2: c, t: hi - lo } : { x1: c, y1: a, x2: c, y2: b, t: hi - lo };
+        if (p.partOfWall) m.partOfWall = true;
+        out.splice(j, 1); out[i] = m; again = true;
+      }
+    }
+    return out;
+  }
+  // an L corner drawn with one wall running a few inches past the other one's centre line (the poché of
+  // the two walls overlapping at the corner) meets at one point: the end of each wall moves onto the other
+  // wall's centre line. Left apart, the corner was formed as a T with a stub, a bulkhead and loose pieces.
+  function snapCorners(list) {
+    var ax = function (w) {
+      var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); if (L < 1) return null;
+      if (Math.abs(w.y2 - w.y1) < 0.02 * L) return 'h';
+      if (Math.abs(w.x2 - w.x1) < 0.02 * L) return 'v';
+      return null;
+    };
+    list.forEach(function (a) {
+      if (ax(a) !== 'h') return;
+      list.forEach(function (b) {
+        if (ax(b) !== 'v') return;
+        var ay = (a.y1 + a.y2) / 2, bx = (b.x1 + b.x2) / 2;
+        [1, 2].forEach(function (i) {
+          var ex = a['x' + i];
+          if (Math.abs(ex - bx) > b.t / 2 + 2) return;
+          [1, 2].forEach(function (j) {
+            var fy = b['y' + j];
+            if (Math.abs(fy - ay) > a.t / 2 + 2) return;
+            // only a real corner: each wall runs away from the other one
+            var aOther = a['x' + (3 - i)], bOther = b['y' + (3 - j)];
+            if (Math.abs(aOther - bx) < a.t || Math.abs(bOther - ay) < b.t) return;
+            a['x' + i] = bx; a.y1 = a.y2 = ay;
+            b['y' + j] = ay; b.x1 = b.x2 = bx;
+          });
+        });
+      });
+    });
+    return list;
+  }
   function detectFromPdf0() {
     var tMin = parseLen($('pdf-tmin').value, 'in'), tMax = parseLen($('pdf-tmax').value, 'in'), h = parseLen($('pdf-h').value, 'ft');
     if (!(tMin > 0 && tMax > tMin && h > 0)) { pdfStatus('Check thickness range and height', true); return; }
@@ -1572,6 +1632,7 @@
       var segs = P.segs.map(function (sg) { var a = pdfToWorld(sg[0], sg[1]), b = pdfToWorld(sg[2], sg[3]); return { x1: a.x, y1: a.y, x2: b.x, y2: b.y }; });
       found = window.FramiDetect.detectWalls(segs, { tMin: tMin, tMax: tMax });
     }
+    found = snapCorners(mergeDuplicates(found));
     var fresh = found.filter(function (f) {
       return !S.walls.some(function (w) {
         return (Math.hypot(w.x1 - f.x1, w.y1 - f.y1) < 1 && Math.hypot(w.x2 - f.x2, w.y2 - f.y2) < 1) || (Math.hypot(w.x1 - f.x2, w.y1 - f.y2) < 1 && Math.hypot(w.x2 - f.x1, w.y2 - f.y1) < 1);
