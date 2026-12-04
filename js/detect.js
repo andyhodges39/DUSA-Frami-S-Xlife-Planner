@@ -215,6 +215,14 @@
         var pts = [];
         r.forEach(function (p) { var l = pts[pts.length - 1]; if (!l || Math.hypot(p.x - l.x, p.y - l.y) > 0.05) pts.push(p); });
         if (pts.length > 4 && Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y) <= 0.05) pts.pop();
+        // drop points that lie on a straight edge (CAD polylines often carry extra vertices)
+        for (var pass = 0; pass < 2 && pts.length > 4; pass++) {
+          pts = pts.filter(function (p, i) {
+            var a = pts[(i + pts.length - 1) % pts.length], b = pts[(i + 1) % pts.length];
+            var cr = (p.x - a.x) * (b.y - a.y) - (p.y - a.y) * (b.x - a.x), L = Math.hypot(b.x - a.x, b.y - a.y);
+            return !(L > 0 && Math.abs(cr) / L < 0.25);
+          });
+        }
         if (pts.length < 4 || pts.length > 12) return;
         var area = 0, cx = 0, cy = 0, best = null;
         for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length]; area += a.x * b.y - b.x * a.y; }

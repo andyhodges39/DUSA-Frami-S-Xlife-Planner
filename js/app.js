@@ -564,6 +564,10 @@
       $('card-sel').querySelector('.card-hdr').textContent = 'SELECTED WALL · ' + w.id;
       if (ae !== $('sel-formed')) $('sel-formed').value = w.formed || 'both';
       var grp = groupOf(w.id);
+      var single = grp && grp.ids.length === 1 && columnLike(w), alike = isolatedColumnWalls().length;
+      $('sel-tocol').classList.toggle('hidden', !single);
+      $('sel-tocol-all').classList.toggle('hidden', !single || alike < 2);
+      $('sel-tocol-all').textContent = '▣ Convert all ' + alike + ' short single walls to columns';
       if (grp && ae !== $('sel-cat')) {
         $('sel-cat').value = grp.cat || 'auto';
         $('sel-cat').options[0].textContent = 'Auto: ' + (grp.auto === 'core' ? 'core' : 'shearwall');
@@ -1221,6 +1225,18 @@
         return (Math.hypot(w.x1 - f.x1, w.y1 - f.y1) < 1 && Math.hypot(w.x2 - f.x2, w.y2 - f.y2) < 1) || (Math.hypot(w.x1 - f.x2, w.y1 - f.y2) < 1 && Math.hypot(w.x2 - f.x1, w.y2 - f.y1) < 1);
       });
     });
+    // a short wall piece standing on its own (no wall touching it) is a column, not a shearwall
+    if (fresh.length) {
+      var tmp = fresh.map(function (f, i) { return { id: '_f' + i, x1: f.x1, y1: f.y1, x2: f.x2, y2: f.y2, t: f.t, h: h }; });
+      var single = {};
+      E.groupWalls(S.walls.concat(tmp)).forEach(function (g) { if (g.ids.length === 1) single[g.ids[0]] = 1; });
+      fresh = fresh.filter(function (f, i) {
+        if (!single['_f' + i] || !columnLike(tmp[i])) return true;
+        var c = wallAsColumn(tmp[i]);
+        if (!(S.columns || []).some(function (o) { return Math.hypot(o.x - c.x, o.y - c.y) < 3; })) cols.push(c);
+        return false;
+      });
+    }
     if (!fresh.length && !cols.length) { pdfStatus(found.length ? 'No new walls: all detected walls are already in the plan.' : 'No walls found' + (useFill ? ' in the grey-filled areas' : '') + '. Check the scale and the thickness range.', !found.length); return; }
     pushUndo();
     fresh.forEach(function (f) { newWall({ x: f.x1, y: f.y1 }, { x: f.x2, y: f.y2 }, f.t, h); });
@@ -1317,6 +1333,31 @@
     $('wall-step').textContent = drawing ? 'NEXT POINT (length + Enter)' : 'START POINT (Enter to set)';
     $('wall-start').classList.toggle('hidden', drawing);
     $('wall-len').classList.toggle('hidden', !drawing);
+  }
+  // a wall short enough to be a column: up to 5'-0" long and no longer than 2.5 x its thickness
+  function columnLike(w) { var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); return L <= 60 + 1e-6 && L <= 2.5 * w.t + 1e-6; }
+  function wallAsColumn(w) {
+    var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1), horiz = Math.abs(w.x2 - w.x1) >= Math.abs(w.y2 - w.y1);
+    var r = function (v) { return Math.round(v * 2) / 2; };
+    return { x: (w.x1 + w.x2) / 2, y: (w.y1 + w.y2) / 2, a: r(horiz ? L : w.t), b: r(horiz ? w.t : L) };
+  }
+  function isolatedColumnWalls() {
+    return (U.groups || E.groupWalls(S.walls)).filter(function (g) { return g.ids.length === 1 && columnLike(g.walls[0]); }).map(function (g) { return g.walls[0]; });
+  }
+  function convertToColumns(ws) {
+    if (!ws.length) return;
+    pushUndo();
+    if (!S.columns) S.columns = [];
+    var ids = {};
+    ws.forEach(function (w) {
+      var c = wallAsColumn(w);
+      S.columns.push({ id: 'C' + (S.nextId++), x: c.x, y: c.y, a: c.a, b: c.b, h: w.h, chamfer: false });
+      ids[w.id] = 1;
+    });
+    S.walls = S.walls.filter(function (w) { return !ids[w.id]; });
+    U.sel = null;
+    changed();
+    flash(ws.length + ' wall' + (ws.length > 1 ? 's' : '') + ' converted to column' + (ws.length > 1 ? 's' : ''));
   }
   function deleteSel() {
     if (!U.sel) return;
@@ -1475,6 +1516,8 @@
     onEnterBlur('sel-len', applyLength);
     onEnterBlur('sel-t', function () { applyProp('t', 'sel-t', 'in'); });
     onEnterBlur('sel-h', function () { applyProp('h', 'sel-h', 'ft'); });
+    $('sel-tocol').onclick = function () { var w = wallById(U.sel); if (w) convertToColumns([w]); };
+    $('sel-tocol-all').onclick = function () { convertToColumns(isolatedColumnWalls()); };
     $('sel-cat').onchange = function () {
       var g = groupOf(U.sel); if (!g) return; pushUndo();
       var v = this.value === 'auto' ? undefined : this.value;
