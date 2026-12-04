@@ -1442,7 +1442,7 @@
       ws.forEach(function (b, j) {
         if (j <= i || a.hz !== b.hz) return;
         var la = a.s1 - a.s0, lb = b.s1 - b.s0, ov = Math.min(a.s1, b.s1) - Math.max(a.s0, b.s0), gap = Math.abs(a.o - b.o);
-        if (la < 48 || lb < 48 || ov < 0.8 * Math.min(la, lb) || Math.min(la, lb) < 0.6 * Math.max(la, lb) || gap < 36 || gap > 360) return;
+        if (la < 48 || lb < 48 || ov < 0.6 * Math.min(la, lb) || Math.min(la, lb) < 0.6 * Math.max(la, lb) || gap < 36 || gap > 360) return;
         seeds.push({ seed: true, ids: [a.w.id, b.w.id], walls: [a.w, b.w] });
       });
     });
@@ -1456,7 +1456,7 @@
     if (!walls.length) { flash('No walls inside that rectangle'); return; }
     closeCores([{ seed: true, ids: walls.map(function (w) { return w.id; }), walls: walls, cols: cols }]);
   }
-  function closeCores(seeds, quiet) {
+  function closeCores(seeds, quiet, mustInclude) {
     var done = 0;
     if (!quiet) pushUndo();
     var live = function (w) { return S.walls.indexOf(w) >= 0 && !w.coreBox; };
@@ -1469,6 +1469,7 @@
       seeds.forEach(function (sd) {
         if (!sd.walls.length || !sd.walls.every(live)) return;
         var cb = coreBox({ walls: sd.walls }, sd.cols.filter(function (c) { return (S.columns || []).indexOf(c) >= 0; }));
+        if (cb && mustInclude && !cb.walls.some(function (id) { return mustInclude.indexOf(id) >= 0; })) return;
         if (cb && (!best || cb.have > best.have || (cb.have === best.have && cb.area < best.area))) best = cb;
       });
       if (!best) break;
@@ -1650,8 +1651,8 @@
     onEnterBlur('sel-h', function () { applyProp('h', 'sel-h', 'ft'); });
     $('sel-closecore').onclick = function () {
       var g = groupOf(U.sel); if (!g) return;
-      var mine = function (sd) { return sd.walls.some(function (w) { return g.ids.indexOf(w.id) >= 0; }); };
-      closeCores([g].concat(coreSeeds().filter(mine)));
+      // any seed whose box takes in the selected wall (the wall itself may be a short piece between openings)
+      closeCores([g].concat(coreSeeds()), false, g.ids.slice());
     };
     $('sel-closeall').onclick = function () { closeCores(coreSeeds()); };
     $('set-corecorner').onchange = function () { pushUndo(); S.settings.coreCorner = this.value; changed(); };
