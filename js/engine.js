@@ -206,8 +206,10 @@
         var b1 = seq.filter(function (i) { return i.type === 'panel' && i.w >= 12; })[0];
         if (b1) seq = [b1].concat(seq.filter(function (i) { return i !== b1; }));
       }
-      // next to a 90° outside-corner closure, put the remainder filler mid-run instead of beside it
-      if ((leftKind === 'oc90' || rightKind === 'oc90') && seq.length > 2 && seq[seq.length - 1].type === 'filler') {
+      // next to a corner, put the remainder filler mid-run instead of beside it, on both the outside and the
+      // inside face, so the joints of the two faces line up across the wall (A011)
+      var nearCorner = function (k) { return k === 'oc90' || k === 'corner'; };
+      if ((nearCorner(leftKind) || nearCorner(rightKind)) && seq.length > 2 && seq[seq.length - 1].type === 'filler') {
         var fl = seq.pop(), mid = Math.floor(seq.length / 2);
         seq.splice(mid, 0, fl);
       }
@@ -250,7 +252,7 @@
           if (e.type === 'corner') {
             var inside = side === e.insideSide;
             ext[k] = inside ? e.extIn : e.extOut;
-            if (e.kind === '90') piece[k] = inside ? (e.corner.bias ? { type: 'ic', w: C.BIAS_LEG, kind: 'bias' } : { type: 'ic', w: 12, kind: 'ic' }) : { type: 'oc', w: 0, kind: 'oc' };
+            if (e.kind === '90') piece[k] = inside ? (e.corner.bias ? { type: 'ic', w: C.biasLeg(e.extOut - e.extIn), kind: 'bias' } : { type: 'ic', w: 12, kind: 'ic' }) : { type: 'oc', w: 0, kind: 'oc' };
             else if (e.kind === 'hinged') piece[k] = inside ? { type: 'ic', w: 9.625, kind: 'hi' } : { type: 'oc', w: 0, kind: 'ha' };
             else piece[k] = { type: 'ic', w: 9.625, kind: 'hi' };
             kinds[k] = piece[k].type === 'oc' ? (e.kind === '90' ? 'oc90' : 'oc') : 'corner';
@@ -310,7 +312,7 @@
             var x0 = cur, x1 = fp.x;
             // 90° outside corner: panel next to the corner sized so the first joint lines up with the inside corner (A011)
             if (leftKind === 'oc90' && x0 < 0.01) {
-              var e0 = w.ends[0], T = 12 + e0.extOut - e0.extIn, P = largestPanel(Math.min(C.outsideCornerPanelMax(e0.corner.t), T));
+              var e0 = w.ends[0], T = (e0.corner.bias ? C.biasLeg(e0.extOut - e0.extIn) : 12) + e0.extOut - e0.extIn, P = largestPanel(Math.min(C.outsideCornerPanelMax(e0.corner.t), T));
               if (P && T <= x1 - x0 + 0.01) {
                 items.push({ type: 'panel', w: P, x: x0 }); x0 += P;
                 if (T - P > 0.01) { items.push({ type: 'filler', w: T - P, x: x0, corner: true }); x0 = T; }
@@ -318,7 +320,7 @@
             }
             var tail = [];
             if (rk === 'oc90' && fp === piece[1]) {
-              var e1 = w.ends[1], T1 = 12 + e1.extOut - e1.extIn, P1 = largestPanel(Math.min(C.outsideCornerPanelMax(e1.corner.t), T1));
+              var e1 = w.ends[1], T1 = (e1.corner.bias ? C.biasLeg(e1.extOut - e1.extIn) : 12) + e1.extOut - e1.extIn, P1 = largestPanel(Math.min(C.outsideCornerPanelMax(e1.corner.t), T1));
               if (P1 && T1 <= x1 - x0 + 0.01) {
                 if (T1 - P1 > 0.01) tail.push({ type: 'filler', w: T1 - P1, x: x1 - T1, corner: true });
                 tail.push({ type: 'panel', w: P1, x: x1 - P1 });
