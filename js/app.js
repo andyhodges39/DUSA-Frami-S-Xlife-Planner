@@ -62,7 +62,26 @@
   function W2S(p) { return { x: p.x * U.view.s + U.view.ox, y: -p.y * U.view.s + U.view.oy }; }
   function S2W(x, y) { return { x: (x - U.view.ox) / U.view.s, y: -(y - U.view.oy) / U.view.s }; }
   function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
-  function wallById(id) { return S.walls.filter(function (w) { return w.id === id; })[0]; }
+  // Closed cores (S.cores) keep the walls as drawn in S.walls for the Structure tab; the Formwork tab and
+  // the material list use the core's box walls in place of the pieces it took in.
+  function absorbed() {
+    var a = { w: {}, c: {} };
+    (S.cores || []).forEach(function (k) { k.absW.forEach(function (id) { a.w[id] = 1; }); k.absC.forEach(function (id) { a.c[id] = 1; }); });
+    return a;
+  }
+  function freeWalls() { var a = absorbed(); return S.walls.filter(function (w) { return !a.w[w.id]; }); }
+  function freeCols() { var a = absorbed(); return (S.columns || []).filter(function (c) { return !a.c[c.id]; }); }
+  function formWalls() { var out = freeWalls(); (S.cores || []).forEach(function (k) { out = out.concat(k.walls); }); return out; }
+  function viewWalls() { return U.tab === 'formwork' ? formWalls() : S.walls; }
+  function viewCols() { return U.tab === 'formwork' ? freeCols() : (S.columns || []); }
+  function VR() { return U.tab === 'formwork' ? U.result : (U.resultS || U.result); }
+  function coreOf(id) { return (S.cores || []).filter(function (k) { return k.absW.indexOf(id) >= 0 || k.absC.indexOf(id) >= 0 || k.walls.some(function (w) { return w.id === id; }); })[0]; }
+  function wallById(id) {
+    var w = S.walls.filter(function (x) { return x.id === id; })[0];
+    if (w) return w;
+    var k = (S.cores || []).filter(function (k) { return k.walls.some(function (x) { return x.id === id; }); })[0];
+    return k && k.walls.filter(function (x) { return x.id === id; })[0];
+  }
   function colById(id) { return (S.columns || []).filter(function (c) { return c.id === id; })[0]; }
 
   function offsetChain(points, off, closed) {
@@ -92,15 +111,15 @@
   }
 
   // ---------- history / persistence ----------
-  function snapshot() { return JSON.stringify({ walls: S.walls, columns: S.columns || [], nextId: S.nextId }); }
+  function snapshot() { return JSON.stringify({ walls: S.walls, columns: S.columns || [], cores: S.cores || [], nextId: S.nextId }); }
   function pushUndo() { undoStack.push(snapshot()); if (undoStack.length > 200) undoStack.shift(); redoStack = []; }
-  function restore(snap) { var o = JSON.parse(snap); S.walls = o.walls; S.columns = o.columns || []; S.nextId = o.nextId; }
+  function restore(snap) { var o = JSON.parse(snap); S.walls = o.walls; S.columns = o.columns || []; S.cores = o.cores || []; S.nextId = o.nextId; }
   function undo() { endChain(); if (!undoStack.length) return; redoStack.push(snapshot()); restore(undoStack.pop()); U.sel = null; changed(); }
   function redo() { if (!redoStack.length) return; undoStack.push(snapshot()); restore(redoStack.pop()); changed(); }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* ignore */ } }
   function load(obj) {
-    S = { name: obj.name || 'Project', walls: obj.walls || [], columns: obj.columns || [], settings: obj.settings || { pressure: 1000, wind: 10 }, nextId: obj.nextId || 1 };
-    S.walls.concat(S.columns).forEach(function (w) { var n = parseInt(String(w.id).replace(/\D/g, ''), 10); if (n >= S.nextId) S.nextId = n + 1; });
+    S = { name: obj.name || 'Project', walls: obj.walls || [], columns: obj.columns || [], cores: obj.cores || [], settings: obj.settings || { pressure: 1000, wind: 10 }, nextId: obj.nextId || 1 };
+    S.walls.concat(S.columns, formWalls()).forEach(function (w) { var n = parseInt(String(w.id).replace(/\D/g, ''), 10); if (n >= S.nextId) S.nextId = n + 1; });
     undoStack = []; redoStack = []; U.sel = null; U.chain = null;
     $('proj-name').value = S.name;
     if (!S.settings.stacking) S.settings.stacking = 'h';
@@ -110,8 +129,10 @@
 
   // ---------- model changes ----------
   function changed() {
-    U.result = E.compute(S.walls, S.settings, S.columns || []);
-    U.groups = E.groupWalls(S.walls);
+    var fw = formWalls(), fc = freeCols();
+    U.result = E.compute(fw, S.settings, fc);
+    U.resultS = (S.cores || []).length ? E.compute(S.walls, S.settings, S.columns || []) : U.result;
+    U.groups = E.groupWalls(fw);
     save();
     renderAll();
   }
@@ -294,7 +315,7 @@
     var ext = [{ 1: 0, '-1': 0 }, { 1: 0, '-1': 0 }];
     [0, 1].forEach(function (k) {
       var P = k === 0 ? { x: w.x1, y: w.y1 } : { x: w.x2, y: w.y2 }, out = k === 0 ? { x: -d.x, y: -d.y } : d;
-      var o = S.walls.filter(function (x) {
+      var o = viewWalls().filter(function (x) {
         if (x === w) return false;
         var near = function (qx, qy) { return Math.hypot(qx - P.x, qy - P.y) < 1; };
         return near(x.x1, x.y1) || near(x.x2, x.y2);
@@ -324,7 +345,7 @@
     gWalls.innerHTML = '';
     // wall outlines go underneath all wall fills, so where walls meet at a corner only the outer edge shows
     var gWallBase = el('g', {}, gWalls);
-    var res = U.result; if (!res) return;
+    var res = VR(); if (!res) return;
     var fw = U.tab === 'formwork';
     res.walls.forEach(function (rw) {
       var w = wallById(rw.id); if (!w) return;
@@ -395,6 +416,17 @@
   }
   function groupOf(id) { return (U.groups || []).filter(function (g) { return g.ids.indexOf(id) >= 0; })[0]; }
   function renderGroupLabels() {
+    // Structure tab: a closed core shows its box as a dashed outline around the walls as drawn
+    if (U.tab !== 'formwork') (S.cores || []).forEach(function (k) {
+      var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      k.walls.forEach(function (w) {
+        var hz = Math.abs(w.x2 - w.x1) >= Math.abs(w.y2 - w.y1);
+        x0 = Math.min(x0, w.x1 - (hz ? 0 : w.t / 2), w.x2 - (hz ? 0 : w.t / 2)); x1 = Math.max(x1, w.x1 + (hz ? 0 : w.t / 2), w.x2 + (hz ? 0 : w.t / 2));
+        y0 = Math.min(y0, w.y1 - (hz ? w.t / 2 : 0), w.y2 - (hz ? w.t / 2 : 0)); y1 = Math.max(y1, w.y1 + (hz ? w.t / 2 : 0), w.y2 + (hz ? w.t / 2 : 0));
+      });
+      var a = W2S({ x: x0, y: y1 }), b = W2S({ x: x1, y: y0 });
+      el('rect', { x: a.x - 3, y: a.y - 3, width: b.x - a.x + 6, height: b.y - a.y + 6, fill: 'none', stroke: '#4fc3f7', 'stroke-dasharray': '6 4', 'stroke-width': 1.2, 'pointer-events': 'none' }, gWalls);
+    });
     (U.groups || []).forEach(function (g) {
       var x0 = Infinity, y1 = -Infinity, x1 = -Infinity;
       g.walls.forEach(function (w) { x0 = Math.min(x0, w.x1, w.x2); x1 = Math.max(x1, w.x1, w.x2); y1 = Math.max(y1, w.y1 + w.t / 2, w.y2 + w.t / 2); });
@@ -403,8 +435,8 @@
     });
   }
   function renderColumns(fw) {
-    var res = U.result;
-    (S.columns || []).forEach(function (c) {
+    var res = VR();
+    viewCols().forEach(function (c) {
       var rc = res && res.columns.filter(function (x) { return x.id === c.id; })[0];
       var sel = U.sel === c.id, X = { x: 1, y: 0 }, Y = { x: 0, y: 1 }, a = c.a / 2, b = c.b / 2, D = 4.5;
       var bad = rc && !rc.method;
@@ -597,10 +629,12 @@
     lg.insertAdjacentHTML('beforeend', '<div class="lg"><i style="background:' + FILLER_COLOR + '"></i>Filler block / bias-cut corner (timber)</div><div class="lg"><i style="background:' + IC_COLOR + '"></i>Inside corner</div><div class="lg"><i style="background:' + OC_COLOR + '"></i>Outside corner</div><div class="lg"><i style="background:#ff8a3d;height:3px"></i>Strut (S), shoe at the end</div><div class="lg"><i style="background:#ce93d8;height:3px"></i>Pipe brace (P)</div><div class="lg"><i style="background:#8bc34a"></i>Walkway bracket 60 + 2\'-0" platform</div>');
     // selection
     var w = U.sel && wallById(U.sel);
+    // a wall not shown in this tab (a closed core's piece on Formwork, or its box on Structure) has no card here
+    var rw = w && VR().walls.filter(function (x) { return x.id === w.id; })[0];
+    if (!rw) w = null;
     $('card-sel').classList.toggle('hidden', !w);
     renderColumnCard();
     if (w) {
-      var rw = r.walls.filter(function (x) { return x.id === w.id; })[0];
       var ae = document.activeElement;
       if (ae !== $('sel-len')) $('sel-len').value = fmt(rw.L);
       if (ae !== $('sel-t')) $('sel-t').value = fmt(w.t).replace('"', '');
@@ -610,7 +644,10 @@
       var grp = groupOf(w.id);
       var single = grp && grp.ids.length === 1 && columnLike(w), alike = isolatedColumnWalls().length;
       $('sel-tocol').classList.toggle('hidden', !single);
-      var boxed = grp && grp.walls.length === 4 && grp.walls.every(function (x) { return x.coreBox; });
+      var core = coreOf(w.id);
+      var boxed = !!core || (grp && grp.walls.length === 4 && grp.walls.every(function (x) { return x.coreBox; }));
+      $('sel-reopen').classList.toggle('hidden', !core);
+      if (core) $('sel-group').textContent = (U.tab === 'formwork' ? 'Box wall of a closed core' : 'Part of a closed core: formed as a box (see the Formwork tab)');
       $('sel-closecore').classList.toggle('hidden', !grp || !!boxed);
       $('sel-closeall').classList.toggle('hidden', !grp || !!boxed);
       $('sel-tocol-all').classList.toggle('hidden', !single || alike < 2);
@@ -631,7 +668,7 @@
     var ends = $('sel-ends');
     var ae = document.activeElement;
     if (ends.contains(ae) || $('sel-pils').contains(ae)) return; // don't rebuild while typing
-    var wr = U.result.walls.filter(function (x) { return x.id === w.id; })[0];
+    var wr = VR().walls.filter(function (x) { return x.id === w.id; })[0];
     var freeEnds = [0, 1].filter(function (k) { return (wr.bulkheads || []).concat(wr.overlaps || []).some(function (x) { return x.end === k; }); });
     var mode = w.endMode || ['bulk', 'bulk'];
     ends.innerHTML = (w.formed && w.formed !== 'both') || !freeEnds.length ? '' : '<div class="pil-hdr">OPEN ENDS</div>' + freeEnds.map(function (k) {
@@ -675,7 +712,7 @@
     var c = U.sel && colById(U.sel);
     $('card-col').classList.toggle('hidden', !c);
     if (!c) return;
-    var rc = U.result.columns.filter(function (x) { return x.id === c.id; })[0];
+    var rc = VR().columns.filter(function (x) { return x.id === c.id; })[0];
     var ae = document.activeElement;
     $('card-col').querySelector('.card-hdr').textContent = 'SELECTED COLUMN · ' + c.id;
     if (ae !== $('col-a')) $('col-a').value = fmt(c.a).replace('"', '');
@@ -925,7 +962,7 @@
   // columns with the same size, height, forming method and chamfer share one set of formwork
   function columnTypes() {
     var types = [], map = {};
-    (S.columns || []).forEach(function (c) {
+    freeCols().forEach(function (c) {
       var form = c.form && c.form !== 'auto' ? c.form : (S.settings.colForm || 'oc');
       var d = [c.a, c.b].sort(function (x, y) { return x - y; });
       var key = [d[0], d[1], c.h, form, !!c.chamfer].join('|');
@@ -935,8 +972,8 @@
     return types;
   }
   function matSections() {
-    var mode = U.matView || 'cat', out = [], groups = U.groups || E.groupWalls(S.walls), cols = S.columns || [];
-    var wallsOf = function (gs) { var ids = {}; gs.forEach(function (g) { g.ids.forEach(function (id) { ids[id] = 1; }); }); return S.walls.filter(function (w) { return ids[w.id]; }); };
+    var FW = formWalls(), mode = U.matView || 'cat', out = [], groups = U.groups || E.groupWalls(FW), cols = freeCols();
+    var wallsOf = function (gs) { var ids = {}; gs.forEach(function (g) { g.ids.forEach(function (id) { ids[id] = 1; }); }); return FW.filter(function (w) { return ids[w.id]; }); };
     var sec = function (name, note, walls, columns) {
       if (!walls.length && !columns.length) return;
       var r = E.compute(walls, S.settings, columns);
@@ -947,7 +984,7 @@
     var colNote = reuse ? 'one set per column type: ' + types.map(function (t) { return t.name + ' ' + fmt(t.rep.a) + ' x ' + fmt(t.rep.b) + ' x ' + fmt(t.rep.h) + ' (' + t.cols.length + ' col.)'; }).join(' · ')
       : cols.map(function (c) { return c.id + ' ' + fmt(c.a) + ' x ' + fmt(c.b); }).join(' · ');
     if (mode === 'total') {
-      var rt = reuse && cols.length ? E.compute(S.walls, S.settings, colSet) : U.result;
+      var rt = reuse && cols.length ? E.compute(FW, S.settings, colSet) : U.result;
       out.push({ name: 'Project total', note: reuse && cols.length ? 'columns: ' + colNote : '', r: rt, rows: E.bomRows(rt.bom) }); return out;
     }
     var cores = groups.filter(function (g) { return g.kind === 'core'; }), shears = groups.filter(function (g) { return g.kind === 'shear'; });
@@ -972,7 +1009,7 @@
       var rc = r.columns.filter(function (x) { return x.id === t.rep.id; })[0];
       var how = !rc || !rc.method ? 'not covered (see warnings)' : rc.method === '29A' ? 'Panels + outside corners' : 'Universal panels';
       return '<tr><td><b>' + t.name + '</b></td><td>' + fmt(t.rep.a) + ' x ' + fmt(t.rep.b) + '</td><td>' + fmt(t.rep.h) + '</td><td>' + how + (t.rep.chamfer ? ', chamfer' : '') + '</td><td class="r"><b>' + t.cols.length + '</b></td><td>' + t.cols.map(function (c) { return c.id; }).join(', ') + '</td></tr>';
-    }).join('') + (types.length ? '<tr class="sub"><td colspan="4">Total columns</td><td class="r">' + (S.columns || []).length + '</td><td></td></tr>' : '');
+    }).join('') + (types.length ? '<tr class="sub"><td colspan="4">Total columns</td><td class="r">' + freeCols().length + '</td><td></td></tr>' : '');
     var tb = $('mat-table').querySelector('tbody'); tb.innerHTML = '';
     var total = 0, secs = matSections();
     secs.forEach(function (sc) {
@@ -1016,7 +1053,7 @@
     if (types.length) {
       lines.push('', q('Column schedule'), ['Type', 'Size', 'Pour height', 'Count', 'Columns'].map(q).join(','));
       types.forEach(function (t) { lines.push([q(t.name), q(fmt(t.rep.a) + ' x ' + fmt(t.rep.b)), q(fmt(t.rep.h)), t.cols.length, q(t.cols.map(function (c) { return c.id; }).join(', '))].join(',')); });
-      lines.push([q('Total columns'), '', '', (S.columns || []).length, ''].join(','));
+      lines.push([q('Total columns'), '', '', freeCols().length, ''].join(','));
     }
     download((S.name || 'project').replace(/[^\w\- ]+/g, '') + ' - material list.csv', '\ufeff' + lines.join('\r\n'), 'text/csv');
   }
@@ -1429,7 +1466,7 @@
     var grow = function (b) { bb.x0 = Math.min(bb.x0, b.x0); bb.x1 = Math.max(bb.x1, b.x1); bb.y0 = Math.min(bb.y0, b.y0); bb.y1 = Math.max(bb.y1, b.y1); };
     pieces.forEach(grow);
     // take in the other walls and column stubs that lie inside or overlap the outline (2" tolerance)
-    var others = S.walls.filter(function (w) { return !used[w.id] && !w.coreBox && straight(w); }).map(pieceBox).concat((S.columns || []).filter(function (c) { return !used[c.id]; }).map(pieceBox));
+    var others = freeWalls().filter(function (w) { return !used[w.id] && !w.coreBox && straight(w); }).map(pieceBox).concat(freeCols().filter(function (c) { return !used[c.id]; }).map(pieceBox));
     for (var again = true; again;) {
       again = false;
       others.forEach(function (b) {
@@ -1479,12 +1516,23 @@
     if (bb.x1 - bb.x0 < t.L + t.R + 12 || bb.y1 - bb.y0 < t.B + t.T + 12) return null;
     var h = 0;
     pieces.forEach(function (b) { h = Math.max(h, (b.wall || b.col).h || 0); });
-    return { have: have, area: (bb.x1 - bb.x0) * (bb.y1 - bb.y0), bb: bb, t: t, h: h, walls: pieces.filter(function (b) { return b.wall; }).map(function (b) { return b.wall.id; }), cols: pieces.filter(function (b) { return b.col; }).map(function (b) { return b.col.id; }) };
+    // the widest stretch of each side with nothing drawn on it (door openings, open sides)
+    var maxGap = 0;
+    K.forEach(function (k) {
+      var vert = k === 'L' || k === 'R', a0 = vert ? bb.y0 : bb.x0, a1 = vert ? bb.y1 : bb.x1;
+      var iv = pieces.filter(function (b) {
+        return k === 'L' ? b.x0 - bb.x0 < 3 : k === 'R' ? bb.x1 - b.x1 < 3 : k === 'B' ? b.y0 - bb.y0 < 3 : bb.y1 - b.y1 < 3;
+      }).map(function (b) { return vert ? [b.y0, b.y1] : [b.x0, b.x1]; }).sort(function (x, y) { return x[0] - y[0]; });
+      var cur = a0;
+      iv.forEach(function (v) { if (v[0] > cur) maxGap = Math.max(maxGap, v[0] - cur); cur = Math.max(cur, v[1]); });
+      maxGap = Math.max(maxGap, a1 - cur);
+    });
+    return { maxGap: maxGap, have: have, area: (bb.x1 - bb.x0) * (bb.y1 - bb.y0), bb: bb, t: t, h: h, walls: pieces.filter(function (b) { return b.wall; }).map(function (b) { return b.wall.id; }), cols: pieces.filter(function (b) { return b.col; }).map(function (b) { return b.col.id; }) };
   }
   // two parallel walls facing each other (similar length, overlapping, up to 30' apart) can be the long sides of a core
   function coreSeeds() {
-    var gs = E.groupWalls(S.walls), seeds = gs.filter(function (g) { return g.kind === 'core'; });
-    var ws = S.walls.filter(function (w) { return straightWall(w) && !w.coreBox; }).map(function (w) {
+    var gs = E.groupWalls(freeWalls()), seeds = gs.filter(function (g) { return g.kind === 'core'; });
+    var ws = freeWalls().filter(function (w) { return straightWall(w) && !w.coreBox; }).map(function (w) {
       var hz = Math.abs(w.x2 - w.x1) >= Math.abs(w.y2 - w.y1);
       return { w: w, hz: hz, s0: hz ? Math.min(w.x1, w.x2) : Math.min(w.y1, w.y2), s1: hz ? Math.max(w.x1, w.x2) : Math.max(w.y1, w.y2), o: hz ? w.y1 : w.x1 };
     });
@@ -1493,7 +1541,7 @@
         if (j <= i || a.hz !== b.hz) return;
         var la = a.s1 - a.s0, lb = b.s1 - b.s0, ov = Math.min(a.s1, b.s1) - Math.max(a.s0, b.s0), gap = Math.abs(a.o - b.o);
         if (la < 48 || lb < 48 || ov < 0.6 * Math.min(la, lb) || Math.min(la, lb) < 0.6 * Math.max(la, lb) || gap < 36 || gap > 360) return;
-        seeds.push({ seed: true, ids: [a.w.id, b.w.id], walls: [a.w, b.w] });
+        seeds.push({ seed: true, pair: true, ids: [a.w.id, b.w.id], walls: [a.w, b.w] });
       });
     });
     return seeds;
@@ -1501,71 +1549,80 @@
   function closeCoreInRect(p, q) {
     var x0 = Math.min(p.x, q.x), x1 = Math.max(p.x, q.x), y0 = Math.min(p.y, q.y), y1 = Math.max(p.y, q.y);
     var inR = function (b) { var cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2; return cx >= x0 && cx <= x1 && cy >= y0 && cy <= y1; };
-    var walls = S.walls.filter(function (w) { return straightWall(w) && inR(pieceBox(w)); });
-    var cols = (S.columns || []).filter(function (c) { return inR(pieceBox(c)); });
+    var walls = freeWalls().filter(function (w) { return straightWall(w) && inR(pieceBox(w)); });
+    var cols = freeCols().filter(function (c) { return inR(pieceBox(c)); });
     if (!walls.length) { flash('No walls inside that rectangle'); return; }
     closeCores([{ seed: true, ids: walls.map(function (w) { return w.id; }), walls: walls, cols: cols }]);
   }
   function closeCores(seeds, quiet, mustInclude) {
     var done = 0;
     if (!quiet) pushUndo();
-    var live = function (w) { return S.walls.indexOf(w) >= 0 && !w.coreBox; };
+    var live = function (w) { return freeWalls().indexOf(w) >= 0 && !w.coreBox; };
     seeds = seeds.map(function (g0) {
-      return { walls: g0.walls ? g0.walls.slice() : [], cols: g0.cols || [] };
+      return { walls: g0.walls ? g0.walls.slice() : [], cols: g0.cols || [], pair: !!g0.pair };
     });
     // best box first: walls on all 4 sides beats 3 sides, then the tighter box (so neighbouring cores never merge)
     for (var guard = 0; guard < 200; guard++) {
       var best = null;
       seeds.forEach(function (sd) {
         if (!sd.walls.length || !sd.walls.every(live)) return;
-        var cb = coreBox({ walls: sd.walls }, sd.cols.filter(function (c) { return (S.columns || []).indexOf(c) >= 0; }));
+        var cb = coreBox({ walls: sd.walls }, sd.cols.filter(function (c) { return freeCols().indexOf(c) >= 0; }));
+        // two facing walls never join two separate cores (e.g. two C-shapes facing each other) into one box
+        if (cb && sd.pair) {
+          var cg = {};
+          E.groupWalls(freeWalls()).forEach(function (g, gi) { if (g.kind === 'core') g.ids.forEach(function (id) { cg[id] = gi; }); });
+          var hit = {};
+          cb.walls.forEach(function (id) { if (cg[id] != null) hit[cg[id]] = 1; });
+          if (Object.keys(hit).length > 1) return;
+        }
         if (cb && mustInclude && !cb.walls.some(function (id) { return mustInclude.indexOf(id) >= 0; })) return;
         if (cb && (!best || cb.have > best.have || (cb.have === best.have && cb.area < best.area))) best = cb;
       });
       if (!best) break;
-      var cb = best, rm = {}, rc = {};
-      cb.walls.forEach(function (id) { rm[id] = 1; });
-      cb.cols.forEach(function (id) { rc[id] = 1; });
-      S.walls = S.walls.filter(function (w) { return !rm[w.id]; });
-      S.columns = (S.columns || []).filter(function (c) { return !rc[c.id]; });
-      var b = cb.bb, t = cb.t;
+      var cb = best, b = cb.bb, t = cb.t;
+      // the drawn walls stay as they are (Structure tab); the box replaces them for forming
+      var core = { id: 'K' + (S.nextId++), absW: cb.walls.slice(), absC: cb.cols.slice(), walls: [] };
       var xl = b.x0 + t.L / 2, xr = b.x1 - t.R / 2, yb = b.y0 + t.B / 2, yt = b.y1 - t.T / 2;
       [[xl, yb, xr, yb, t.B], [xr, yb, xr, yt, t.R], [xr, yt, xl, yt, t.T], [xl, yt, xl, yb, t.L]].forEach(function (q) {
-        var w = newWall({ x: q[0], y: q[1] }, { x: q[2], y: q[3] }, q[4], cb.h);
-        w.cat = 'core'; w.coreBox = true;
+        core.walls.push({ id: 'W' + (S.nextId++), x1: q[0], y1: q[1], x2: q[2], y2: q[3], t: q[4], h: cb.h, cat: 'core', coreBox: true });
       });
+      if (!S.cores) S.cores = [];
+      S.cores.push(core);
       done++;
     }
     if (!quiet) {
       changed();
-      flash(done ? done + ' core' + (done > 1 ? 's' : '') + ' closed as box' + (done > 1 ? 'es' : '') + ': formwork runs inside and outside across the openings' : 'No core could be closed (needs walls on at least 3 sides of a rectangle)');
+      flash(done ? done + ' core' + (done > 1 ? 's' : '') + ' closed as box' + (done > 1 ? 'es' : '') + ': see the Formwork tab (formed inside and outside, across the openings)' : 'No core could be closed (needs walls on at least 3 sides of a rectangle)');
     }
     return done;
   }
   function deleteSel() {
     if (!U.sel) return;
     pushUndo();
+    var k = (S.cores || []).filter(function (k) { return k.walls.some(function (w) { return w.id === U.sel; }); })[0];
+    if (k) S.cores = S.cores.filter(function (x) { return x !== k; }); // deleting a box wall reopens the core
     S.walls = S.walls.filter(function (w) { return w.id !== U.sel; });
     S.columns = (S.columns || []).filter(function (c) { return c.id !== U.sel; });
+    (S.cores || []).forEach(function (k) { k.absW = k.absW.filter(function (id) { return id !== U.sel; }); k.absC = k.absC.filter(function (id) { return id !== U.sel; }); });
     U.sel = null; changed();
   }
   function selectAt(sx, sy) {
     var p = S2W(sx, sy), best = null, bd = Infinity;
-    S.walls.forEach(function (w) {
+    viewWalls().forEach(function (w) {
       var a = { x: w.x1, y: w.y1 }, b = { x: w.x2, y: w.y2 };
       var L2 = Math.pow(dist(a, b), 2), t = Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / L2));
       var d = dist(p, { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) }) - w.t / 2;
       if (d < bd) { bd = d; best = w; }
     });
     // bulkheads sit just past the wall end: clicking one selects its wall
-    if (U.result) U.result.walls.forEach(function (rw) {
+    if (VR()) VR().walls.forEach(function (rw) {
       (rw.bulkheads || []).forEach(function (bk) {
         var c = { x: bk.p.x + bk.d.x * 3, y: bk.p.y + bk.d.y * 3 };
         var d = dist(p, c) - bk.w / 2;
         if (d < bd) { bd = d; best = wallById(rw.id); }
       });
     });
-    S.walls.forEach(function (w) {
+    viewWalls().forEach(function (w) {
       (w.pilasters || []).forEach(function (pl) {
         var F = wallFrame(w), side = pl.side === -1 ? -1 : 1;
         var c = { x: F.p1.x + F.d.x * pl.pos + F.n.x * side * (w.t / 2 + pl.d / 2), y: F.p1.y + F.d.y * pl.pos + F.n.y * side * (w.t / 2 + pl.d / 2) };
@@ -1573,7 +1630,7 @@
         if (d < bd) { bd = d; best = w; }
       });
     });
-    (S.columns || []).forEach(function (c) {
+    viewCols().forEach(function (c) {
       var d = Math.max(Math.abs(p.x - c.x) - c.a / 2, Math.abs(p.y - c.y) - c.b / 2) - 6;
       if (d < bd) { bd = d; best = c; }
     });
@@ -1699,6 +1756,12 @@
     onEnterBlur('sel-len', applyLength);
     onEnterBlur('sel-t', function () { applyProp('t', 'sel-t', 'in'); });
     onEnterBlur('sel-h', function () { applyProp('h', 'sel-h', 'ft'); });
+    $('sel-reopen').onclick = function () {
+      var k = coreOf(U.sel); if (!k) return; pushUndo();
+      S.cores = S.cores.filter(function (x) { return x !== k; });
+      if (!wallById(U.sel)) U.sel = null;
+      changed(); flash('Core reopened: its walls are formed as drawn');
+    };
     $('sel-closecore').onclick = function () {
       var g = groupOf(U.sel); if (!g) return;
       // any seed whose box takes in the selected wall (the wall itself may be a short piece between openings)
