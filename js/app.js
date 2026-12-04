@@ -1510,8 +1510,14 @@
       again = false;
       for (var i = 0; i < out.length && !again; i++) for (var j = i + 1; j < out.length && !again; j++) {
         var p = out[i], q = out[j], A = axis(p), B = axis(q);
-        if (!A || !B || A.hz !== B.hz || p.partOfWall !== q.partOfWall) continue;
+        if (!A || !B || A.hz !== B.hz) continue;
         if (Math.abs(A.c - B.c) > Math.max(p.t, q.t) / 2) continue;
+        // a short piece lying inside a longer wall (a column or thickening read on the wall line, about as
+        // thick as the wall) is part of that wall: drop it, or it formed as a stub with corners mid-wall
+        var inP = B.a >= A.a - 1 && B.b <= A.b + 1, inQ = A.a >= B.a - 1 && A.b <= B.b + 1;
+        if (inP && q.t <= p.t + 2 && (B.b - B.a) < (A.b - A.a)) { out.splice(j, 1); again = true; continue; }
+        if (inQ && p.t <= q.t + 2 && (A.b - A.a) < (B.b - B.a)) { out.splice(i, 1); again = true; continue; }
+        if (p.partOfWall !== q.partOfWall) continue;
         var ov = Math.min(A.b, B.b) - Math.max(A.a, B.a);
         if (ov < 0.5 * Math.min(A.b - A.a, B.b - B.a)) continue;
         var lo = Math.min(A.c - p.t / 2, B.c - q.t / 2), hi = Math.max(A.c + p.t / 2, B.c + q.t / 2), c = (lo + hi) / 2;
