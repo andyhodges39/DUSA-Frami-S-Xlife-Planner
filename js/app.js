@@ -966,10 +966,13 @@
 
   // ---------- material ----------
   function bomGroups(rows) {
-    var groups = [['Panels (A003)', /^panel_/], ['Corners and T-walls (A011, A014, A015)', /^(ic|oc|hi|ha)_/], ['Filler blocks, job-built by others (A008)', /^fb_/], ['Connectors and walings (A007, A010)', /^(wedge|clamp|adjclamp|clip|waling|fxwaling|ws10|fixbolt)/], ['Bulkheads and overlaps (A016, A017, A018)', /^(stopend|lb_|seal)/], ['Pilasters and columns (A013, A020)', /^(pil_|upanel_|triledge)/],
+    var groups = [['Panels (A003)', /^panel_/], ['Corners and T-walls (A011, A014, A015)', /^(ic|oc|hi|ha)_/], ['Bias-cut corners I and shaft accessories (A021)', /^bc_/], ['Filler blocks, job-built by others (A008)', /^fb_/], ['Connectors and walings (A007, A010)', /^(wedge|clamp|adjclamp|clip|waling|fxwaling|ws10|fixbolt)/], ['Bulkheads and overlaps (A016, A017, A018)', /^(stopend|lb_|seal)/], ['Pilasters and columns (A013, A020)', /^(pil_|upanel_|triledge)/],
       ['Form ties (A007)', /^(tt|superplate)/], ['Plumbing accessories (A005, A006)', /^(adjstrut|strut|propshoe|pipe|speed|bracinghead|bracingclip|anchor|coil)/],
       ['Working platform (A004)', /^(bracket60|handrailclamp|wk_)/], ['Crane handling (A022)', /^(liftinghook|chain4)/]];
-    return groups.map(function (g) { return { name: g[0], rows: rows.filter(function (r) { return g[1].test(r.key); }) }; }).filter(function (g) { return g.rows.length; });
+    var out = groups.map(function (g) { return { name: g[0], rows: rows.filter(function (r) { return g[1].test(r.key); }) }; });
+    // anything not in a group above still shows, never silently dropped
+    out.push({ name: 'Other items', rows: rows.filter(function (r) { return !groups.some(function (g) { return g[1].test(r.key); }); }) });
+    return out.filter(function (g) { return g.rows.length; });
   }
   // material sections: cores, shearwalls, columns (or each structure separately, or the project total)
   // columns with the same size, height, forming method and chamfer share one set of formwork

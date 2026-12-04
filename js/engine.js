@@ -269,6 +269,9 @@
         var a = addv(addv(w.p1, off), mul(w.d, -ext[0]));
         var b = addv(addv(w.p2, off), mul(w.d, ext[1]));
         var faceLen = w.L + ext[0] + ext[1];
+        // inside shaft face with bias-cut corners: Frami panel shoes at the bottom, every 6'-0" and
+        // at least 2 per side (A021 detail 32)
+        if ((piece[0] && piece[0].kind === 'bias') || (piece[1] && piece[1].kind === 'bias')) addB('bc_shoe', Math.max(2, Math.ceil(faceLen / 72 - 1e-6)));
         if (faceLen < 1) { warn('Wall is too short for its corners.', w.id); }
 
         // fixed pieces along the face
@@ -542,6 +545,7 @@
             addB(C.biasCornerKey(hh), 1); addB('bc_ruclamp', nRU); addB('bc_profad', nRU);
             addB('bc_tiead', 2 * C.tieLevels(hh));
             if (row === 0) addB('bc_spindle', 1);
+            else addB('bc_bolt', 2); // stacked corners: 2 hex bolts M16x45 + nuts at the joint (UI p. 40)
           } else addB('ic_' + hh, 1);
           addB('oc_' + hh, 1);
           var oc = C.outsideCornerClamps(hh, c.t);
@@ -560,6 +564,20 @@
         if (row > 0) addB('wedge', 2);
       });
     });
+    // inside shaft formwork with bias-cut corners is stripped and reset in one piece (UI p. 42, A021):
+    // 4 Frami lifting hooks + one Doka 4-part chain 3.20m per shaft (max. 4,400 lbs per shaft unit)
+    (function () {
+      var par = {}, find = function (x) { while (par[x] !== x) x = par[x] = par[par[x]]; return x; };
+      out.corners.forEach(function (c) {
+        if (!c.bias) return;
+        c.walls.forEach(function (id) { if (par[id] == null) par[id] = id; });
+        par[find(c.walls[0])] = find(c.walls[1]);
+      });
+      var roots = {};
+      Object.keys(par).forEach(function (id) { roots[find(id)] = 1; });
+      var shafts = Object.keys(roots).length;
+      if (shafts) { addB('liftinghook', 4 * shafts); addB('chain4', shafts); }
+    })();
 
     // --- T-walls: two inside corners per junction (A014) ---
     out.tees.forEach(function (j) {

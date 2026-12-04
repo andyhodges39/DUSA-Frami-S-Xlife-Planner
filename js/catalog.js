@@ -119,6 +119,8 @@
   A['bc_spindle'] = { key: 'bc_spindle', name: 'Framax stripping spindle I with ratchet', art: '588653000', lbs: 12.1, sort: 4 };
   A['bc_ruclamp'] = { key: 'bc_ruclamp', name: 'Framax quick-acting clamp RU', art: '588153400', lbs: 6.8, sort: 3 };
   A['bc_profad'] = { key: 'bc_profad', name: 'Frami profile adapter for bias-cut corner I', art: '588491000', lbs: 1.3, sort: 2 };
+  A['bc_shoe'] = { key: 'bc_shoe', name: 'Frami panel shoe (inside shaft, at least 2 per side)', art: '588490000', lbs: 2.9, sort: 0.8 };
+  A['bc_bolt'] = { key: 'bc_bolt', name: 'Hexagon bolt ISO 4019 M16x45 8.8 galv. + hexagon nut ISO 4032 M16 (stacking bias-cut corners)', art: '', lbs: 0.25, sort: 0.5 };
   A['bc_tiead'] = { key: 'bc_tiead', name: 'Frami tie-adapter for bias-cut corner I', art: '588492000', lbs: 1, sort: 1 };
   function biasCornerKey(h) { return h <= 48 + 1e-6 ? 'bc_135' : 'bc_270'; }
   function biasCornerClamps(h) { return h <= 48 + 1e-6 ? 4 : 6; }
