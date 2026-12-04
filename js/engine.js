@@ -121,6 +121,9 @@
         formed: w.formed === 'A' || w.formed === 'B' ? w.formed : 'both', endMode: w.endMode || ['bulk', 'bulk'], pil: w.pilasters || [] };
     });
     function byId(id) { return W.filter(function (x) { return x.id === id; })[0]; }
+    // walls of a core (C-shape, box ...): their inside corners can be bias-cut timber instead of Xlife inside corners
+    var biasCore = settings.coreCorner === 'bias';
+    groupWalls(walls).forEach(function (g) { if (g.kind === 'core') g.ids.forEach(function (id) { var x = byId(id); if (x) x.core = true; }); });
 
     // --- corners and straight joints at shared endpoints ---
     var nodes = [];
@@ -141,7 +144,7 @@
       if (ang > 179) { a.w.ends[a.k] = { type: 'joint' }; b.w.ends[b.k] = { type: 'joint' }; return; }
       if (ang < 59.5) { warn('Corner of ' + Math.round(ang) + '° is sharper than 60°: hinged corners go down to 60° only. Treated as open ends.', a.w.id); return; }
       var kind = Math.abs(ang - 90) < 1 ? '90' : ang < 135 ? 'hinged' : 'hinged2';
-      var corner = { p: nd.p, walls: [a.w.id, b.w.id], t: Math.max(a.w.t, b.w.t), h: Math.max(a.w.h, b.w.h), kind: kind, angle: ang };
+      var corner = { p: nd.p, walls: [a.w.id, b.w.id], t: Math.max(a.w.t, b.w.t), h: Math.max(a.w.h, b.w.h), kind: kind, angle: ang, bias: biasCore && kind === '90' && a.w.core && b.w.core };
       if (Math.abs(a.w.h - b.w.h) > 0.1) warn('Walls meeting at a corner have different heights: the corner uses the taller one.', a.w.id);
       if (Math.abs(a.w.t - b.w.t) > 0.1) warn('Walls meeting at a corner have different thicknesses: check the corner detail.', a.w.id);
       if (kind === '90' && corner.t > 30) warn('90° corner on a wall over 30" thick: not covered by the System Standards (A011).', a.w.id);
@@ -203,8 +206,10 @@
         var b1 = seq.filter(function (i) { return i.type === 'panel' && i.w >= 12; })[0];
         if (b1) seq = [b1].concat(seq.filter(function (i) { return i !== b1; }));
       }
-      // next to a 90° outside-corner closure, put the remainder filler mid-run instead of beside it
-      if ((leftKind === 'oc90' || rightKind === 'oc90') && seq.length > 2 && seq[seq.length - 1].type === 'filler') {
+      // next to a corner, put the remainder filler mid-run instead of beside it, on both the outside and the
+      // inside face, so the joints of the two faces line up across the wall (A011)
+      var nearCorner = function (k) { return k === 'oc90' || k === 'corner'; };
+      if ((nearCorner(leftKind) || nearCorner(rightKind)) && seq.length > 2 && seq[seq.length - 1].type === 'filler') {
         var fl = seq.pop(), mid = Math.floor(seq.length / 2);
         seq.splice(mid, 0, fl);
       }
@@ -247,7 +252,7 @@
           if (e.type === 'corner') {
             var inside = side === e.insideSide;
             ext[k] = inside ? e.extIn : e.extOut;
-            if (e.kind === '90') piece[k] = inside ? { type: 'ic', w: 12, kind: 'ic' } : { type: 'oc', w: 0, kind: 'oc' };
+            if (e.kind === '90') piece[k] = inside ? (e.corner.bias ? { type: 'ic', w: C.biasLeg(), kind: 'bias' } : { type: 'ic', w: 12, kind: 'ic' }) : { type: 'oc', w: 0, kind: 'oc' };
             else if (e.kind === 'hinged') piece[k] = inside ? { type: 'ic', w: 9.625, kind: 'hi' } : { type: 'oc', w: 0, kind: 'ha' };
             else piece[k] = { type: 'ic', w: 9.625, kind: 'hi' };
             kinds[k] = piece[k].type === 'oc' ? (e.kind === '90' ? 'oc90' : 'oc') : 'corner';
@@ -264,6 +269,9 @@
         var a = addv(addv(w.p1, off), mul(w.d, -ext[0]));
         var b = addv(addv(w.p2, off), mul(w.d, ext[1]));
         var faceLen = w.L + ext[0] + ext[1];
+        // inside shaft face with bias-cut corners: Frami panel shoes at the bottom, every 6'-0" and
+        // at least 2 per side (A021 detail 32)
+        if ((piece[0] && piece[0].kind === 'bias') || (piece[1] && piece[1].kind === 'bias')) addB('bc_shoe', Math.max(2, Math.ceil(faceLen / 72 - 1e-6)));
         if (faceLen < 1) { warn('Wall is too short for its corners.', w.id); }
 
         // fixed pieces along the face
@@ -307,7 +315,7 @@
             var x0 = cur, x1 = fp.x;
             // 90° outside corner: panel next to the corner sized so the first joint lines up with the inside corner (A011)
             if (leftKind === 'oc90' && x0 < 0.01) {
-              var e0 = w.ends[0], T = 12 + e0.extOut - e0.extIn, P = largestPanel(Math.min(C.outsideCornerPanelMax(e0.corner.t), T));
+              var e0 = w.ends[0], T = (e0.corner.bias ? C.biasLeg() : 12) + e0.extOut - e0.extIn, P = largestPanel(Math.min(C.outsideCornerPanelMax(e0.corner.t), T));
               if (P && T <= x1 - x0 + 0.01) {
                 items.push({ type: 'panel', w: P, x: x0 }); x0 += P;
                 if (T - P > 0.01) { items.push({ type: 'filler', w: T - P, x: x0, corner: true }); x0 = T; }
@@ -315,7 +323,7 @@
             }
             var tail = [];
             if (rk === 'oc90' && fp === piece[1]) {
-              var e1 = w.ends[1], T1 = 12 + e1.extOut - e1.extIn, P1 = largestPanel(Math.min(C.outsideCornerPanelMax(e1.corner.t), T1));
+              var e1 = w.ends[1], T1 = (e1.corner.bias ? C.biasLeg() : 12) + e1.extOut - e1.extIn, P1 = largestPanel(Math.min(C.outsideCornerPanelMax(e1.corner.t), T1));
               if (P1 && T1 <= x1 - x0 + 0.01) {
                 if (T1 - P1 > 0.01) tail.push({ type: 'filler', w: T1 - P1, x: x1 - T1, corner: true });
                 tail.push({ type: 'panel', w: P1, x: x1 - P1 });
@@ -522,7 +530,7 @@
         res.gangs = { maxW: Math.floor(gw / 6) * 6, count: res.faces.reduce(function (a, f) { return a + Math.ceil(f.len / Math.max(6, Math.floor(gw / 6) * 6)); }, 0) };
       }
     });
-    if (settings.crane === 'crane' && W.length) { addB('liftinghook', 2); addB('chain4', 1); }
+    if (settings.crane === 'crane' && W.length) { addB('liftinghook', 2); }
 
     // --- corners ---
     out.corners.forEach(function (c) {
@@ -531,7 +539,14 @@
       stack.forEach(function (hh, row) {
         if (stack.orient[row] === 'h') { if (row > 0 && stack.orient[row - 1] === 'h') return; hh = 36; }
         if (c.kind === '90') {
-          addB('ic_' + hh, 1); addB('oc_' + hh, 1);
+          if (c.bias) {
+            // Framax S bias-cut corner I (A021 32): clamps RU + profile adapters on the joints, tie-adapters at the tie levels
+            var nRU = C.biasCornerClamps(hh);
+            addB(C.biasCornerKey(hh), 1); addB('bc_ruclamp', nRU); addB('bc_profad', nRU);
+            addB('bc_tiead', 2 * C.tieLevels(hh));
+            if (row > 0) addB('bc_bolt', 2); // stacked corners: 2 hex bolts M16x45 + nuts at the joint (UI p. 40)
+          } else addB('ic_' + hh, 1);
+          addB('oc_' + hh, 1);
           var oc = C.outsideCornerClamps(hh, c.t);
           addB('clamp', oc.clamps); addB('clip', oc.clips);
           // A011 item E: universal waling 0.70m + wedge clamp over the outside corner closure
@@ -548,6 +563,23 @@
         if (row > 0) addB('wedge', 2);
       });
     });
+    // inside shaft formwork with bias-cut corners is stripped and reset in one piece (UI p. 42, A021):
+    // 4 Frami lifting hooks per shaft (max. 4,400 lbs per shaft unit); the lifting chain is not listed
+    (function () {
+      var par = {}, find = function (x) { while (par[x] !== x) x = par[x] = par[par[x]]; return x; };
+      out.corners.forEach(function (c) {
+        if (!c.bias) return;
+        c.walls.forEach(function (id) { if (par[id] == null) par[id] = id; });
+        par[find(c.walls[0])] = find(c.walls[1]);
+      });
+      var roots = {};
+      Object.keys(par).forEach(function (id) { roots[find(id)] = 1; });
+      var shafts = Object.keys(roots).length;
+      // stripping spindles I with ratchet: one for every 2 bias-cut corners (moved from corner to corner)
+      var nBias = out.corners.filter(function (c) { return c.bias; }).length;
+      if (nBias) addB('bc_spindle', Math.ceil(nBias / 2));
+      if (shafts) { addB('liftinghook', 4 * shafts); }
+    })();
 
     // --- T-walls: two inside corners per junction (A014) ---
     out.tees.forEach(function (j) {
@@ -650,7 +682,7 @@
   }
 
   function bomRows(bom) {
-    var order = ['panel_', 'ic_', 'oc_', 'hi_', 'ha_', 'fb_', 'lb_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'fxwaling', 'ws10', 'fixbolt', 'stopend', 'pil_', 'upanel_', 'triledge', 'seal', 'tt', 'superplate', 'adjstrut', 'strut', 'strutheadeb', 'strutshoeeb', 'propshoe', 'pipe', 'speed', 'bracinghead', 'bracingclip', 'anchor', 'coil', 'bracket60', 'handrailclamp', 'wk_', 'liftinghook', 'chain4'];
+    var order = ['panel_', 'ic_', 'bc_', 'oc_', 'hi_', 'ha_', 'fb_', 'lb_', 'wedge', 'clamp', 'adjclamp', 'clip', 'waling', 'fxwaling', 'ws10', 'fixbolt', 'stopend', 'pil_', 'upanel_', 'triledge', 'seal', 'tt', 'superplate', 'adjstrut', 'strut', 'strutheadeb', 'strutshoeeb', 'propshoe', 'pipe', 'speed', 'bracinghead', 'bracingclip', 'anchor', 'coil', 'bracket60', 'handrailclamp', 'wk_', 'liftinghook', 'chain4'];
     function rank(k) { for (var i = 0; i < order.length; i++) if (k.indexOf(order[i]) === 0) return i; return 99; }
     return Object.keys(bom).sort(function (a, b) {
       var r = rank(a) - rank(b);
@@ -664,5 +696,47 @@
     });
   }
 
-  root.FramiEngine = { compute: compute, chooseStack: chooseStack, bandRun: bandRun, fillRun: fillRun, bomRows: bomRows };
+  // Group walls that touch (shared ends, T-walls) into structures. A group with two or more corners
+  // is a core (C-shape, box, ...); a straight or L-shaped group is a shearwall. w.cat ('core'/'shear')
+  // on any wall of the group overrides that.
+  function groupWalls(walls) {
+    var W = walls.filter(function (w) { return Math.hypot(w.x2 - w.x1, w.y2 - w.y1) > 1; });
+    var par = W.map(function (_, i) { return i; });
+    var find = function (i) { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
+    var join = function (i, j) { par[find(i)] = find(j); };
+    var corners = W.map(function () { return 0; });
+    var pts = [];
+    W.forEach(function (w, i) { pts.push({ p: { x: w.x1, y: w.y1 }, i: i, d: { x: w.x2 - w.x1, y: w.y2 - w.y1 } }, { p: { x: w.x2, y: w.y2 }, i: i, d: { x: w.x1 - w.x2, y: w.y1 - w.y2 } }); });
+    pts.forEach(function (a, ia) {
+      pts.forEach(function (b, ib) {
+        if (ib <= ia || a.i === b.i || !near(a.p, b.p)) return;
+        join(a.i, b.i);
+        var c = dot(a.d, b.d) / (len(a.d) * len(b.d));
+        if (c > -0.9998) corners[a.i]++;
+      });
+      // T-wall: this end on the face of another wall
+      W.forEach(function (o, j) {
+        if (j === a.i) return;
+        var L = Math.hypot(o.x2 - o.x1, o.y2 - o.y1), ux = (o.x2 - o.x1) / L, uy = (o.y2 - o.y1) / L;
+        var vx = a.p.x - o.x1, vy = a.p.y - o.y1, sv = vx * ux + vy * uy, dd = Math.abs(ux * vy - uy * vx);
+        if (sv > EPS && sv < L - EPS && dd <= o.t / 2 + EPS) { join(a.i, j); corners[a.i]++; }
+      });
+    });
+    var map = {}, groups = [];
+    W.forEach(function (w, i) {
+      var r = find(i);
+      if (!map[r]) { map[r] = { ids: [], walls: [], corners: 0, cat: null }; groups.push(map[r]); }
+      map[r].ids.push(w.id); map[r].walls.push(w); map[r].corners += corners[i];
+      if (!map[r].cat && (w.cat === 'core' || w.cat === 'shear')) map[r].cat = w.cat;
+    });
+    var nc = 0, ns = 0;
+    groups.forEach(function (g) {
+      g.auto = g.corners >= 2 ? 'core' : 'shear';
+      g.kind = g.cat || g.auto;
+      g.name = g.kind === 'core' ? 'Core ' + (++nc) : 'Shearwall ' + (++ns);
+    });
+    return groups;
+  }
+
+  root.FramiEngine = { compute: compute, groupWalls: groupWalls, chooseStack: chooseStack, bandRun: bandRun, fillRun: fillRun, bomRows: bomRows };
 })(typeof window !== 'undefined' ? window : globalThis);

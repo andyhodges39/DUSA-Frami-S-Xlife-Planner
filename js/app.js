@@ -6,7 +6,7 @@
   var NS = 'http://www.w3.org/2000/svg';
 
   var WIDTH_COLORS = { 36: '#F5C000', 30: '#ff9800', 24: '#66bb6a', 18: '#26c6da', 12: '#42a5f5', 6: '#ab47bc' };
-  var FILLER_COLOR = '#a1724e', IC_COLOR = '#cfd8dc', OC_COLOR = '#ffffff', PIL_COLOR = '#ff7043', UNI_COLOR = '#90caf9', CONC = '#3a4a6a';
+  var FILLER_COLOR = '#a1724e', BIAS_COLOR = '#7e8fa3', IC_COLOR = '#cfd8dc', OC_COLOR = '#ffffff', PIL_COLOR = '#ff7043', UNI_COLOR = '#90caf9', CONC = '#3a4a6a';
 
   // ---------- state ----------
   var S = { name: 'New project', walls: [], columns: [], settings: { pressure: 1000, wind: 10, stacking: 'h' }, nextId: 1 };
@@ -62,7 +62,28 @@
   function W2S(p) { return { x: p.x * U.view.s + U.view.ox, y: -p.y * U.view.s + U.view.oy }; }
   function S2W(x, y) { return { x: (x - U.view.ox) / U.view.s, y: -(y - U.view.oy) / U.view.s }; }
   function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
-  function wallById(id) { return S.walls.filter(function (w) { return w.id === id; })[0]; }
+  // Closed cores (S.cores) keep the walls as drawn in S.walls for the Structure tab; the Formwork tab and
+  // the material list use the core's box walls in place of the pieces it took in.
+  function absorbed() {
+    var a = { w: {}, c: {} };
+    (S.cores || []).forEach(function (k) { k.absW.forEach(function (id) { a.w[id] = 1; }); k.absC.forEach(function (id) { a.c[id] = 1; }); });
+    return a;
+  }
+  function freeWalls() { var a = absorbed(); return S.walls.filter(function (w) { return !a.w[w.id]; }); }
+  function freeCols() { var a = absorbed(); return (S.columns || []).filter(function (c) { return !a.c[c.id]; }); }
+  function formWalls() { var out = freeWalls(); (S.cores || []).forEach(function (k) { out = out.concat(k.walls); }); return out; }
+  // the Formwork tab and the Formwork plan tab (same, without the PDF drawing behind it)
+  function isFW() { return U.tab === 'formwork' || U.tab === 'formplan'; }
+  function viewWalls() { return isFW() ? formWalls() : S.walls; }
+  function viewCols() { return isFW() ? freeCols() : (S.columns || []); }
+  function VR() { return isFW() ? U.result : (U.resultS || U.result); }
+  function coreOf(id) { return (S.cores || []).filter(function (k) { return k.absW.indexOf(id) >= 0 || k.absC.indexOf(id) >= 0 || k.walls.some(function (w) { return w.id === id; }); })[0]; }
+  function wallById(id) {
+    var w = S.walls.filter(function (x) { return x.id === id; })[0];
+    if (w) return w;
+    var k = (S.cores || []).filter(function (k) { return k.walls.some(function (x) { return x.id === id; }); })[0];
+    return k && k.walls.filter(function (x) { return x.id === id; })[0];
+  }
   function colById(id) { return (S.columns || []).filter(function (c) { return c.id === id; })[0]; }
 
   function offsetChain(points, off, closed) {
@@ -92,25 +113,28 @@
   }
 
   // ---------- history / persistence ----------
-  function snapshot() { return JSON.stringify({ walls: S.walls, columns: S.columns || [], nextId: S.nextId }); }
+  function snapshot() { return JSON.stringify({ walls: S.walls, columns: S.columns || [], cores: S.cores || [], nextId: S.nextId }); }
   function pushUndo() { undoStack.push(snapshot()); if (undoStack.length > 200) undoStack.shift(); redoStack = []; }
-  function restore(snap) { var o = JSON.parse(snap); S.walls = o.walls; S.columns = o.columns || []; S.nextId = o.nextId; }
+  function restore(snap) { var o = JSON.parse(snap); S.walls = o.walls; S.columns = o.columns || []; S.cores = o.cores || []; S.nextId = o.nextId; }
   function undo() { endChain(); if (!undoStack.length) return; redoStack.push(snapshot()); restore(undoStack.pop()); U.sel = null; changed(); }
   function redo() { if (!redoStack.length) return; undoStack.push(snapshot()); restore(redoStack.pop()); changed(); }
   function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* ignore */ } }
   function load(obj) {
-    S = { name: obj.name || 'Project', walls: obj.walls || [], columns: obj.columns || [], settings: obj.settings || { pressure: 1000, wind: 10 }, nextId: obj.nextId || 1 };
-    S.walls.concat(S.columns).forEach(function (w) { var n = parseInt(String(w.id).replace(/\D/g, ''), 10); if (n >= S.nextId) S.nextId = n + 1; });
+    S = { name: obj.name || 'Project', walls: obj.walls || [], columns: obj.columns || [], cores: obj.cores || [], settings: obj.settings || { pressure: 1000, wind: 10 }, nextId: obj.nextId || 1 };
+    S.walls.concat(S.columns, formWalls()).forEach(function (w) { var n = parseInt(String(w.id).replace(/\D/g, ''), 10); if (n >= S.nextId) S.nextId = n + 1; });
     undoStack = []; redoStack = []; U.sel = null; U.chain = null;
     $('proj-name').value = S.name;
     if (!S.settings.stacking) S.settings.stacking = 'h';
-    $('set-pressure').value = S.settings.pressure; $('set-wind').value = S.settings.wind; $('set-stack').value = S.settings.stacking; $('set-walkway').value = S.settings.walkway || 'none'; $('set-crane').value = S.settings.crane || 'hand'; $('set-colform').value = S.settings.colForm || 'oc';
+    $('set-pressure').value = S.settings.pressure; $('set-wind').value = S.settings.wind; $('set-stack').value = S.settings.stacking; $('set-walkway').value = S.settings.walkway || 'none'; $('set-crane').value = S.settings.crane || 'hand'; $('set-colform').value = S.settings.colForm || 'oc'; $('set-corecorner').value = S.settings.coreCorner || 'ic';
     changed(); fitView();
   }
 
   // ---------- model changes ----------
   function changed() {
-    U.result = E.compute(S.walls, S.settings, S.columns || []);
+    var fw = formWalls(), fc = freeCols();
+    U.result = E.compute(fw, S.settings, fc);
+    U.resultS = (S.cores || []).length ? E.compute(S.walls, S.settings, S.columns || []) : U.result;
+    U.groups = E.groupWalls(fw);
     save();
     renderAll();
   }
@@ -281,27 +305,69 @@
     $('zoom-lbl').textContent = Math.round(s * 100) + '%';
   }
 
+  // Plan outline of a wall. At an L corner each face runs to where it meets the other wall's matching face:
+  // the outer face to the outer corner, the inner face to the inner corner, so corners are square and full.
   function wallPolygon(rw) {
-    if (rw.faces.length !== 2) return null;
-    var A = rw.faces[0], B = rw.faces[1];
-    return [A.a, A.b, B.b, B.a];
+    var w = wallById(rw.id);
+    if (!w) return null;
+    var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); if (L < 1) return null;
+    var d = { x: (w.x2 - w.x1) / L, y: (w.y2 - w.y1) / L }, n = { x: -d.y, y: d.x }, h = w.t / 2;
+    var inter = function (p, u, q, v) { var den = u.x * v.y - u.y * v.x; if (Math.abs(den) < 1e-9) return null; var t = ((q.x - p.x) * v.y - (q.y - p.y) * v.x) / den; return t; };
+    // per end k, per side s (+1/-1): distance along the wall axis from the end point (outward positive)
+    var ext = [{ 1: 0, '-1': 0 }, { 1: 0, '-1': 0 }];
+    [0, 1].forEach(function (k) {
+      var P = k === 0 ? { x: w.x1, y: w.y1 } : { x: w.x2, y: w.y2 }, out = k === 0 ? { x: -d.x, y: -d.y } : d;
+      var o = viewWalls().filter(function (x) {
+        if (x === w) return false;
+        var near = function (qx, qy) { return Math.hypot(qx - P.x, qy - P.y) < 1; };
+        return near(x.x1, x.y1) || near(x.x2, x.y2);
+      });
+      if (o.length !== 1) return;
+      o = o[0];
+      var oL = Math.hypot(o.x2 - o.x1, o.y2 - o.y1); if (oL < 1) return;
+      var od = { x: (o.x2 - o.x1) / oL, y: (o.y2 - o.y1) / oL }, on = { x: -od.y, y: od.x };
+      if (Math.abs(d.x * od.y - d.y * od.x) < 0.05) return; // straight joint
+      // direction from the corner into the other wall
+      var into = Math.hypot(o.x1 - P.x, o.y1 - P.y) < 1 ? od : { x: -od.x, y: -od.y };
+      [1, -1].forEach(function (sd) {
+        var fp = { x: P.x + n.x * sd * h, y: P.y + n.y * sd * h };
+        var outer = (n.x * sd * into.x + n.y * sd * into.y) < 0;
+        var ts = [1, -1].map(function (so) { return inter(fp, out, { x: P.x + on.x * so * o.t / 2, y: P.y + on.y * so * o.t / 2 }, od); }).filter(function (t) { return t != null; });
+        if (ts.length === 2) ext[k][sd] = outer ? Math.max(ts[0], ts[1]) : Math.min(ts[0], ts[1]);
+      });
+    });
+    var pt = function (k, sd) {
+      var P = k === 0 ? { x: w.x1, y: w.y1 } : { x: w.x2, y: w.y2 }, out = k === 0 ? -1 : 1, e = ext[k][sd];
+      return { x: P.x + d.x * out * e + n.x * sd * h, y: P.y + d.y * out * e + n.y * sd * h };
+    };
+    return [pt(0, 1), pt(1, 1), pt(1, -1), pt(0, -1)];
   }
 
   function renderWalls() {
     gWalls.innerHTML = '';
-    var res = U.result; if (!res) return;
-    var fw = U.tab === 'formwork';
+    // wall outlines go underneath all wall fills, so where walls meet at a corner only the outer edge shows
+    var gWallBase = el('g', {}, gWalls);
+    var res = VR(); if (!res) return;
+    var fw = isFW();
+    var gS = U.tab === 'concrete' ? E.groupWalls(S.walls) : null;
     res.walls.forEach(function (rw) {
       var w = wallById(rw.id); if (!w) return;
       var pg = wallPolygon(rw);
       var sel = U.sel === rw.id;
       var hasWarn = res.warnings.some(function (x) { return x.wall === rw.id; });
-      if (pg) poly(gWalls, pg, { fill: fw ? '#26324d' : '#3a4a6a', stroke: sel ? '#F5C000' : hasWarn ? '#ff9800' : '#8fa3c7', 'stroke-width': sel ? 2.5 : 1.2, 'data-wall': rw.id, class: 'wall' });
+      if (pg) {
+        poly(gWallBase, pg, { fill: 'none', stroke: hasWarn ? '#ff9800' : '#8fa3c7', 'stroke-width': 2.4, 'stroke-linejoin': 'miter', 'pointer-events': 'none' });
+        poly(gWalls, pg, { fill: fw ? '#26324d' : '#3a4a6a', stroke: sel ? '#F5C000' : 'none', 'stroke-width': sel ? 2.5 : 0, 'data-wall': rw.id, class: 'wall' });
+      }
       // dimension label (centerline length)
       var d = { x: (w.x2 - w.x1) / rw.L, y: (w.y2 - w.y1) / rw.L };
       var mid = { x: (w.x1 + w.x2) / 2, y: (w.y1 + w.y2) / 2 };
       var m = W2S(mid);
-      if (rw.L * U.view.s > 40) {
+      if (U.tab === 'concrete') {
+        // Concrete tab: overall concrete length as a dimension line outside the wall, thickness inside it
+        if (pg) concreteDim(w, pg, d, gS);
+        if (w.t * U.view.s > 9) txt(gWalls, m.x, m.y, fmt(w.t), { fill: '#e3e8f2', 'font-size': 10, 'font-weight': 700, transform: 'rotate(' + readableAngle(d) + ' ' + m.x + ' ' + m.y + ')', 'pointer-events': 'none' });
+      } else if (rw.L * U.view.s > 40) {
         txt(gWalls, m.x, m.y, fmt(rw.L) + (fw ? '' : '  ·  ' + fmt(w.t)), { fill: sel ? '#F5C000' : '#e3e8f2', 'font-size': 11, 'font-weight': 700, transform: 'rotate(' + readableAngle(d) + ' ' + m.x + ' ' + m.y + ')', 'pointer-events': 'none',
           stroke: '#0a1020', 'stroke-width': 3, 'paint-order': 'stroke' });
       }
@@ -309,6 +375,7 @@
       if (fw) renderFaces(rw);
     });
     renderColumns(fw);
+    renderGroupLabels();
     if (fw) res.corners.forEach(function (c) {
       // outside corner marker at the outer corner point
       var ws = c.walls.map(wallById);
@@ -330,6 +397,40 @@
     });
   }
 
+  // dimension line on the outer side of a wall (away from the middle of its core or shearwall),
+  // covering the concrete from end to end, with extension lines and the length in whole inches
+  function concreteDim(w, pg, d, gS) {
+    var n = { x: -d.y, y: d.x }, g = (gS || []).filter(function (q) { return q.ids.indexOf(w.id) >= 0; })[0], mid = { x: (w.x1 + w.x2) / 2, y: (w.y1 + w.y2) / 2 };
+    var side = 1;
+    if (g && g.walls.length > 1) {
+      var cx = 0, cy = 0;
+      g.walls.forEach(function (q) { cx += (q.x1 + q.x2) / 2; cy += (q.y1 + q.y2) / 2; });
+      cx /= g.walls.length; cy /= g.walls.length;
+      if ((mid.x - cx) * n.x + (mid.y - cy) * n.y < 0) side = -1;
+    }
+    var nn = { x: n.x * side, y: n.y * side }, s0 = Infinity, s1 = -Infinity, o1 = -Infinity;
+    pg.forEach(function (p) {
+      var s = (p.x - w.x1) * d.x + (p.y - w.y1) * d.y, o = (p.x - w.x1) * nn.x + (p.y - w.y1) * nn.y;
+      s0 = Math.min(s0, s); s1 = Math.max(s1, s); o1 = Math.max(o1, o);
+    });
+    var len = s1 - s0;
+    if (len * U.view.s < 30) return;
+    var off = o1 + 22 / U.view.s;
+    var P = function (s, o) { return W2S({ x: w.x1 + d.x * s + nn.x * o, y: w.y1 + d.y * s + nn.y * o }); };
+    var a = P(s0, off), b = P(s1, off), col = '#9fb3d9';
+    [[P(s0, o1 + 4 / U.view.s), P(s0, off + 6 / U.view.s)], [P(s1, o1 + 4 / U.view.s), P(s1, off + 6 / U.view.s)], [a, b]].forEach(function (l) {
+      el('line', { x1: l[0].x, y1: l[0].y, x2: l[1].x, y2: l[1].y, stroke: col, 'stroke-width': 1, 'pointer-events': 'none' }, gWalls);
+    });
+    // 45° ticks at both ends
+    var sd = W2S({ x: d.x, y: d.y }), s00 = W2S({ x: 0, y: 0 }), ux = sd.x - s00.x, uy = sd.y - s00.y, ul = Math.hypot(ux, uy) || 1;
+    ux /= ul; uy /= ul;
+    [a, b].forEach(function (p) {
+      var tx = (ux - uy) * 4, ty = (uy + ux) * 4;
+      el('line', { x1: p.x - tx, y1: p.y - ty, x2: p.x + tx, y2: p.y + ty, stroke: col, 'stroke-width': 1.6, 'pointer-events': 'none' }, gWalls);
+    });
+    var tm = P((s0 + s1) / 2, off + 9 / U.view.s);
+    txt(gWalls, tm.x, tm.y, fmt(len), { fill: '#e3e8f2', 'font-size': 11, 'font-weight': 700, transform: 'rotate(' + readableAngle(d) + ' ' + tm.x + ' ' + tm.y + ')', 'pointer-events': 'none', stroke: '#0a1020', 'stroke-width': 3, 'paint-order': 'stroke' });
+  }
   function wallFrame(w) {
     var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1), d = { x: (w.x2 - w.x1) / L, y: (w.y2 - w.y1) / L };
     return { p1: { x: w.x1, y: w.y1 }, d: d, n: { x: -d.y, y: d.x }, L: L };
@@ -354,9 +455,29 @@
       if (pl.d > 20) [-1, 1].forEach(function (k) { poly(gWalls, rectPts(base, F.d, o, k * pl.w / 2, k * (pl.w / 2 + D), pl.d, pl.d + D), { fill: OC_COLOR, stroke: '#000', 'stroke-width': 0.6 }); });
     });
   }
+  function groupOf(id) { return (U.groups || []).filter(function (g) { return g.ids.indexOf(id) >= 0; })[0]; }
+  function renderGroupLabels() {
+    // Structure tab: a closed core shows its box as a dashed outline around the walls as drawn
+    if (U.tab === 'structure') (S.cores || []).forEach(function (k) {
+      var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      k.walls.forEach(function (w) {
+        var hz = Math.abs(w.x2 - w.x1) >= Math.abs(w.y2 - w.y1);
+        x0 = Math.min(x0, w.x1 - (hz ? 0 : w.t / 2), w.x2 - (hz ? 0 : w.t / 2)); x1 = Math.max(x1, w.x1 + (hz ? 0 : w.t / 2), w.x2 + (hz ? 0 : w.t / 2));
+        y0 = Math.min(y0, w.y1 - (hz ? w.t / 2 : 0), w.y2 - (hz ? w.t / 2 : 0)); y1 = Math.max(y1, w.y1 + (hz ? w.t / 2 : 0), w.y2 + (hz ? w.t / 2 : 0));
+      });
+      var a = W2S({ x: x0, y: y1 }), b = W2S({ x: x1, y: y0 });
+      el('rect', { x: a.x - 3, y: a.y - 3, width: b.x - a.x + 6, height: b.y - a.y + 6, fill: 'none', stroke: '#4fc3f7', 'stroke-dasharray': '6 4', 'stroke-width': 1.2, 'pointer-events': 'none' }, gWalls);
+    });
+    (U.groups || []).forEach(function (g) {
+      var x0 = Infinity, y1 = -Infinity, x1 = -Infinity;
+      g.walls.forEach(function (w) { x0 = Math.min(x0, w.x1, w.x2); x1 = Math.max(x1, w.x1, w.x2); y1 = Math.max(y1, w.y1 + w.t / 2, w.y2 + w.t / 2); });
+      var m = W2S({ x: (x0 + x1) / 2, y: y1 });
+      txt(gWalls, m.x, m.y - (U.tab === 'concrete' ? 52 : 30), g.name, { fill: g.kind === 'core' ? '#4fc3f7' : '#a5d6a7', 'font-size': 12, 'font-weight': 800, 'letter-spacing': 1, 'pointer-events': 'none', stroke: '#0a1020', 'stroke-width': 3, 'paint-order': 'stroke' });
+    });
+  }
   function renderColumns(fw) {
-    var res = U.result;
-    (S.columns || []).forEach(function (c) {
+    var res = VR();
+    viewCols().forEach(function (c) {
       var rc = res && res.columns.filter(function (x) { return x.id === c.id; })[0];
       var sel = U.sel === c.id, X = { x: 1, y: 0 }, Y = { x: 0, y: 1 }, a = c.a / 2, b = c.b / 2, D = 4.5;
       var bad = rc && !rc.method;
@@ -442,10 +563,23 @@
         var p0 = { x: f.a.x + dd.x * it.x, y: f.a.y + dd.y * it.x };
         var p1 = { x: p0.x + dd.x * it.w, y: p0.y + dd.y * it.w };
         var pts = [p0, p1, { x: p1.x + f.n.x * D, y: p1.y + f.n.y * D }, { x: p0.x + f.n.x * D, y: p0.y + f.n.y * D }];
-        var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'filler' ? FILLER_COLOR : IC_COLOR;
+        var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.kind === 'bias' ? BIAS_COLOR : it.type === 'filler' ? FILLER_COLOR : IC_COLOR;
         poly(gWalls, pts, { fill: col, stroke: '#0a1020', 'stroke-width': 0.8, 'data-wall': rw.id, class: 'wall' });
-        if (it.type === 'ic') {
-          // inside corner leg into the corner (drawn as a small block)
+        if (it.type === 'ic' && (it.kind === 'ic' || it.kind === 'bias') && !it.tee) {
+          // the corner square where the two inside faces meet: an Xlife inside corner fills it as an L,
+          // a Framax bias-cut corner I (12" legs) closes it with its 45° stripping joint (drawn as the diagonal)
+          var atStart = it.x < 0.01, atEnd = Math.abs(it.x + it.w - f.len) < 0.01;
+          if (atStart || atEnd) {
+            var q0 = atStart ? f.a : f.b, sgnd = atStart ? -1 : 1;
+            var q1 = { x: q0.x + dd.x * sgnd * D, y: q0.y + dd.y * sgnd * D };
+            var sq = [q0, q1, { x: q1.x + f.n.x * D, y: q1.y + f.n.y * D }, { x: q0.x + f.n.x * D, y: q0.y + f.n.y * D }];
+            if (it.kind === 'bias') {
+              var e0 = { x: q0.x + f.n.x * D, y: q0.y + f.n.y * D };
+              poly(gWalls, [q0, e0, q1], { fill: BIAS_COLOR, stroke: '#0a1020', 'stroke-width': 0.8, 'pointer-events': 'none' });
+              var A2 = W2S(e0), B2 = W2S(q1);
+              el('line', { x1: A2.x, y1: A2.y, x2: B2.x, y2: B2.y, stroke: '#F5C000', 'stroke-width': 1.4, 'pointer-events': 'none' }, gWalls);
+            } else poly(gWalls, sq, { fill: IC_COLOR, stroke: '#0a1020', 'stroke-width': 0.8, 'pointer-events': 'none' });
+          }
         }
         if (U.labels && it.type === 'panel' && it.w * U.view.s > 18) {
           var c = { x: (p0.x + p1.x) / 2 + f.n.x * (D + 7 / U.view.s * 1.6), y: (p0.y + p1.y) / 2 + f.n.y * (D + 7 / U.view.s * 1.6) };
@@ -488,6 +622,13 @@
         }
         $('hint').textContent = P.calibPts.length < 2 ? 'Calibrate: click ' + (P.calibPts.length ? 'the second' : 'the first') + ' point of a known distance (snaps to line ends)' : 'Enter the real distance in the panel and press Apply';
       } else $('hint').textContent = P.doc ? 'Check the scale, then press Detect walls · drag to pan · wheel to zoom' : 'Load a PDF drawing to use as underlay';
+    } else if (U.tool === 'core') {
+      var cc = U.cursor;
+      if (U.rectFirst && cc) {
+        var ka = W2S(U.rectFirst), kb = W2S(cc);
+        el('rect', { x: Math.min(ka.x, kb.x), y: Math.min(ka.y, kb.y), width: Math.abs(ka.x - kb.x), height: Math.abs(ka.y - kb.y), fill: 'rgba(79,195,247,.08)', stroke: '#4fc3f7', 'stroke-dasharray': '6 4' }, gOver);
+        $('hint').textContent = 'Click the opposite corner: everything inside becomes one core formed as a closed box';
+      } else $('hint').textContent = 'Core box: click two corners of a rectangle around a core (walls, stubs and gaps)';
     } else if (U.tool === 'rect') {
       if (U.rectFirst && c) {
         var a = W2S(U.rectFirst), b = W2S(c);
@@ -539,19 +680,37 @@
       var ok = w <= st.maxPanelWidth;
       lg.insertAdjacentHTML('beforeend', '<div class="lg"' + (ok ? '' : ' style="opacity:.35"') + '><i style="background:' + WIDTH_COLORS[w] + '"></i>' + fmt(w) + (ok ? '' : ' (not allowed at this pressure)') + '</div>');
     });
-    lg.insertAdjacentHTML('beforeend', '<div class="lg"><i style="background:' + FILLER_COLOR + '"></i>Filler block (timber)</div><div class="lg"><i style="background:' + IC_COLOR + '"></i>Inside corner</div><div class="lg"><i style="background:' + OC_COLOR + '"></i>Outside corner</div><div class="lg"><i style="background:#ff8a3d;height:3px"></i>Strut (S), shoe at the end</div><div class="lg"><i style="background:#ce93d8;height:3px"></i>Pipe brace (P)</div><div class="lg"><i style="background:#8bc34a"></i>Walkway bracket 60 + 2\'-0" platform</div>');
+    lg.insertAdjacentHTML('beforeend', '<div class="lg"><i style="background:' + FILLER_COLOR + '"></i>Filler block (timber)</div><div class="lg"><i style="background:' + BIAS_COLOR + '"></i>Bias-cut corner I (Framax S)</div><div class="lg"><i style="background:' + IC_COLOR + '"></i>Inside corner</div><div class="lg"><i style="background:' + OC_COLOR + '"></i>Outside corner</div><div class="lg"><i style="background:#ff8a3d;height:3px"></i>Strut (S), shoe at the end</div><div class="lg"><i style="background:#ce93d8;height:3px"></i>Pipe brace (P)</div><div class="lg"><i style="background:#8bc34a"></i>Walkway bracket 60 + 2\'-0" platform</div>');
     // selection
     var w = U.sel && wallById(U.sel);
+    // a wall not shown in this tab (a closed core's piece on Formwork, or its box on Structure) has no card here
+    var rw = w && VR().walls.filter(function (x) { return x.id === w.id; })[0];
+    if (!rw) w = null;
     $('card-sel').classList.toggle('hidden', !w);
     renderColumnCard();
     if (w) {
-      var rw = r.walls.filter(function (x) { return x.id === w.id; })[0];
       var ae = document.activeElement;
       if (ae !== $('sel-len')) $('sel-len').value = fmt(rw.L);
       if (ae !== $('sel-t')) $('sel-t').value = fmt(w.t).replace('"', '');
       if (ae !== $('sel-h')) $('sel-h').value = fmt(w.h);
       $('card-sel').querySelector('.card-hdr').textContent = 'SELECTED WALL · ' + w.id;
       if (ae !== $('sel-formed')) $('sel-formed').value = w.formed || 'both';
+      var grp = groupOf(w.id);
+      var single = grp && grp.ids.length === 1 && columnLike(w), alike = isolatedColumnWalls().length;
+      $('sel-tocol').classList.toggle('hidden', !single);
+      var core = coreOf(w.id);
+      var boxed = !!core || (grp && grp.walls.length === 4 && grp.walls.every(function (x) { return x.coreBox; }));
+      $('sel-reopen').classList.toggle('hidden', !core);
+      if (core) $('sel-group').textContent = (isFW() ? 'Box wall of a closed core' : 'Part of a closed core: formed as a box (see the Formwork tab)');
+      $('sel-closecore').classList.toggle('hidden', !grp || !!boxed);
+      $('sel-closeall').classList.toggle('hidden', !grp || !!boxed);
+      $('sel-tocol-all').classList.toggle('hidden', !single || alike < 2);
+      $('sel-tocol-all').textContent = '▣ Convert all ' + alike + ' short single walls to columns';
+      if (grp && ae !== $('sel-cat')) {
+        $('sel-cat').value = grp.cat || 'auto';
+        $('sel-cat').options[0].textContent = 'Auto: ' + (grp.auto === 'core' ? 'core' : 'shearwall');
+        $('sel-group').textContent = grp.name + ' · walls ' + grp.ids.join(', ');
+      }
       renderWallExtras(w, rw);
       $('sel-info').innerHTML = rw.stack ? ('Panel stack: ' + stackLabel(rw) + (rw.bracing ? (rw.bracing.single ? '<br>Bracing: ' + rw.bracing.count + ' × ' + rw.bracing.label : '<br>Bracing (A005): ' + rw.bracing.count + ' × ' + rw.bracing.label.split(' + ')[0] + ' @ ' + fmt(rw.bracing.influence) + ' max o/c') + (rw.bracing.pipes ? ', ' + rw.bracing.pipes + ' × pipe brace 22\'-40\' @ ' + fmt(rw.bracing.pipeInfluence) : '') : '') + (rw.walkway ? '<br>Walkway (A004): bracket 60 @ ' + fmt(rw.walkway.spacing) + ' o/c, ' + rw.walkway.faces.reduce(function (a, f) { return a + f.pos.length; }, 0) + ' brackets' : '') + (rw.gangs ? '<br>Crane gangs (A022): ' + rw.gangs.count + ' gangs, max ' + fmt(rw.gangs.maxW) + ' wide' : '') + '<br>Ties: ' + rw.ties + (rw.bulkheads && rw.bulkheads.length ? '<br>Bulkheads: ' + rw.bulkheads.length + ' × lumber + ' + (rw.bulkheads[0].method === 'walings' ? 'universal walings' : 'stop-end waler ties') : '')) : '';
       if (rw.overlaps && rw.overlaps.length) $('sel-info').insertAdjacentHTML('beforeend', '<br>Overlap ends (A018): ' + rw.overlaps.length + ', ' + rw.overlaps[0].rows.map(function (r) { return r.ties; }).reduce(function (x, y) { return x + y; }, 0) + ' extra ties each, water seal by others');
@@ -563,7 +722,7 @@
     var ends = $('sel-ends');
     var ae = document.activeElement;
     if (ends.contains(ae) || $('sel-pils').contains(ae)) return; // don't rebuild while typing
-    var wr = U.result.walls.filter(function (x) { return x.id === w.id; })[0];
+    var wr = VR().walls.filter(function (x) { return x.id === w.id; })[0];
     var freeEnds = [0, 1].filter(function (k) { return (wr.bulkheads || []).concat(wr.overlaps || []).some(function (x) { return x.end === k; }); });
     var mode = w.endMode || ['bulk', 'bulk'];
     ends.innerHTML = (w.formed && w.formed !== 'both') || !freeEnds.length ? '' : '<div class="pil-hdr">OPEN ENDS</div>' + freeEnds.map(function (k) {
@@ -607,7 +766,7 @@
     var c = U.sel && colById(U.sel);
     $('card-col').classList.toggle('hidden', !c);
     if (!c) return;
-    var rc = U.result.columns.filter(function (x) { return x.id === c.id; })[0];
+    var rc = VR().columns.filter(function (x) { return x.id === c.id; })[0];
     var ae = document.activeElement;
     $('card-col').querySelector('.card-hdr').textContent = 'SELECTED COLUMN · ' + c.id;
     if (ae !== $('col-a')) $('col-a').value = fmt(c.a).replace('"', '');
@@ -656,9 +815,9 @@
   // ---------- elevation ----------
   function renderElev() {
     var box = $('elev');
-    var rc = U.tab === 'formwork' && U.sel && U.result.columns.filter(function (x) { return x.id === U.sel; })[0];
+    var rc = isFW() && U.sel && U.result.columns.filter(function (x) { return x.id === U.sel; })[0];
     if (rc) { renderColElev(rc); return; }
-    var rw = U.tab === 'formwork' && U.sel && U.result.walls.filter(function (x) { return x.id === U.sel; })[0];
+    var rw = isFW() && U.sel && U.result.walls.filter(function (x) { return x.id === U.sel; })[0];
     if (!rw || !rw.stack) { box.classList.add('hidden'); return; }
     box.classList.remove('hidden');
     var es = $('elev-svg'); es.innerHTML = '';
@@ -691,14 +850,14 @@
         f.rows[row].forEach(function (it) {
           if (it.type === 'gap' || it.type === 'oc' || it.type === 'bulk' || !(it.w > 0)) return;
           var x0 = left + it.x * sc, wpx = it.w * sc;
-          var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'hpanel' ? WIDTH_COLORS[it.b] : it.type === 'filler' ? FILLER_COLOR : it.type === 'pil' ? PIL_COLOR : IC_COLOR;
+          var col = it.type === 'panel' ? WIDTH_COLORS[it.w] : it.type === 'hpanel' ? WIDTH_COLORS[it.b] : it.kind === 'bias' ? BIAS_COLOR : it.type === 'filler' ? FILLER_COLOR : it.type === 'pil' ? PIL_COLOR : IC_COLOR;
           // upright pieces inside a band are 3' panels; corners in a band are 3' corners
           var ph = band && it.type !== 'hpanel' && it.type !== 'filler' ? Math.max(hh, 36) : hh;
           if (band && it.type === 'filler' && it.cont) { el('rect', { x: x0, y: y0, width: Math.max(wpx, 1), height: hh * sc + 1, fill: col, stroke: 'none' }, es); return; }
           el('rect', { x: x0, y: y - ph * sc, width: Math.max(wpx, 1), height: ph * sc, fill: col, stroke: '#0a1020', 'stroke-width': 1 }, es);
           if (it.type === 'hpanel') el('line', { x1: x0 + 4, y1: (y + y0) / 2 + 7, x2: x0 + wpx - 4, y2: (y + y0) / 2 + 7, stroke: 'rgba(10,16,32,.45)', 'stroke-width': 1 }, es);
           if (wpx > 22 && hh * sc > 9) {
-            var lab = it.type === 'panel' ? fmt(it.w) : it.type === 'hpanel' ? fmt(it.b) + ' x ' + fmt(it.w) + ' ↔' : it.type === 'ic' ? (it.kind === 'hi' ? 'HI' : 'IC') : it.type === 'pil' ? 'PIL' : fmt(it.w);
+            var lab = it.type === 'panel' ? fmt(it.w) : it.type === 'hpanel' ? fmt(it.b) + ' x ' + fmt(it.w) + ' ↔' : it.type === 'ic' ? (it.kind === 'hi' ? 'HI' : it.kind === 'bias' ? 'BC' : 'IC') : it.type === 'pil' ? 'PIL' : fmt(it.w);
             if (it.type === 'hpanel' && wpx < 70) lab = fmt(it.w) + ' ↔';
             txt(es, x0 + wpx / 2, (y + y0) / 2, lab, { fill: '#0a1020', 'font-size': hh * sc < 14 ? 8 : 10, 'font-weight': 700 });
           }
@@ -848,43 +1007,119 @@
 
   // ---------- material ----------
   function bomGroups(rows) {
-    var groups = [['Panels (A003)', /^panel_/], ['Corners and T-walls (A011, A014, A015)', /^(ic|oc|hi|ha)_/], ['Filler blocks, job-built by others (A008)', /^fb_/], ['Connectors and walings (A007, A010)', /^(wedge|clamp|adjclamp|clip|waling|fxwaling|ws10|fixbolt)/], ['Bulkheads and overlaps (A016, A017, A018)', /^(stopend|lb_|seal)/], ['Pilasters and columns (A013, A020)', /^(pil_|upanel_|triledge)/],
+    var groups = [['Panels (A003)', /^panel_/], ['Corners and T-walls (A011, A014, A015)', /^(ic|oc|hi|ha)_/], ['Bias-cut corners I and shaft accessories (A021)', /^bc_/], ['Filler blocks, job-built by others (A008)', /^fb_/], ['Connectors and walings (A007, A010)', /^(wedge|clamp|adjclamp|clip|waling|fxwaling|ws10|fixbolt)/], ['Bulkheads and overlaps (A016, A017, A018)', /^(stopend|lb_|seal)/], ['Pilasters and columns (A013, A020)', /^(pil_|upanel_|triledge)/],
       ['Form ties (A007)', /^(tt|superplate)/], ['Plumbing accessories (A005, A006)', /^(adjstrut|strut|propshoe|pipe|speed|bracinghead|bracingclip|anchor|coil)/],
       ['Working platform (A004)', /^(bracket60|handrailclamp|wk_)/], ['Crane handling (A022)', /^(liftinghook|chain4)/]];
-    return groups.map(function (g) { return { name: g[0], rows: rows.filter(function (r) { return g[1].test(r.key); }) }; }).filter(function (g) { return g.rows.length; });
+    var out = groups.map(function (g) { return { name: g[0], rows: rows.filter(function (r) { return g[1].test(r.key); }) }; });
+    // anything not in a group above still shows, never silently dropped
+    out.push({ name: 'Other items', rows: rows.filter(function (r) { return !groups.some(function (g) { return g[1].test(r.key); }); }) });
+    return out.filter(function (g) { return g.rows.length; });
+  }
+  // material sections: cores, shearwalls, columns (or each structure separately, or the project total)
+  // columns with the same size, height, forming method and chamfer share one set of formwork
+  function columnTypes() {
+    var types = [], map = {};
+    freeCols().forEach(function (c) {
+      var form = c.form && c.form !== 'auto' ? c.form : (S.settings.colForm || 'oc');
+      var d = [c.a, c.b].sort(function (x, y) { return x - y; });
+      var key = [d[0], d[1], c.h, form, !!c.chamfer].join('|');
+      if (!map[key]) { map[key] = { name: 'CT' + (types.length + 1), rep: c, cols: [] }; types.push(map[key]); }
+      map[key].cols.push(c);
+    });
+    return types;
+  }
+  function matSections() {
+    var FW = formWalls(), mode = U.matView || 'cat', out = [], groups = U.groups || E.groupWalls(FW), cols = freeCols();
+    var wallsOf = function (gs) { var ids = {}; gs.forEach(function (g) { g.ids.forEach(function (id) { ids[id] = 1; }); }); return FW.filter(function (w) { return ids[w.id]; }); };
+    var sec = function (name, note, walls, columns) {
+      if (!walls.length && !columns.length) return;
+      var r = E.compute(walls, S.settings, columns);
+      out.push({ name: name, note: note, r: r, rows: E.bomRows(r.bom) });
+    };
+    var reuse = U.colReuse !== false, types = columnTypes();
+    var colSet = reuse ? types.map(function (t) { return t.rep; }) : cols;
+    var colNote = reuse ? 'one set per column type: ' + types.map(function (t) { return t.name + ' ' + fmt(t.rep.a) + ' x ' + fmt(t.rep.b) + ' x ' + fmt(t.rep.h) + ' (' + t.cols.length + ' col.)'; }).join(' · ')
+      : cols.map(function (c) { return c.id + ' ' + fmt(c.a) + ' x ' + fmt(c.b); }).join(' · ');
+    if (mode === 'total') {
+      var rt = reuse && cols.length ? E.compute(FW, S.settings, colSet) : U.result;
+      out.push({ name: 'Project total', note: reuse && cols.length ? 'columns: ' + colNote : '', r: rt, rows: E.bomRows(rt.bom) }); return out;
+    }
+    var cores = groups.filter(function (g) { return g.kind === 'core'; }), shears = groups.filter(function (g) { return g.kind === 'shear'; });
+    if (mode === 'each') {
+      cores.concat(shears).forEach(function (g) { sec(g.name, 'walls ' + g.ids.join(', '), wallsOf([g]), []); });
+    } else {
+      sec('Cores', cores.map(function (g) { return g.name + ' (' + g.ids.join(', ') + ')'; }).join(' · '), wallsOf(cores), []);
+      sec('Shearwalls', shears.map(function (g) { return g.name + ' (' + g.ids.join(', ') + ')'; }).join(' · '), wallsOf(shears), []);
+    }
+    // one section per column size (column type): one set of formwork reused on all columns of the type,
+    // or a set for every column when reuse is off
+    types.forEach(function (t) {
+      var r0 = t.rep, n = t.cols.length;
+      sec('Columns ' + t.name + ': ' + fmt(r0.a) + ' x ' + fmt(r0.b) + ' x ' + fmt(r0.h),
+        n + ' column' + (n > 1 ? 's' : '') + ' (' + t.cols.slice(0, 12).map(function (c) { return c.id; }).join(', ') + (n > 12 ? ', … ' + (n - 12) + ' more' : '') + ')' + (reuse && n > 1 ? ' · one set, reused on each' : ''),
+        [], reuse ? [r0] : t.cols);
+    });
+    return out;
   }
   function renderMaterial() {
-    var r = U.result, rows = E.bomRows(r.bom);
+    var r = U.result;
     var pc = C.PRESSURE_CLASSES.filter(function (p) { return p.psf === S.settings.pressure; })[0];
-    $('mat-sub').textContent = S.name + ' · ' + new Date().toLocaleDateString('en-US') + ' · concrete pressure ' + pc.psf + ' psf · wind ' + S.settings.wind + ' psf · ' + r.stats.walls + ' walls, ' + Math.round(r.stats.formArea).toLocaleString('en-US') + ' sq ft formwork';
+    $('mat-sub').textContent = S.name + ' · ' + new Date().toLocaleDateString('en-US') + ' · concrete pressure ' + pc.psf + ' psf · wind ' + S.settings.wind + ' psf · ' + r.stats.walls + ' walls, ' + (r.stats.columns || 0) + ' columns, ' + Math.round(r.stats.formArea).toLocaleString('en-US') + ' sq ft formwork';
+    $('mat-view').value = U.matView || 'cat';
+    $('mat-reuse').checked = U.colReuse !== false;
+    var types = columnTypes(), ct = $('col-table').querySelector('tbody');
+    $('col-sched').classList.toggle('hidden', !types.length);
+    ct.innerHTML = types.map(function (t) {
+      var rc = r.columns.filter(function (x) { return x.id === t.rep.id; })[0];
+      var how = !rc || !rc.method ? 'not covered (see warnings)' : rc.method === '29A' ? 'Panels + outside corners' : 'Universal panels';
+      return '<tr><td><b>' + t.name + '</b></td><td>' + fmt(t.rep.a) + ' x ' + fmt(t.rep.b) + '</td><td>' + fmt(t.rep.h) + '</td><td>' + how + (t.rep.chamfer ? ', chamfer' : '') + '</td><td class="r"><b>' + t.cols.length + '</b></td><td>' + t.cols.map(function (c) { return c.id; }).join(', ') + '</td></tr>';
+    }).join('') + (types.length ? '<tr class="sub"><td colspan="4">Total columns</td><td class="r">' + freeCols().length + '</td><td></td></tr>' : '');
     var tb = $('mat-table').querySelector('tbody'); tb.innerHTML = '';
-    var total = 0;
-    bomGroups(rows).forEach(function (g) {
-      tb.insertAdjacentHTML('beforeend', '<tr class="grp"><td colspan="5">' + g.name + '</td></tr>');
-      g.rows.forEach(function (x) {
-        total += x.total;
-        tb.insertAdjacentHTML('beforeend', '<tr><td>' + x.qty + '</td><td>' + (x.art || '—') + '</td><td>' + esc(x.name) + '</td><td class="r">' + (x.lbs ? x.lbs.toFixed(2) : '—') + '</td><td class="r">' + (x.lbs ? Math.round(x.total).toLocaleString('en-US') : '—') + '</td></tr>');
+    var total = 0, secs = matSections();
+    secs.forEach(function (sc) {
+      var st = 0;
+      if (secs.length > 1 || sc.name !== 'Project total') tb.insertAdjacentHTML('beforeend', '<tr class="sec"><td colspan="5">' + esc(sc.name) + '<span>' + Math.round(sc.r.stats.formArea).toLocaleString('en-US') + ' sq ft' + (sc.note ? ' · ' + esc(sc.note) : '') + '</span></td></tr>');
+      bomGroups(sc.rows).forEach(function (g) {
+        tb.insertAdjacentHTML('beforeend', '<tr class="grp"><td colspan="5">' + g.name + '</td></tr>');
+        g.rows.forEach(function (x) {
+          st += x.total;
+          tb.insertAdjacentHTML('beforeend', '<tr><td>' + x.qty + '</td><td>' + (x.art || '—') + '</td><td>' + esc(x.name) + '</td><td class="r">' + (x.lbs ? x.lbs.toFixed(2) : '—') + '</td><td class="r">' + (x.lbs ? Math.round(x.total).toLocaleString('en-US') : '—') + '</td></tr>');
+        });
       });
+      if (secs.length > 1) tb.insertAdjacentHTML('beforeend', '<tr class="sub"><td colspan="4">' + esc(sc.name) + ' weight</td><td class="r">' + Math.round(st).toLocaleString('en-US') + ' lbs</td></tr>');
+      total += st;
     });
-    if (!rows.length) tb.innerHTML = '<tr><td colspan="5" class="muted">Draw walls in the Structure tab to get a material list.</td></tr>';
-    $('mat-table').querySelector('tfoot').innerHTML = '<tr><td colspan="4">Total weight</td><td class="r">' + Math.round(total).toLocaleString('en-US') + ' lbs</td></tr>';
+    if (!secs.length) tb.innerHTML = '<tr><td colspan="5" class="muted">Draw walls in the Structure tab to get a material list.</td></tr>';
+    $('mat-table').querySelector('tfoot').innerHTML = '<tr><td colspan="4">Total weight' + (secs.length > 1 ? ' (all sections)' : '') + '</td><td class="r">' + Math.round(total).toLocaleString('en-US') + ' lbs</td></tr>';
     var wb = $('wall-table').querySelector('tbody'); wb.innerHTML = '';
     r.walls.forEach(function (w) {
       var f = function (face) { return face ? fmt(face.len) + ' · ' + face.items.filter(function (i) { return i.type === 'panel'; }).length + ' panels' : ''; };
-      wb.insertAdjacentHTML('beforeend', '<tr><td>' + w.id + '</td><td>' + fmt(w.L) + '</td><td>' + fmt(w.t) + '</td><td>' + fmt(w.h) + '</td><td>' + (w.stack ? stackLabel(w) : '—') +
+      var g = groupOf(w.id);
+      wb.insertAdjacentHTML('beforeend', '<tr><td>' + w.id + '</td><td>' + (g ? g.name : '') + '</td><td>' + fmt(w.L) + '</td><td>' + fmt(w.t) + '</td><td>' + fmt(w.h) + '</td><td>' + (w.stack ? stackLabel(w) : '—') +
         '</td><td>' + f(w.faces[0]) + '</td><td>' + f(w.faces[1]) + '</td><td>' + (w.ties || 0) + '</td><td>' + (w.bracing ? w.bracing.count + ' × ' + w.bracing.label : '') + '</td></tr>');
     });
   }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function csvExport() {
-    var r = U.result, rows = E.bomRows(r.bom);
     var q = function (s) { return '"' + String(s).replace(/"/g, '""') + '"'; };
-    var lines = [[q('Frami S Xlife material list'), q(S.name)].join(','), [q('Concrete pressure'), q(S.settings.pressure + ' psf'), q('Wind'), q(S.settings.wind + ' psf')].join(','), '',
-      ['Qty', 'Article #', 'Description', 'Unit weight [lbs]', 'Total weight [lbs]'].map(q).join(',')];
-    var tot = 0;
-    rows.forEach(function (x) { tot += x.total; lines.push([x.qty, q(x.art), q(x.name), x.lbs.toFixed(2), x.total.toFixed(1)].join(',')); });
-    lines.push(['', '', q('Total'), '', tot.toFixed(1)].join(','));
-    download((S.name || 'project').replace(/[^\w\- ]+/g, '') + ' - material list.csv', '﻿' + lines.join('\r\n'), 'text/csv');
+    var lines = [[q('Frami S Xlife material list'), q(S.name)].join(','), [q('Concrete pressure'), q(S.settings.pressure + ' psf'), q('Wind'), q(S.settings.wind + ' psf')].join(','), ''];
+    var tot = 0, secs = matSections();
+    secs.forEach(function (sc) {
+      var st = 0;
+      lines.push([q(sc.name), q(sc.note || '')].join(','));
+      lines.push(['Qty', 'Article #', 'Description', 'Unit weight [lbs]', 'Total weight [lbs]'].map(q).join(','));
+      sc.rows.forEach(function (x) { st += x.total; lines.push([x.qty, q(x.art), q(x.name), x.lbs.toFixed(2), x.total.toFixed(1)].join(',')); });
+      lines.push(['', '', q(sc.name + ' total'), '', st.toFixed(1)].join(','), '');
+      tot += st;
+    });
+    if (secs.length > 1) lines.push(['', '', q('Total, all sections'), '', tot.toFixed(1)].join(','));
+    var types = columnTypes();
+    if (types.length) {
+      lines.push('', q('Column schedule'), ['Type', 'Size', 'Pour height', 'Count', 'Columns'].map(q).join(','));
+      types.forEach(function (t) { lines.push([q(t.name), q(fmt(t.rep.a) + ' x ' + fmt(t.rep.b)), q(fmt(t.rep.h)), t.cols.length, q(t.cols.map(function (c) { return c.id; }).join(', '))].join(',')); });
+      lines.push([q('Total columns'), '', '', freeCols().length, ''].join(','));
+    }
+    download((S.name || 'project').replace(/[^\w\- ]+/g, '') + ' - material list.csv', '\ufeff' + lines.join('\r\n'), 'text/csv');
   }
   function download(name, content, type) {
     var a = document.createElement('a');
@@ -1030,6 +1265,7 @@
     var grey = function (f, lo) { var mx = Math.max(f.rgb[0], f.rgb[1], f.rgb[2]), mn = Math.min(f.rgb[0], f.rgb[1], f.rgb[2]); return mx - mn <= 16 && mx >= lo && mx <= 240; };
     P.fills = fills.filter(function (f) { return grey(f, 110); });
     P.colFills = fills.filter(function (f) { return grey(f, 70); });
+    P.allFills = fills;
     return out;
   }
 
@@ -1068,7 +1304,7 @@
   }
   function renderPdf() {
     gPdf.innerHTML = '';
-    if (!P.doc || !P.img || !P.show) return;
+    if (!P.doc || !P.img || !P.show || U.tab === 'concrete' || U.tab === 'formplan') return;
     var k = pdfK(), tl = W2S({ x: 0, y: P.vh * k });
     el('image', { href: P.img, x: tl.x, y: tl.y, width: P.vw * k * U.view.s, height: P.vh * k * U.view.s, preserveAspectRatio: 'none',
       style: 'filter:invert(1) hue-rotate(180deg);opacity:' + P.op, 'pointer-events': 'none' }, gPdf);
@@ -1119,6 +1355,57 @@
       found = window.FramiDetect.detectFilledWalls(polys, { tMin: tMin, tMax: tMax });
       // a short "wall" that is really one of the columns: keep it as a column
       var inCol = function (c, x, y) { return Math.abs(x - c.x) <= c.a / 2 + 1 && Math.abs(y - c.y) <= c.b / 2 + 1; };
+      // ...unless the piece touches another wall: then it is part of that wall (a thickened wall end,
+      // a return at a core corner), not a separate column
+      var touches = function (c, w) {
+        var mx = (w.x1 + w.x2) / 2, my = (w.y1 + w.y2) / 2;
+        if (inCol(c, mx, my)) return false;
+        var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); if (L < 1) return false;
+        var ux = (w.x2 - w.x1) / L, uy = (w.y2 - w.y1) / L, g = 2;
+        if (Math.abs(ux) < 0.02 || Math.abs(uy) < 0.02) {
+          // straight along an axis: the column (2" bigger all round) overlaps the wall's rectangle
+          var hz = Math.abs(uy) < 0.02, h2 = w.t / 2;
+          var wx0 = hz ? Math.min(w.x1, w.x2) : w.x1 - h2, wx1 = hz ? Math.max(w.x1, w.x2) : w.x1 + h2;
+          var wy0 = hz ? w.y1 - h2 : Math.min(w.y1, w.y2), wy1 = hz ? w.y1 + h2 : Math.max(w.y1, w.y2);
+          return c.x - c.a / 2 - g < wx1 && c.x + c.a / 2 + g > wx0 && c.y - c.b / 2 - g < wy1 && c.y + c.b / 2 + g > wy0;
+        }
+        return [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]].some(function (k) {
+          var x = c.x + k[0] * (c.a / 2 + g), y = c.y + k[1] * (c.b / 2 + g);
+          var s = (x - w.x1) * ux + (y - w.y1) * uy, d = Math.abs((x - w.x1) * -uy + (y - w.y1) * ux);
+          return s > -g && s < L + g && d < w.t / 2 + g;
+        });
+      };
+      var asWall = [];
+      // the rectangle at the end of a wall is its return: the wall runs on to the middle of the rectangle and
+      // the return runs from the wall's centre line to the far side of the rectangle, so the two meet as an
+      // L corner and the concrete at the corner is covered
+      var returnPiece = function (c, w) {
+        var hzW = Math.abs(w.y2 - w.y1) < 0.02 * Math.hypot(w.x2 - w.x1, w.y2 - w.y1), vtW = Math.abs(w.x2 - w.x1) < 0.02 * Math.hypot(w.x2 - w.x1, w.y2 - w.y1);
+        var cx0 = c.x - c.a / 2, cx1 = c.x + c.a / 2, cy0 = c.y - c.b / 2, cy1 = c.y + c.b / 2;
+        if (hzW && (c.x > Math.max(w.x1, w.x2) - c.a / 2 - 2 || c.x < Math.min(w.x1, w.x2) + c.a / 2 + 2)) {
+          var endR = Math.abs(c.x - Math.max(w.x1, w.x2)) < Math.abs(c.x - Math.min(w.x1, w.x2));
+          if (endR) { if (w.x1 > w.x2) w.x1 = c.x; else w.x2 = c.x; } else { if (w.x1 < w.x2) w.x1 = c.x; else w.x2 = c.x; }
+          var far = Math.abs(cy0 - w.y1) > Math.abs(cy1 - w.y1) ? cy0 : cy1;
+          if (Math.abs(far - w.y1) > w.t / 2 + 1) return { x1: c.x, y1: w.y1, x2: c.x, y2: far, t: c.a, partOfWall: true };
+        } else if (vtW && (c.y > Math.max(w.y1, w.y2) - c.b / 2 - 2 || c.y < Math.min(w.y1, w.y2) + c.b / 2 + 2)) {
+          var endT = Math.abs(c.y - Math.max(w.y1, w.y2)) < Math.abs(c.y - Math.min(w.y1, w.y2));
+          if (endT) { if (w.y1 > w.y2) w.y1 = c.y; else w.y2 = c.y; } else { if (w.y1 < w.y2) w.y1 = c.y; else w.y2 = c.y; }
+          var farX = Math.abs(cx0 - w.x1) > Math.abs(cx1 - w.x1) ? cx0 : cx1;
+          if (Math.abs(farX - w.x1) > w.t / 2 + 1) return { x1: w.x1, y1: c.y, x2: farX, y2: c.y, t: c.b, partOfWall: true };
+        }
+        var hz = c.a >= c.b, L2 = Math.max(c.a, c.b) / 2;
+        return hz ? { x1: c.x - L2, y1: c.y, x2: c.x + L2, y2: c.y, t: c.b, partOfWall: true } : { x1: c.x, y1: c.y - L2, x2: c.x, y2: c.y + L2, t: c.a, partOfWall: true };
+      };
+      cols = cols.filter(function (c) {
+        var own = found.filter(function (f) { return inCol(c, (f.x1 + f.x2) / 2, (f.y1 + f.y2) / 2); });
+        var host = found.filter(function (w) { return own.indexOf(w) < 0 && touches(c, w); })[0];
+        if (!host) return true;
+        // part of a wall: a wall piece made from the rectangle replaces any piece found there
+        own.forEach(function (f) { f.drop = true; });
+        asWall.push(returnPiece(c, host));
+        return false;
+      });
+      found = found.filter(function (f) { return !f.drop; }).concat(asWall.filter(Boolean));
       found = found.filter(function (f) { var mx = (f.x1 + f.x2) / 2, my = (f.y1 + f.y2) / 2; return !cols.some(function (c) { return inCol(c, mx, my); }); });
       // drop columns already in the plan or lying inside a wall
       var inWall = function (c, w) {
@@ -1138,16 +1425,33 @@
         return (Math.hypot(w.x1 - f.x1, w.y1 - f.y1) < 1 && Math.hypot(w.x2 - f.x2, w.y2 - f.y2) < 1) || (Math.hypot(w.x1 - f.x2, w.y1 - f.y2) < 1 && Math.hypot(w.x2 - f.x1, w.y2 - f.y1) < 1);
       });
     });
+    // a short wall piece standing on its own (no wall touching it) is a column, not a shearwall
+    if (fresh.length) {
+      var tmp = fresh.map(function (f, i) { return { id: '_f' + i, x1: f.x1, y1: f.y1, x2: f.x2, y2: f.y2, t: f.t, h: h }; });
+      var single = {};
+      E.groupWalls(S.walls.concat(tmp)).forEach(function (g) { if (g.ids.length === 1) single[g.ids[0]] = 1; });
+      fresh = fresh.filter(function (f, i) {
+        if (f.partOfWall || !single['_f' + i] || !columnLike(tmp[i])) return true;
+        var c = wallAsColumn(tmp[i]);
+        if (!(S.columns || []).some(function (o) { return Math.hypot(o.x - c.x, o.y - c.y) < 3; })) cols.push(c);
+        return false;
+      });
+    }
     if (!fresh.length && !cols.length) { pdfStatus(found.length ? 'No new walls: all detected walls are already in the plan.' : 'No walls found' + (useFill ? ' in the grey-filled areas' : '') + '. Check the scale and the thickness range.', !found.length); return; }
     pushUndo();
-    fresh.forEach(function (f) { newWall({ x: f.x1, y: f.y1 }, { x: f.x2, y: f.y2 }, f.t, h); });
+    // detected sizes go to whole inches (1/2" and under rounds down, over 1/2" rounds up)
+    var RI = C.roundIn;
+    fresh.forEach(function (f) { newWall({ x: RI(f.x1), y: RI(f.y1) }, { x: RI(f.x2), y: RI(f.y2) }, RI(f.t), h); });
+    cols.forEach(function (c) { c.x = RI(c.x); c.y = RI(c.y); c.a = RI(c.a); c.b = RI(c.b); });
     if (cols.length && !S.columns) S.columns = [];
     cols.forEach(function (c) { S.columns.push({ id: 'C' + (S.nextId++), x: c.x, y: c.y, a: c.a, b: c.b, h: h, chamfer: false }); });
+    var boxes = $('pdf-cores').checked ? closeCores(coreSeeds(), true) : 0;
     changed();
     var parts = [];
     if (fresh.length) parts.push(fresh.length + ' wall' + (fresh.length > 1 ? 's' : ''));
     if (cols.length) parts.push(cols.length + ' column' + (cols.length > 1 ? 's' : ''));
-    pdfStatus(parts.join(' and ') + ' added' + (useFill ? ' from the grey-filled concrete' : ' from line pairs') + '. Review them: Select one to edit or delete it, Undo removes them all.');
+    if (boxes) parts.push(boxes + ' core' + (boxes > 1 ? 's' : '') + ' closed as box' + (boxes > 1 ? 'es' : ''));
+    pdfStatus(parts.join(', ') + ' added' + (useFill ? ' from the grey-filled concrete' : ' from line pairs') + '. Review them: Select one to edit or delete it, Undo removes them all.');
   }
   function removePdf() {
     if (P.img) URL.revokeObjectURL(P.img);
@@ -1203,12 +1507,12 @@
     U.tab = t;
     document.querySelectorAll('#tabs [data-tab]').forEach(function (b) { b.classList.toggle('act', b.dataset.tab === t); });
     $('tools-structure').classList.toggle('hidden', t !== 'structure');
-    $('tools-formwork').classList.toggle('hidden', t !== 'formwork');
+    $('tools-formwork').classList.toggle('hidden', t !== 'formwork' && t !== 'formplan');
     $('view-plan').classList.toggle('hidden', t === 'material' || t === 'sheets');
     $('view-material').classList.toggle('hidden', t !== 'material');
     $('view-sheets').classList.toggle('hidden', t !== 'sheets');
     if (t === 'sheets') renderSheets();
-    $('card-legend').classList.toggle('hidden', t === 'structure');
+    $('card-legend').classList.toggle('hidden', t === 'structure' || t === 'concrete');
     endChain(); U.rectFirst = null;
     updatePanels();
     setTimeout(renderAll, 0);
@@ -1235,30 +1539,203 @@
     $('wall-start').classList.toggle('hidden', drawing);
     $('wall-len').classList.toggle('hidden', !drawing);
   }
+  // a wall short enough to be a column: up to 5'-0" long and no longer than 2.5 x its thickness
+  function columnLike(w) { var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); return L <= 60 + 1e-6 && L <= 2.5 * w.t + 1e-6; }
+  function wallAsColumn(w) {
+    var L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1), horiz = Math.abs(w.x2 - w.x1) >= Math.abs(w.y2 - w.y1);
+    var r = function (v) { return Math.round(v * 2) / 2; };
+    return { x: (w.x1 + w.x2) / 2, y: (w.y1 + w.y2) / 2, a: r(horiz ? L : w.t), b: r(horiz ? w.t : L) };
+  }
+  function isolatedColumnWalls() {
+    return (U.groups || E.groupWalls(S.walls)).filter(function (g) { return g.ids.length === 1 && columnLike(g.walls[0]); }).map(function (g) { return g.walls[0]; });
+  }
+  function convertToColumns(ws) {
+    if (!ws.length) return;
+    pushUndo();
+    if (!S.columns) S.columns = [];
+    var ids = {};
+    ws.forEach(function (w) {
+      var c = wallAsColumn(w);
+      S.columns.push({ id: 'C' + (S.nextId++), x: c.x, y: c.y, a: c.a, b: c.b, h: w.h, chamfer: false });
+      ids[w.id] = 1;
+    });
+    S.walls = S.walls.filter(function (w) { return !ids[w.id]; });
+    U.sel = null;
+    changed();
+    flash(ws.length + ' wall' + (ws.length > 1 ? 's' : '') + ' converted to column' + (ws.length > 1 ? 's' : ''));
+  }
+  // ---------- cores as closed boxes ----------
+  // A core is formed as a box: the outside and the inside run all the way round, across door openings
+  // and gaps (openings are blocked out by others). Walls and column stubs inside the core's outline are
+  // replaced by four walls; each side keeps the thickness of the wall drawn on it.
+  function pieceBox(o) {
+    if (o.a != null) return { x0: o.x - o.a / 2, x1: o.x + o.a / 2, y0: o.y - o.b / 2, y1: o.y + o.b / 2, col: o };
+    var L = Math.hypot(o.x2 - o.x1, o.y2 - o.y1), nx = -(o.y2 - o.y1) / L * o.t / 2, ny = (o.x2 - o.x1) / L * o.t / 2;
+    var xs = [o.x1 + nx, o.x1 - nx, o.x2 + nx, o.x2 - nx], ys = [o.y1 + ny, o.y1 - ny, o.y2 + ny, o.y2 - ny];
+    return { x0: Math.min.apply(null, xs), x1: Math.max.apply(null, xs), y0: Math.min.apply(null, ys), y1: Math.max.apply(null, ys), wall: o, horiz: Math.abs(o.x2 - o.x1) >= Math.abs(o.y2 - o.y1) };
+  }
+  function straightWall(w) { var dx = Math.abs(w.x2 - w.x1), dy = Math.abs(w.y2 - w.y1); return Math.min(dx, dy) <= 0.04 * Math.max(dx, dy); }
+  function coreBox(g, seedCols) {
+    var straight = straightWall;
+    if (!g.walls.every(straight)) return null;
+    var pieces = g.walls.map(pieceBox).concat((seedCols || []).map(pieceBox)), used = {};
+    g.walls.forEach(function (w) { used[w.id] = 1; });
+    (seedCols || []).forEach(function (c) { used[c.id] = 1; });
+    var bb = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+    var grow = function (b) { bb.x0 = Math.min(bb.x0, b.x0); bb.x1 = Math.max(bb.x1, b.x1); bb.y0 = Math.min(bb.y0, b.y0); bb.y1 = Math.max(bb.y1, b.y1); };
+    pieces.forEach(grow);
+    // take in the other walls and column stubs that lie inside or overlap the outline (2" tolerance)
+    var others = freeWalls().filter(function (w) { return !used[w.id] && !w.coreBox && straight(w); }).map(pieceBox).concat(freeCols().filter(function (c) { return !used[c.id]; }).map(pieceBox));
+    for (var again = true; again;) {
+      again = false;
+      others.forEach(function (b) {
+        if (b.taken) return;
+        // overlapping the outline, or in line with it across a gap of up to 18" (a stub past a door opening)
+        var ox = Math.min(b.x1, bb.x1) - Math.max(b.x0, bb.x0), oy = Math.min(b.y1, bb.y1) - Math.max(b.y0, bb.y0);
+        var bw = b.x1 - b.x0, bh = b.y1 - b.y0, along = function (vert) { return b.wall ? (vert ? !b.horiz : b.horiz) : true; };
+        // across a gap: a stub or wall continuing a side, or a wall capping the open end
+        var capY = b.wall && b.horiz && bw >= 0.6 * (bb.x1 - bb.x0), capX = b.wall && !b.horiz && bh >= 0.6 * (bb.y1 - bb.y0);
+        var near = (ox > 1 && oy > 1) ||
+          (ox > 1 && oy > -18 && ((along(true) && (b.x0 - bb.x0 < 40 || bb.x1 - b.x1 < 40)) || capY)) ||
+          (oy > 1 && ox > -18 && ((along(false) && (b.y0 - bb.y0 < 40 || bb.y1 - b.y1 < 40)) || capX));
+        var edge = b.x0 - bb.x0 < 40 || bb.x1 - b.x1 < 40 || b.y0 - bb.y0 < 40 || bb.y1 - b.y1 < 40;
+        if (near && edge) { b.taken = true; pieces.push(b); grow(b); again = true; }
+      });
+    }
+    // thickness per side from the pieces that run along it
+    var side = function (name, wallsOnly) {
+      var ts = pieces.filter(function (b) {
+        var on = name === 'L' ? b.x0 - bb.x0 < 3 : name === 'R' ? bb.x1 - b.x1 < 3 : name === 'B' ? b.y0 - bb.y0 < 3 : bb.y1 - b.y1 < 3;
+        if (!on) return false;
+        var vert = name === 'L' || name === 'R', bw = b.x1 - b.x0, bh = b.y1 - b.y0;
+        if (b.wall) {
+          // a stub (no longer than 2.5 x its thickness) is not a wall that sets the side's thickness
+          var stub = Math.hypot(b.wall.x2 - b.wall.x1, b.wall.y2 - b.wall.y1) < 2.5 * b.wall.t;
+          return (vert ? !b.horiz : b.horiz) && !(wallsOnly && stub);
+        }
+        if (wallsOnly) return false;
+        return vert ? bh >= bw - 0.5 : bw >= bh - 0.5;
+      }).map(function (b) { return (name === 'L' || name === 'R') ? b.x1 - b.x0 : b.y1 - b.y0; });
+      return ts.length ? Math.max.apply(null, ts.map(function (t) { return Math.min(t, 36); })) : 0;
+    };
+    // a side counts when anything runs along it; its thickness comes from its walls. A side made only of
+    // stubs or columns (door jambs, pilasters) takes the typical thickness of the core's walls, so the
+    // four sides meet cleanly at the corners.
+    var K = ['L', 'R', 'B', 'T'];
+    var any = {}, t = {};
+    K.forEach(function (k) { any[k] = side(k) > 0; t[k] = side(k, true); });
+    var have = K.filter(function (k) { return any[k]; }).length;
+    if (have < 3) return null;
+    var wt = K.map(function (k) { return t[k]; }).filter(function (v) { return v > 0; }).sort(function (x, y) { return x - y; });
+    if (!wt.length) wt = K.map(function (k) { return side(k); }).filter(function (v) { return v > 0; }).sort(function (x, y) { return x - y; });
+    var typ = wt[Math.floor((wt.length - 1) / 2)];
+    K.forEach(function (k) { if (!(t[k] > 0)) t[k] = typ; });
+    var r = function (v) { return Math.round(v * 8) / 8; };
+    t = { L: r(t.L), R: r(t.R), B: r(t.B), T: r(t.T) };
+    if (bb.x1 - bb.x0 < t.L + t.R + 12 || bb.y1 - bb.y0 < t.B + t.T + 12) return null;
+    var h = 0;
+    pieces.forEach(function (b) { h = Math.max(h, (b.wall || b.col).h || 0); });
+    // the widest stretch of each side with nothing drawn on it (door openings, open sides)
+    var maxGap = 0;
+    K.forEach(function (k) {
+      var vert = k === 'L' || k === 'R', a0 = vert ? bb.y0 : bb.x0, a1 = vert ? bb.y1 : bb.x1;
+      var iv = pieces.filter(function (b) {
+        return k === 'L' ? b.x0 - bb.x0 < 3 : k === 'R' ? bb.x1 - b.x1 < 3 : k === 'B' ? b.y0 - bb.y0 < 3 : bb.y1 - b.y1 < 3;
+      }).map(function (b) { return vert ? [b.y0, b.y1] : [b.x0, b.x1]; }).sort(function (x, y) { return x[0] - y[0]; });
+      var cur = a0;
+      iv.forEach(function (v) { if (v[0] > cur) maxGap = Math.max(maxGap, v[0] - cur); cur = Math.max(cur, v[1]); });
+      maxGap = Math.max(maxGap, a1 - cur);
+    });
+    return { maxGap: maxGap, have: have, area: (bb.x1 - bb.x0) * (bb.y1 - bb.y0), bb: bb, t: t, h: h, walls: pieces.filter(function (b) { return b.wall; }).map(function (b) { return b.wall.id; }), cols: pieces.filter(function (b) { return b.col; }).map(function (b) { return b.col.id; }) };
+  }
+  // two parallel walls facing each other (similar length, overlapping, up to 30' apart) can be the long sides of a core
+  function coreSeeds() {
+    var gs = E.groupWalls(freeWalls()), seeds = gs.filter(function (g) { return g.kind === 'core'; });
+    var ws = freeWalls().filter(function (w) { return straightWall(w) && !w.coreBox; }).map(function (w) {
+      var hz = Math.abs(w.x2 - w.x1) >= Math.abs(w.y2 - w.y1);
+      return { w: w, hz: hz, s0: hz ? Math.min(w.x1, w.x2) : Math.min(w.y1, w.y2), s1: hz ? Math.max(w.x1, w.x2) : Math.max(w.y1, w.y2), o: hz ? w.y1 : w.x1 };
+    });
+    ws.forEach(function (a, i) {
+      ws.forEach(function (b, j) {
+        if (j <= i || a.hz !== b.hz) return;
+        var la = a.s1 - a.s0, lb = b.s1 - b.s0, ov = Math.min(a.s1, b.s1) - Math.max(a.s0, b.s0), gap = Math.abs(a.o - b.o);
+        if (la < 48 || lb < 48 || ov < 0.6 * Math.min(la, lb) || Math.min(la, lb) < 0.6 * Math.max(la, lb) || gap < 36 || gap > 360) return;
+        seeds.push({ seed: true, pair: true, ids: [a.w.id, b.w.id], walls: [a.w, b.w] });
+      });
+    });
+    return seeds;
+  }
+  function closeCoreInRect(p, q) {
+    var x0 = Math.min(p.x, q.x), x1 = Math.max(p.x, q.x), y0 = Math.min(p.y, q.y), y1 = Math.max(p.y, q.y);
+    var inR = function (b) { var cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2; return cx >= x0 && cx <= x1 && cy >= y0 && cy <= y1; };
+    var walls = freeWalls().filter(function (w) { return straightWall(w) && inR(pieceBox(w)); });
+    var cols = freeCols().filter(function (c) { return inR(pieceBox(c)); });
+    if (!walls.length) { flash('No walls inside that rectangle'); return; }
+    closeCores([{ seed: true, ids: walls.map(function (w) { return w.id; }), walls: walls, cols: cols }]);
+  }
+  function closeCores(seeds, quiet, mustInclude) {
+    var done = 0;
+    if (!quiet) pushUndo();
+    var live = function (w) { return freeWalls().indexOf(w) >= 0 && !w.coreBox; };
+    seeds = seeds.map(function (g0) {
+      return { walls: g0.walls ? g0.walls.slice() : [], cols: g0.cols || [], pair: !!g0.pair };
+    });
+    // best box first: walls on all 4 sides beats 3 sides, then the tighter box (so neighbouring cores never merge)
+    for (var guard = 0; guard < 200; guard++) {
+      var best = null;
+      seeds.forEach(function (sd) {
+        if (!sd.walls.length || !sd.walls.every(live)) return;
+        var cb = coreBox({ walls: sd.walls }, sd.cols.filter(function (c) { return freeCols().indexOf(c) >= 0; }));
+        if (cb && mustInclude && !cb.walls.some(function (id) { return mustInclude.indexOf(id) >= 0; })) return;
+        if (cb && (!best || cb.have > best.have || (cb.have === best.have && cb.area < best.area))) best = cb;
+      });
+      if (!best) break;
+      var cb = best, t = cb.t, RI = C.roundIn;
+      var b = { x0: RI(cb.bb.x0), y0: RI(cb.bb.y0), x1: RI(cb.bb.x1), y1: RI(cb.bb.y1) };
+      t = { L: RI(t.L), R: RI(t.R), B: RI(t.B), T: RI(t.T) };
+      // the drawn walls stay as they are (Structure tab); the box replaces them for forming
+      var core = { id: 'K' + (S.nextId++), absW: cb.walls.slice(), absC: cb.cols.slice(), walls: [] };
+      var xl = b.x0 + t.L / 2, xr = b.x1 - t.R / 2, yb = b.y0 + t.B / 2, yt = b.y1 - t.T / 2;
+      [[xl, yb, xr, yb, t.B], [xr, yb, xr, yt, t.R], [xr, yt, xl, yt, t.T], [xl, yt, xl, yb, t.L]].forEach(function (q) {
+        core.walls.push({ id: 'W' + (S.nextId++), x1: q[0], y1: q[1], x2: q[2], y2: q[3], t: q[4], h: cb.h, cat: 'core', coreBox: true });
+      });
+      if (!S.cores) S.cores = [];
+      S.cores.push(core);
+      done++;
+    }
+    if (!quiet) {
+      changed();
+      flash(done ? done + ' core' + (done > 1 ? 's' : '') + ' closed as box' + (done > 1 ? 'es' : '') + ': see the Formwork tab (formed inside and outside, across the openings)' : 'No core could be closed (needs walls on at least 3 sides of a rectangle)');
+    }
+    return done;
+  }
   function deleteSel() {
     if (!U.sel) return;
     pushUndo();
+    var k = (S.cores || []).filter(function (k) { return k.walls.some(function (w) { return w.id === U.sel; }); })[0];
+    if (k) S.cores = S.cores.filter(function (x) { return x !== k; }); // deleting a box wall reopens the core
     S.walls = S.walls.filter(function (w) { return w.id !== U.sel; });
     S.columns = (S.columns || []).filter(function (c) { return c.id !== U.sel; });
+    (S.cores || []).forEach(function (k) { k.absW = k.absW.filter(function (id) { return id !== U.sel; }); k.absC = k.absC.filter(function (id) { return id !== U.sel; }); });
     U.sel = null; changed();
   }
   function selectAt(sx, sy) {
     var p = S2W(sx, sy), best = null, bd = Infinity;
-    S.walls.forEach(function (w) {
+    viewWalls().forEach(function (w) {
       var a = { x: w.x1, y: w.y1 }, b = { x: w.x2, y: w.y2 };
       var L2 = Math.pow(dist(a, b), 2), t = Math.max(0, Math.min(1, ((p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)) / L2));
       var d = dist(p, { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) }) - w.t / 2;
       if (d < bd) { bd = d; best = w; }
     });
     // bulkheads sit just past the wall end: clicking one selects its wall
-    if (U.result) U.result.walls.forEach(function (rw) {
+    if (VR()) VR().walls.forEach(function (rw) {
       (rw.bulkheads || []).forEach(function (bk) {
         var c = { x: bk.p.x + bk.d.x * 3, y: bk.p.y + bk.d.y * 3 };
         var d = dist(p, c) - bk.w / 2;
         if (d < bd) { bd = d; best = wallById(rw.id); }
       });
     });
-    S.walls.forEach(function (w) {
+    viewWalls().forEach(function (w) {
       (w.pilasters || []).forEach(function (pl) {
         var F = wallFrame(w), side = pl.side === -1 ? -1 : 1;
         var c = { x: F.p1.x + F.d.x * pl.pos + F.n.x * side * (w.t / 2 + pl.d / 2), y: F.p1.y + F.d.y * pl.pos + F.n.y * side * (w.t / 2 + pl.d / 2) };
@@ -1266,7 +1743,7 @@
         if (d < bd) { bd = d; best = w; }
       });
     });
-    (S.columns || []).forEach(function (c) {
+    viewCols().forEach(function (c) {
       var d = Math.max(Math.abs(p.x - c.x) - c.a / 2, Math.abs(p.y - c.y) - c.b / 2) - 6;
       if (d < bd) { bd = d; best = c; }
     });
@@ -1392,6 +1869,29 @@
     onEnterBlur('sel-len', applyLength);
     onEnterBlur('sel-t', function () { applyProp('t', 'sel-t', 'in'); });
     onEnterBlur('sel-h', function () { applyProp('h', 'sel-h', 'ft'); });
+    $('sel-reopen').onclick = function () {
+      var k = coreOf(U.sel); if (!k) return; pushUndo();
+      S.cores = S.cores.filter(function (x) { return x !== k; });
+      if (!wallById(U.sel)) U.sel = null;
+      changed(); flash('Core reopened: its walls are formed as drawn');
+    };
+    $('sel-closecore').onclick = function () {
+      var g = groupOf(U.sel); if (!g) return;
+      // any seed whose box takes in the selected wall (the wall itself may be a short piece between openings)
+      closeCores([g].concat(coreSeeds()), false, g.ids.slice());
+    };
+    $('sel-closeall').onclick = function () { closeCores(coreSeeds()); };
+    $('set-corecorner').onchange = function () { pushUndo(); S.settings.coreCorner = this.value; changed(); };
+    $('sel-tocol').onclick = function () { var w = wallById(U.sel); if (w) convertToColumns([w]); };
+    $('sel-tocol-all').onclick = function () { convertToColumns(isolatedColumnWalls()); };
+    $('sel-cat').onchange = function () {
+      var g = groupOf(U.sel); if (!g) return; pushUndo();
+      var v = this.value === 'auto' ? undefined : this.value;
+      g.ids.forEach(function (id) { var w = wallById(id); if (w) { if (v) w.cat = v; else delete w.cat; } });
+      changed();
+    };
+    $('mat-view').onchange = function () { U.matView = this.value; renderMaterial(); };
+    $('mat-reuse').onchange = function () { U.colReuse = this.checked; renderMaterial(); };
     $('sel-formed').onchange = function () { var w = wallById(U.sel); if (!w) return; pushUndo(); w.formed = this.value === 'both' ? undefined : this.value; changed(); };
     onEnterBlur('col-a', function () { applyColProp('a', 'col-a', 'in'); });
     onEnterBlur('col-b', function () { applyColProp('b', 'col-b', 'in'); });
@@ -1431,6 +1931,11 @@
       if (U.tool === 'wall') { if (U.snapped) chainAdd({ x: U.snapped.x, y: U.snapped.y }); }
       else if (U.tool === 'column') { if (U.snapped) placeColumn({ x: U.snapped.x, y: U.snapped.y }); }
       else if (U.tool === 'pilaster') { placePilaster(U.cursor); }
+      else if (U.tool === 'core') {
+        if (!U.rectFirst) U.rectFirst = U.cursor;
+        else { closeCoreInRect(U.rectFirst, U.cursor); U.rectFirst = null; }
+        renderOverlay();
+      }
       else if (U.tool === 'rect') {
         if (!U.rectFirst) U.rectFirst = U.snapped;
         else { placeRect(U.rectFirst, U.snapped); U.rectFirst = null; }
@@ -1468,7 +1973,7 @@
   }
   function newProject() {
     if (S.walls.length || (S.columns || []).length) pushUndo();
-    S = { name: 'New project', walls: [], columns: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h', walkway: $('set-walkway').value || 'none', crane: $('set-crane').value || 'hand', colForm: $('set-colform').value || 'oc' }, nextId: S.nextId || 1 };
+    S = { name: 'New project', walls: [], columns: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h', walkway: $('set-walkway').value || 'none', crane: $('set-crane').value || 'hand', colForm: $('set-colform').value || 'oc', coreCorner: $('set-corecorner').value || 'ic' }, nextId: S.nextId || 1 };
     $('proj-name').value = S.name; U.sel = null; U.chain = null;
     changed(); fitView(); setTab('structure'); setTool('wall');
   }

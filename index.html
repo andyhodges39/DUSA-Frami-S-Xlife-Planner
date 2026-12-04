@@ -28,7 +28,9 @@
   </div>
   <div class="tab-row" id="tabs">
     <button class="tbtn act" data-tab="structure">Structure</button>
+    <button class="tbtn" data-tab="concrete">Concrete</button>
     <button class="tbtn" data-tab="formwork">Formwork</button>
+    <button class="tbtn" data-tab="formplan">Formwork plan</button>
     <button class="tbtn" data-tab="material">Material list</button>
     <button class="tbtn" data-tab="sheets">System Standards</button>
     <span class="sep">|</span>
@@ -48,6 +50,7 @@
     <span class="tg-lbl">WALLS</span>
     <button class="tbtn act" data-tool="wall">▭ Wall</button>
     <button class="tbtn" data-tool="rect">⬚ Rectangle</button>
+    <button class="tbtn" data-tool="core" title="Draw a rectangle around a core: its walls, stubs and openings become one closed box, formed inside and outside">▢ Core box</button>
     <span class="tg-lbl">ELEMENTS</span>
     <button class="tbtn" data-tool="column" title="Place a column (System Standards A020/A024)">▣ Column</button>
     <button class="tbtn" data-tool="pilaster" title="Add a pilaster to a wall face (System Standards A013)">▥ Pilaster</button>
@@ -85,6 +88,11 @@
     <select id="set-stack" class="sel" title="How panels are stacked on walls taller than 9'-0&quot;">
       <option value="h">9' upright + horizontal panels on top (3 up, 1 down)</option>
       <option value="v">Upright panels only</option>
+    </select>
+    <span class="tg-lbl">CORE INSIDE CORNERS</span>
+    <select id="set-corecorner" class="sel" title="Inside corners of cores (box-formed shafts)">
+      <option value="ic">Xlife inside corners (A011)</option>
+      <option value="bias">Framax S bias-cut corners I (stripping)</option>
     </select>
     <span class="tg-lbl">COLUMNS</span>
     <select id="set-colform" class="sel" title="How columns are formed (System Standards A020). A column card can override this.">
@@ -195,6 +203,8 @@
             <div class="row2">
               <label>Page<select id="pdf-page" class="sel"></select></label>
               <label>Scale<select id="pdf-scale" class="sel">
+                <option value="192">1/16" = 1'-0"</option>
+                <option value="128">3/32" = 1'-0"</option>
                 <option value="96">1/8" = 1'-0"</option>
                 <option value="64">3/16" = 1'-0"</option>
                 <option value="48" selected>1/4" = 1'-0"</option>
@@ -225,6 +235,7 @@
             <div class="row1">
               <label>Max thickness<span class="inp"><input id="pdf-tmax" value="36"><i>in</i></span></label>
             </div>
+            <label class="chk" title="Form each core as a closed box: formwork inside and outside runs across the openings"><input type="checkbox" id="pdf-cores" checked> Close cores as boxes</label>
             <label class="chk" id="pdf-fill-row" title="Read walls from the grey-filled (poché) concrete only, not from every pair of lines"><input type="checkbox" id="pdf-fill" checked> Grey-filled concrete only</label>
             <div class="row1">
               <label>Pour height for new walls<span class="inp"><input id="pdf-h" value="9'-0&quot;"><i>ft-in</i></span></label>
@@ -261,6 +272,12 @@
           <div class="muted" id="mat-sub"></div>
         </div>
         <div class="spacer"></div>
+        <label class="chk" title="Columns of the same size, height and forming share one set of formwork (reused pour to pour)"><input type="checkbox" id="mat-reuse" checked> One set per column size</label>
+        <select id="mat-view" class="sel" title="How the material list is split">
+          <option value="cat">Cores / Shearwalls / Columns</option>
+          <option value="each">Each core and shearwall separately</option>
+          <option value="total">Project total only</option>
+        </select>
         <button class="hbtn xls" id="btn-csv2">Export XLS (CSV)</button>
         <button class="hbtn pdf" id="btn-print2">Print / PDF</button>
       </div>
@@ -269,9 +286,16 @@
         <tbody></tbody>
         <tfoot></tfoot>
       </table>
+      <div id="col-sched" class="hidden">
+        <h3>Column schedule</h3>
+        <table id="col-table">
+          <thead><tr><th>Type</th><th>Size</th><th>Pour height</th><th>Forming</th><th class="r">Count</th><th>Columns</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
       <h3>Walls</h3>
       <table id="wall-table">
-        <thead><tr><th>Wall</th><th>Length</th><th>Thickness</th><th>Pour height</th><th>Panel stack</th><th>Face A</th><th>Face B</th><th>Ties</th><th>Bracing</th></tr></thead>
+        <thead><tr><th>Wall</th><th>Structure</th><th>Length</th><th>Thickness</th><th>Pour height</th><th>Panel stack</th><th>Face A</th><th>Face B</th><th>Ties</th><th>Bracing</th></tr></thead>
         <tbody></tbody>
       </table>
       <div class="disclaimer">
@@ -313,6 +337,13 @@
         <label class="prop">Length<span class="inp"><input id="sel-len"><i>ft-in</i></span></label>
         <label class="prop">Thickness<span class="inp"><input id="sel-t"><i>in</i></span></label>
         <label class="prop">Pour height<span class="inp"><input id="sel-h"><i>ft-in</i></span></label>
+        <label class="prop">Structure<select id="sel-cat" class="sel" title="Groups the material list (Material list tab). Applies to all connected walls."><option value="auto">Auto</option><option value="core">Core</option><option value="shear">Shearwall</option></select></label>
+        <div class="muted small" id="sel-group"></div>
+        <button class="btn-yel hidden" id="sel-closecore" title="Form this core as a closed box: outside and inside formwork run all the way round, across openings and gaps. Pieces inside its outline are merged.">▢ Close core as box</button>
+        <button class="btn-dark hidden" id="sel-reopen" title="Undo the box for this core: its walls are formed as drawn">↺ Reopen core</button>
+        <button class="btn-dark hidden" id="sel-closeall" title="Close every core in the plan as a box">▢ Close all cores as boxes</button>
+        <button class="btn-yel hidden" id="sel-tocol" title="Replace this wall piece with a column of the same size (formed with panels on 4 sides + outside corners)">▣ Convert to column</button>
+        <button class="btn-dark hidden" id="sel-tocol-all" title="Every wall piece standing on its own that is up to 5'-0&quot; long and no longer than 2.5 x its thickness"></button>
         <label class="prop">Formed faces<select id="sel-formed" class="sel"><option value="both">Both faces (tied)</option><option value="A">Face A only: single-sided (A023)</option><option value="B">Face B only: single-sided (A023)</option></select></label>
         <div id="sel-ends"></div>
         <div id="sel-pils"></div>

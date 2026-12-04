@@ -106,6 +106,24 @@
   A['wk_mid'] = { key: 'wk_mid', name: 'Midrail / toe-board 1x6 (site-provided), linear ft', art: '', lbs: 0, sort: 3, unit: 'LF' };
 
   // Job-built filler block (dimensional lumber / plywood), cut to width. Not a Doka article.
+  // Framax S bias-cut corner I (A021 detail 32, UI pp. 39-41): a steel stripping corner for shaft insides.
+  // Each leg is 12" (30 cm), so it closes the inside corner like an Xlife inside corner and the outside
+  // panel joints line up the same way. Stripping play: 1 1/8" (30 mm) and 2 1/4" (60 mm).
+  // Joined to the Frami panels with Framax quick-acting clamps RU + Frami profile adapters, tied with
+  // Frami tie-adapters. 1.35 m units go with 3'-0" and 4'-0" panels (4 clamps RU), 2.70 m with 6'-0" and
+  // 9'-0" panels (6 clamps RU). One stripping spindle I with ratchet for every 2 corners.
+  var BIAS_LEG = 12;
+  function biasLeg() { return BIAS_LEG; }
+  A['bc_270'] = { key: 'bc_270', name: 'Framax S bias-cut corner I 2.70m', art: '588527000', lbs: 388, sort: 6 };
+  A['bc_135'] = { key: 'bc_135', name: 'Framax S bias-cut corner I 1.35m', art: '588528000', lbs: 207, sort: 5 };
+  A['bc_spindle'] = { key: 'bc_spindle', name: 'Framax stripping spindle I with ratchet', art: '588653000', lbs: 12.1, sort: 4 };
+  A['bc_ruclamp'] = { key: 'bc_ruclamp', name: 'Framax quick-acting clamp RU', art: '588153400', lbs: 6.8, sort: 3 };
+  A['bc_profad'] = { key: 'bc_profad', name: 'Frami profile adapter for bias-cut corner I', art: '588491000', lbs: 1.3, sort: 2 };
+  A['bc_shoe'] = { key: 'bc_shoe', name: 'Frami panel shoe (inside shaft, at least 2 per side)', art: '588490000', lbs: 2.9, sort: 0.8 };
+  A['bc_bolt'] = { key: 'bc_bolt', name: 'Hexagon bolt ISO 4019 M16x45 8.8 galv. + hexagon nut ISO 4032 M16 (stacking bias-cut corners)', art: '', lbs: 0.25, sort: 0.5 };
+  A['bc_tiead'] = { key: 'bc_tiead', name: 'Frami tie-adapter for bias-cut corner I', art: '588492000', lbs: 1, sort: 1 };
+  function biasCornerKey(h) { return h <= 48 + 1e-6 ? 'bc_135' : 'bc_270'; }
+  function biasCornerClamps(h) { return h <= 48 + 1e-6 ? 4 : 6; }
   function fillerBlockKey(w, h) {
     var key = 'fb_' + w + 'x' + h;
     if (!A[key]) A[key] = { key: key, name: 'Filler block ' + fmtFI(w) + ' x ' + fmtFI(h) + ' (job-built timber)', art: '', lbs: 0, sort: w * 1000 + h };
@@ -226,10 +244,12 @@
   var GANG_MAX_SF = 270, HOOK_SWL_LBS = 1100;
 
   // ---- imperial formatting ----
+  function roundIn(v) { return Math.ceil(v - 0.5 - 1e-9); }
   function fmtFI(inches) {
     // 108 -> 9'-0"   6 -> 6"
     var neg = inches < 0; inches = Math.abs(inches);
-    var r = Math.round(inches * 16) / 16;
+    // whole inches: up to and including 1/2" rounds down, over 1/2" rounds up (pieces under 1" keep 1/16")
+    var r = inches >= 1 ? roundIn(inches) : Math.round(inches * 16) / 16;
     var ft = Math.floor(r / 12 + 1e-9);
     var inch = r - ft * 12;
     var whole = Math.floor(inch + 1e-9);
@@ -268,7 +288,7 @@
     PANEL_WIDTHS: PANEL_WIDTHS, PANEL_HEIGHTS: PANEL_HEIGHTS, ARTICLES: A,
     clampsPerVerticalJoint: clampsPerVerticalJoint, clampsPerHorizontalJoint: clampsPerHorizontalJoint,
     tieLevels: tieLevels, stopEndTies: stopEndTies, taperTieKey: taperTieKey, PRESSURE_CLASSES: PRESSURE_CLASSES,
-    FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, lumberKey: lumberKey, bulkheadWalings: bulkheadWalings, hingedClamps: hingedClamps, hingedWalings: hingedWalings, outsideCornerPanelMax: outsideCornerPanelMax, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
+    FILLER_COMBOS: FILLER_COMBOS, fillerBlockKey: fillerBlockKey, biasCornerKey: biasCornerKey, roundIn: roundIn, biasCornerClamps: biasCornerClamps, BIAS_LEG: BIAS_LEG, biasLeg: biasLeg, lumberKey: lumberKey, bulkheadWalings: bulkheadWalings, hingedClamps: hingedClamps, hingedWalings: hingedWalings, outsideCornerPanelMax: outsideCornerPanelMax, STACKS: STACKS, outsideCornerClamps: outsideCornerClamps,
     pilasterBolts: pilasterBolts, overlapTies: overlapTies, singleSidedStrut: singleSidedStrut, COLUMN_29A: COLUMN_29A, UNIV_STACKS: UNIV_STACKS, UNIV_BOLTS: UNIV_BOLTS,
     bracing: bracing, walkwaySpacing: walkwaySpacing, GANG_MAX_SF: GANG_MAX_SF, HOOK_SWL_LBS: HOOK_SWL_LBS, fmtFI: fmtFI
   };
