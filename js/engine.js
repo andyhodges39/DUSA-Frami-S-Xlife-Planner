@@ -577,13 +577,14 @@
         return parts;
       };
       var univOK = a <= 32 && b <= 32 && a >= 6 && b >= 6 && even(a) && even(b) && ft <= 18;
-      if (c.form === 'univ' && univOK) rc.method = '29';
+      var form = c.form && c.form !== 'auto' ? c.form : (settings.colForm || 'oc');
+      if (form === 'univ' && univOK) rc.method = '29';
       else if (Math.min(a, b) >= 6) rc.method = '29A';
       if (!rc.method) {
         warn('Column ' + c.id + ' has a side under 6": too small for Xlife panels (A020).', null);
         return;
       }
-      if (c.form === 'univ' && !univOK) warn('Column ' + c.id + ': universal panels need sides 6" to 32" on the 2" grid and up to 18\'-0" (A020 29), formed with panels + outside corners instead.', null);
+      if (form === 'univ' && !univOK) warn('Column ' + c.id + ' (' + C.fmtFI(a) + ' x ' + C.fmtFI(b) + ', ' + C.fmtFI(h) + '): universal panels need sides 6" to 32" on the 2" grid and up to 18\'-0" (A020 29), so it is formed with panels + outside corners instead.', null);
       if (rc.method === '29A') {
         // Xlife panels (side width) + Frami S outside corners at all four corners (A020 29A)
         var pa = sideParts(a), pb = sideParts(b);

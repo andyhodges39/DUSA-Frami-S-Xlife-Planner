@@ -86,6 +86,11 @@
       <option value="h">9' upright + horizontal panels on top (3 up, 1 down)</option>
       <option value="v">Upright panels only</option>
     </select>
+    <span class="tg-lbl">COLUMNS</span>
+    <select id="set-colform" class="sel" title="How columns are formed (System Standards A020). A column card can override this.">
+      <option value="oc">Panels + outside corners (A020 29A)</option>
+      <option value="univ">Universal panels, up to 32" x 32" (A020 29)</option>
+    </select>
     <span class="tg-lbl">VIEW</span>
     <button class="tbtn on" id="btn-labels">Panel widths</button>
     <span class="muted hint-inline">Click a wall, pilaster or column to see its elevation.</span>
@@ -323,7 +328,7 @@
         <label class="prop">Size X<span class="inp"><input id="col-a"><i>in</i></span></label>
         <label class="prop">Size Y<span class="inp"><input id="col-b"><i>in</i></span></label>
         <label class="prop">Pour height<span class="inp"><input id="col-h"><i>ft-in</i></span></label>
-        <label class="prop">Forming<select class="sel" id="col-form"><option value="oc">Panels + outside corners (A020 29A)</option><option value="univ">Universal panels, pinwheel (A020 29)</option></select></label>
+        <label class="prop">Forming<select class="sel" id="col-form"><option value="auto">Project setting (Formwork tab)</option><option value="oc">Panels + outside corners (A020 29A)</option><option value="univ">Universal panels, pinwheel (A020 29)</option></select></label>
         <label class="chk"><input type="checkbox" id="col-ch"> 3/4" chamfer (triangular ledge)</label>
         <div class="muted small" id="col-info"></div>
         <div class="fp-actions">

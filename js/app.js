@@ -104,7 +104,7 @@
     undoStack = []; redoStack = []; U.sel = null; U.chain = null;
     $('proj-name').value = S.name;
     if (!S.settings.stacking) S.settings.stacking = 'h';
-    $('set-pressure').value = S.settings.pressure; $('set-wind').value = S.settings.wind; $('set-stack').value = S.settings.stacking; $('set-walkway').value = S.settings.walkway || 'none'; $('set-crane').value = S.settings.crane || 'hand';
+    $('set-pressure').value = S.settings.pressure; $('set-wind').value = S.settings.wind; $('set-stack').value = S.settings.stacking; $('set-walkway').value = S.settings.walkway || 'none'; $('set-crane').value = S.settings.crane || 'hand'; $('set-colform').value = S.settings.colForm || 'oc';
     changed(); fitView();
   }
 
@@ -614,7 +614,7 @@
     if (ae !== $('col-b')) $('col-b').value = fmt(c.b).replace('"', '');
     if (ae !== $('col-h')) $('col-h').value = fmt(c.h);
     $('col-ch').checked = !!c.chamfer;
-    if (ae !== $('col-form')) $('col-form').value = c.form === 'univ' ? 'univ' : 'oc';
+    if (ae !== $('col-form')) $('col-form').value = c.form || 'auto';
     $('col-info').innerHTML = rc && rc.method ? ((rc.method === '29A' ? 'Xlife panels + Frami S outside corners (A020 29A)<br>Side X: ' + sideTxt(rc.sides.a) + '<br>Side Y: ' + sideTxt(rc.sides.b) : '4 Xlife universal panels, pinwheel (A020 29)') +
       '<br>Panel stack: ' + rc.rows.map(fmt).join(' + ') + '<br>Bracing: ' + (rc.bracing || '—') + '<br>Concrete pressure up to 1,650 psf') : 'Not covered by A020: see warnings.';
   }
@@ -1351,6 +1351,7 @@
     $('set-stack').onchange = function () { S.settings.stacking = this.value; changed(); };
     $('set-walkway').onchange = function () { S.settings.walkway = this.value; changed(); };
     $('set-crane').onchange = function () { S.settings.crane = this.value; changed(); };
+    $('set-colform').onchange = function () { pushUndo(); S.settings.colForm = this.value; changed(); };
     $('elev-close').onclick = function () { U.sel = null; renderAll(); };
     document.querySelectorAll('#seg-ref button').forEach(function (b) { b.onclick = function () { U.ref = b.dataset.ref; document.querySelectorAll('#seg-ref button').forEach(function (x) { x.classList.toggle('act', x === b); }); }; });
     document.querySelectorAll('#seg-rref button').forEach(function (b) { b.onclick = function () { U.rref = b.dataset.ref; document.querySelectorAll('#seg-rref button').forEach(function (x) { x.classList.toggle('act', x === b); }); }; });
@@ -1467,7 +1468,7 @@
   }
   function newProject() {
     if (S.walls.length || (S.columns || []).length) pushUndo();
-    S = { name: 'New project', walls: [], columns: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h', walkway: $('set-walkway').value || 'none', crane: $('set-crane').value || 'hand' }, nextId: S.nextId || 1 };
+    S = { name: 'New project', walls: [], columns: [], settings: { pressure: +$('set-pressure').value || 1000, wind: +$('set-wind').value || 10, stacking: $('set-stack').value || 'h', walkway: $('set-walkway').value || 'none', crane: $('set-crane').value || 'hand', colForm: $('set-colform').value || 'oc' }, nextId: S.nextId || 1 };
     $('proj-name').value = S.name; U.sel = null; U.chain = null;
     changed(); fitView(); setTab('structure'); setTool('wall');
   }
